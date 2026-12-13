@@ -1,0 +1,35 @@
+{
+  "module": "logistics",
+  "title": "Output 6 - Logistics & Network Design",
+  "version": "2.0",
+  "generated_at": "2026-12-13T17:35:59+00:00",
+  "status": "ok",
+  "kpis": {
+    "logistics.cost_per_delivery": 109.56896926479602,
+    "logistics.last_mile_saving": 0.3530246782122146,
+    "logistics.km_saving": 0.27077851938203257,
+    "logistics.on_time": 0.9910714285714286,
+    "logistics.vehicles_used": 10.0,
+    "logistics.fleet_size": 25.0,
+    "logistics.vehicle_utilisation": 0.6982411504424778,
+    "logistics.fleet_needed_1x": 10.0,
+    "logistics.fleet_needed_2x": 16.0,
+    "logistics.mfc_best_p": 2.0,
+    "logistics.mfc_best_npv_cr": -8.593284399321467,
+    "logistics.mfc_breakeven_multiple": 14.895074654259648,
+    "logistics.sla_2h_share": 0.6274422887680215,
+    "logistics.sla_2h_best_expansion": 0.7943916642418998,
+    "logistics.dc_p95_current": 240.60003826485132,
+    "logistics.dc_p95_optimized": 81.52956517564311,
+    "logistics.dc_p95_peak": 681.5834293648085,
+    "logistics.inbound_transit_sd": 1.5793197121061002
+  },
+  "interfaces": [
+    "fleet_curve",
+    "lane_lead_times",
+    "last_mile",
+    "network_best",
+    "network_best_expansion"
+  ],
+  "notes": []
+}

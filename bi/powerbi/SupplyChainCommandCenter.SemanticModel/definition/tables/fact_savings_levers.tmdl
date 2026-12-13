@@ -1,0 +1,47 @@
+/// Four independently priced addressable-savings levers.
+table fact_savings_levers
+	lineageTag: 222df7ae-02c6-f2b5-4e59-6621fa9efa4f
+
+	column lever_id
+		dataType: string
+		lineageTag: 69083e09-a607-a28b-6fb1-d5d0d1356369
+		summarizeBy: none
+		sourceColumn: lever_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column lever
+		dataType: string
+		lineageTag: bf7aa2d4-ec97-facf-49df-7fb23bacff3d
+		summarizeBy: none
+		sourceColumn: lever
+
+		annotation SummarizationSetBy = Automatic
+
+	column saving_inr
+		dataType: double
+		lineageTag: 6368be02-02a3-d1e8-c4b4-987daa1f9841
+		summarizeBy: sum
+		sourceColumn: saving_inr
+
+		annotation SummarizationSetBy = Automatic
+
+	column share_of_spend
+		dataType: double
+		lineageTag: bf3d7962-5e2b-b326-2948-4358ea50506d
+		summarizeBy: sum
+		sourceColumn: share_of_spend
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_savings_levers = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(Text.TrimEnd(DataFolder, {"\", "/"}) & "\fact_savings_levers.csv"), [Delimiter = ",", Columns = 4, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"lever_id", type text}, {"lever", type text}, {"saving_inr", type number}, {"share_of_spend", type number}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

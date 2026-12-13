@@ -1,0 +1,46 @@
+sku_id,override_pct,from_horizon,weeks,reason,justified,flagged,accepted_share,applied_pct
+SKU-0340,0.257,2,11,Dealer network expansion,False,True,0.7782101167315175,0.2
+SKU-0372,0.1804,2,7,Dealer network expansion,False,False,1.0,0.1804
+SKU-0456,-0.1184,2,4,Fleet-operator tender,False,False,1.0,-0.1184
+SKU-0240,0.1573,1,5,E-commerce campaign,False,False,1.0,0.1573
+SKU-0086,0.3114,2,6,Monsoon readiness push,True,True,1.0,0.3114
+SKU-0106,0.0672,3,4,Dealer network expansion,False,False,1.0,0.0672
+SKU-0220,0.1062,1,5,Fleet-operator tender,False,False,1.0,0.1062
+SKU-0302,0.4199,3,4,Regional distributor onboarding,False,True,0.4763038818766373,0.2
+SKU-0424,0.2936,1,7,Competitor stock-out,False,True,0.6811989100817438,0.2
+SKU-0389,0.1844,1,4,Fleet-operator tender,False,False,1.0,0.1844
+SKU-0211,0.1183,3,8,Fleet-operator tender,False,False,1.0,0.1183
+SKU-0020,0.285,2,8,Price increase pre-buy,True,True,1.0,0.285
+SKU-0233,0.1648,3,9,Competitor stock-out,False,False,1.0,0.1648
+SKU-0164,0.0887,3,5,Regional distributor onboarding,True,False,1.0,0.0887
+SKU-0268,0.0773,3,11,Price increase pre-buy,False,False,1.0,0.0773
+SKU-0278,0.1869,2,6,Dealer network expansion,False,False,1.0,0.1869
+SKU-0331,0.3212,3,5,Competitor stock-out,False,True,0.6226650062266501,0.2
+SKU-0115,0.0877,3,11,E-commerce campaign,True,False,1.0,0.0877
+SKU-0401,-0.0788,1,5,Monsoon readiness push,True,False,1.0,-0.0788
+SKU-0453,0.1571,3,6,Monsoon readiness push,True,False,1.0,0.1571
+SKU-0393,0.3518,2,8,Regional distributor onboarding,True,True,1.0,0.3518
+SKU-0369,0.3105,1,6,Fleet-operator tender,True,True,1.0,0.3105
+SKU-0209,-0.0097,3,11,Monsoon readiness push,False,False,1.0,-0.0097
+SKU-0216,-0.0121,2,10,Price increase pre-buy,False,False,1.0,-0.0121
+SKU-0150,0.1321,2,12,Competitor stock-out,True,False,1.0,0.1321
+SKU-0260,-0.3,2,6,Competitor stock-out,False,True,0.6666666666666667,-0.2
+SKU-0206,0.2167,3,11,Regional distributor onboarding,False,True,0.9229349330872174,0.2
+SKU-0358,0.3909,1,5,Fleet-operator tender,True,True,1.0,0.3909
+SKU-0217,0.0528,1,9,Monsoon readiness push,False,False,1.0,0.0528
+SKU-0193,0.4023,3,4,Competitor stock-out,True,True,1.0,0.4023
+SKU-0118,0.4012,2,8,Dealer network expansion,True,True,1.0,0.4012
+SKU-0068,0.468,1,6,Fleet-operator tender,True,True,1.0,0.468
+SKU-0450,0.1292,3,11,Fleet-operator tender,False,False,1.0,0.1292
+SKU-0413,0.1,1,5,Monsoon readiness push,False,False,1.0,0.1
+SKU-0166,0.078,2,5,Fleet-operator tender,True,False,1.0,0.078
+SKU-0094,0.0345,3,5,Dealer network expansion,True,False,1.0,0.0345
+SKU-0335,0.234,1,8,Competitor stock-out,True,True,1.0,0.234
+SKU-0470,0.3041,3,7,Monsoon readiness push,True,True,1.0,0.3041
+SKU-0395,0.2083,1,4,E-commerce campaign,True,True,1.0,0.2083
+SKU-0442,0.0817,3,9,Competitor stock-out,False,False,1.0,0.0817
+SKU-0419,-0.0997,3,10,Regional distributor onboarding,False,False,1.0,-0.0997
+SKU-0131,0.1853,3,5,Competitor stock-out,False,False,1.0,0.1853
+SKU-0491,0.2816,2,7,E-commerce campaign,False,True,0.7102272727272727,0.2
+SKU-0182,-0.0574,3,5,Dealer network expansion,True,False,1.0,-0.0574
+SKU-0239,0.0629,1,10,Monsoon readiness push,False,False,1.0,0.0629

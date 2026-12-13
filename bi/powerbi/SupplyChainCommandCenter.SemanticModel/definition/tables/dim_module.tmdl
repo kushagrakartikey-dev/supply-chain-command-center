@@ -1,0 +1,47 @@
+/// The six portfolio outputs plus the Command Center.
+table dim_module
+	lineageTag: 29710964-16e3-3779-8caa-03daa91196e1
+
+	column module_id
+		dataType: string
+		lineageTag: 1cd416f6-f437-f775-684c-e65db1277112
+		summarizeBy: none
+		sourceColumn: module_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column module_label
+		dataType: string
+		lineageTag: 594a2244-2cd8-4491-06b0-f52d74865de8
+		summarizeBy: none
+		sourceColumn: module_label
+
+		annotation SummarizationSetBy = Automatic
+
+	column output_no
+		dataType: int64
+		lineageTag: e4503f26-1c6a-f297-eac3-8834acef8eaf
+		summarizeBy: none
+		sourceColumn: output_no
+
+		annotation SummarizationSetBy = Automatic
+
+	column color_hex
+		dataType: string
+		lineageTag: 8d30394d-35ce-dbc8-1a98-5f52b6a06c74
+		summarizeBy: none
+		sourceColumn: color_hex
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_module = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(Text.TrimEnd(DataFolder, {"\", "/"}) & "\dim_module.csv"), [Delimiter = ",", Columns = 4, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"module_id", type text}, {"module_label", type text}, {"output_no", Int64.Type}, {"color_hex", type text}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

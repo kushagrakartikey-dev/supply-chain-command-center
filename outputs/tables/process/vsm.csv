@@ -1,0 +1,13 @@
+step,step_name,va_min,nva_min,wip_units,action,wait_min,wip_future,wait_min_future,nva_min_future
+1,Casting deburr,1.2,2.5,12,Standard work + 5S,9.600000000000001,5.3999999999999995,4.319999999999999,1.75
+2,CNC rough machining,3.5,4.0,18,"Cellular machining, SMED on fixtures",14.4,5.4,4.32,2.6
+3,CNC finish machining,4.0,3.0,10,Standard work + 5S,8.0,4.5,3.6,2.0999999999999996
+4,Heat treatment,9.0,6.0,45,Smaller heat-treat batches + pull signal,36.0,8.999999999999998,7.199999999999999,3.5999999999999996
+5,Bearing press-fit,1.5,2.5,8,Standard work + 5S,6.4,3.5999999999999996,2.88,1.75
+6,Seal installation,1.8,2.0,9,Standard work + 5S,7.2,4.05,3.24,1.4
+7,Fastening & torque,2.2,2.5,7,Standard work + 5S,5.6000000000000005,3.1499999999999995,2.5199999999999996,1.75
+8,Sensor mounting,1.6,3.0,10,Standard work + 5S,8.0,4.5,3.6,2.0999999999999996
+9,Harness crimp check,1.4,2.0,6,Standard work + 5S,4.800000000000001,2.6999999999999997,2.1599999999999997,1.4
+10,Painting & curing,7.5,5.0,30,"Paint line: FIFO lane, SMED on colour change",24.0,7.5,6.0,3.0
+11,Leak test,2.0,4.5,14,"In-line leak test, remove re-test loop",11.200000000000001,4.8999999999999995,3.92,2.6999999999999997
+12,Final inspection & pack,1.8,3.5,22,Pack-to-dispatch kanban,17.6,5.5,4.4,1.9250000000000003

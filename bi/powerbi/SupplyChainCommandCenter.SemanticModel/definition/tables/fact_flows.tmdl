@@ -1,0 +1,65 @@
+/// Cross-module interfaces with the INR value each carries (Sankey source).
+table fact_flows
+	lineageTag: 05eda60d-e515-c8ac-a419-a1ddf59347f7
+
+	column flow_id
+		dataType: string
+		lineageTag: e27f3e32-5ee6-38b9-46ee-b0a716f034dc
+		summarizeBy: none
+		sourceColumn: flow_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column source_module
+		dataType: string
+		isHidden
+		lineageTag: e9ded6bf-1ff3-357e-c065-ba7586638572
+		summarizeBy: none
+		sourceColumn: source_module
+
+		annotation SummarizationSetBy = Automatic
+
+	column target_module
+		dataType: string
+		isHidden
+		lineageTag: 090a7565-f170-5aa2-ed44-2e1805e8215d
+		summarizeBy: none
+		sourceColumn: target_module
+
+		annotation SummarizationSetBy = Automatic
+
+	column interface
+		dataType: string
+		lineageTag: cc07679e-4e26-7c90-252a-403221f03953
+		summarizeBy: none
+		sourceColumn: interface
+
+		annotation SummarizationSetBy = Automatic
+
+	column value_inr
+		dataType: double
+		lineageTag: 55a5f170-f369-a8e7-a3e5-e545bee62250
+		summarizeBy: sum
+		sourceColumn: value_inr
+
+		annotation SummarizationSetBy = Automatic
+
+	column detail
+		dataType: string
+		lineageTag: deebe9c5-1342-37d3-32d5-1052855fab2a
+		summarizeBy: none
+		sourceColumn: detail
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_flows = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(Text.TrimEnd(DataFolder, {"\", "/"}) & "\fact_flows.csv"), [Delimiter = ",", Columns = 6, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"flow_id", type text}, {"source_module", type text}, {"target_module", type text}, {"interface", type text}, {"value_inr", type number}, {"detail", type text}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

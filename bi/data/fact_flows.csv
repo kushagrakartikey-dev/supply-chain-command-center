@@ -1,0 +1,11 @@
+flow_id,source_module,target_module,interface,value_inr,detail
+F01,planning,inventory,Forecast mean + error sigma -> safety stock & ROP,36022503.58631172,500 SKUs; ensemble sigma sizes 76% of safety stock
+F02,logistics,inventory,Lane transit + dwell variability -> safety stock,11578534.018924696,lead-time variability drives 24% of safety stock
+F03,logistics,procurement,Inbound freight & carbon per lane -> TCO,125070311.61160536,"freight, duty and carbon components of supplier TCO"
+F04,process,procurement,Incoming Cpk -> quality failure cost in TCO,172327696.2662357,expected nonconformance cost from supplier Cpk
+F05,procurement,inventory,Supplier risk + grade -> replenishment routing,80765050.80713333,36 SKUs moved off blocked suppliers (annual COGS)
+F06,procurement,sourcing,Failure probability -> Kraljic supply-risk axis,1481907187.1100001,5 categories change quadrant (annual spend)
+F07,procurement,sourcing,TCO -> award LP re-allocation,150606174.85795277,TCO-driven savings lever
+F08,inventory,procurement,ROP breaches -> auto-POs audited by policy engine,389066353.08000004,987 auto-POs; 60% pass
+F09,inventory,sourcing,Auto-POs to uncontracted suppliers -> contract pipeline,12185989.96,contracting gap surfaced by automation
+F10,planning,procurement,Capacity breaches -> supplier review,127071.89,shortfall valued at median unit cost

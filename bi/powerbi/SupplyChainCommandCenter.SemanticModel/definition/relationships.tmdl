@@ -1,0 +1,96 @@
+relationship 3ccecc01-8cba-2b33-4bf7-bc2e37eb0f81
+	fromColumn: fact_demand.sku_id
+	toColumn: dim_sku.sku_id
+
+relationship 7f703886-3277-d0f7-a243-39c437303d01
+	fromColumn: fact_demand.week_start
+	toColumn: dim_date.date
+
+relationship f9e2aee1-bae2-9217-0957-5b81c6a8577b
+	fromColumn: fact_customer_order.sku_id
+	toColumn: dim_sku.sku_id
+
+relationship e0cbc8ea-2258-112d-2eb6-00a5e06d3e7c
+	fromColumn: fact_customer_order.order_date
+	toColumn: dim_date.date
+
+relationship a9e00778-dbdd-6cae-7e8f-0ed1b608c853
+	fromColumn: fact_customer_order.depot_id
+	toColumn: dim_location.location_id
+
+relationship 515208b3-e5da-fedf-d902-43b57dd8491f
+	fromColumn: fact_purchase_order.supplier_id
+	toColumn: dim_supplier.supplier_id
+
+relationship bb4f4e69-f46d-85a1-1d94-6a7ae33fbd41
+	fromColumn: fact_purchase_order.category_id
+	toColumn: dim_category.category_id
+
+relationship 52bf7419-9464-48e9-fd46-02ffa76f7c31
+	fromColumn: fact_purchase_order.po_date
+	toColumn: dim_date.date
+
+relationship 5999037f-82e5-0626-8ded-4f4d0c1c6d86
+	fromColumn: fact_supplier_scorecard.supplier_id
+	toColumn: dim_supplier.supplier_id
+
+relationship c85fb8e6-1042-8b2c-f9dc-40618697e9f2
+	fromColumn: fact_supplier_risk.supplier_id
+	toColumn: dim_supplier.supplier_id
+
+relationship 139a7dd9-5f46-6956-eec2-97ca890d491f
+	fromColumn: fact_supplier_tco.supplier_id
+	toColumn: dim_supplier.supplier_id
+
+relationship 5e117622-b045-44ca-8080-8dae1927c657
+	fromColumn: fact_supplier_tco.category_id
+	toColumn: dim_category.category_id
+
+relationship 049f413e-1650-ca92-aac8-b3a9abfc02ee
+	fromColumn: fact_inventory_policy.sku_id
+	toColumn: dim_sku.sku_id
+
+relationship 648e4c63-db8e-9759-a692-38b79e994eaa
+	fromColumn: fact_inventory_policy.category_id
+	toColumn: dim_category.category_id
+
+relationship 715d6ccb-35eb-d0a5-7ae7-95cce1a8dbe8
+	fromColumn: fact_inventory_policy.supplier_id
+	toColumn: dim_supplier.supplier_id
+
+relationship 7f76d4c7-c003-a152-f1ca-7caae0491b66
+	fromColumn: fact_process_capability.location_id
+	toColumn: dim_location.location_id
+
+relationship bf18a2f9-c391-aed0-34d0-2ed603413c8a
+	fromColumn: fact_spc.date
+	toColumn: dim_date.date
+
+relationship 3344ebda-aba9-d5a4-0153-de30c836559f
+	fromColumn: fact_routes.depot_id
+	toColumn: dim_location.location_id
+
+relationship 4145b9bd-f74a-72ce-b10b-d77b44a691f7
+	fromColumn: fact_kraljic.category_id
+	toColumn: dim_category.category_id
+
+relationship 73d151f5-9c0d-a22d-b9f0-6d521087526f
+	fromColumn: fact_kpi.module_id
+	toColumn: dim_module.module_id
+
+relationship 3b44f035-6462-16f9-548f-f7c1e14386b3
+	fromColumn: fact_health.module_id
+	toColumn: dim_module.module_id
+
+relationship 69c52dac-6d39-815e-e4d1-4f7d2f26c580
+	fromColumn: fact_alerts.module_id
+	toColumn: dim_module.module_id
+
+relationship 9f232ca9-a7a3-4356-869b-ec4d718a6af2
+	fromColumn: fact_flows.source_module
+	toColumn: dim_module.module_id
+
+relationship 2db762ed-d5f9-6494-fa7d-a14779c0f046
+	isActive: false
+	fromColumn: fact_flows.target_module
+	toColumn: dim_module.module_id

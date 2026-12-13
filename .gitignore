@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv*/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+# Regenerated synthetic master data (deterministic, seed 42): run_demo.py rebuilds it in ~10 s
+/data/
+# OS / editors
+.DS_Store
+.idea/
+.vscode/
+# LibreOffice lock files
+.~lock.*#

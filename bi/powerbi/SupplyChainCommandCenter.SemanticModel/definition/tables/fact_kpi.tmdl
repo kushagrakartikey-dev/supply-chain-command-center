@@ -1,0 +1,128 @@
+/// The full KPI registry (single source of truth) with targets, priors and RAG status.
+table fact_kpi
+	lineageTag: b8421749-e846-f5bc-545d-3c931771d247
+
+	column kpi_id
+		dataType: string
+		lineageTag: 3b0739c9-4f1b-8406-06a2-fc30668c5a66
+		summarizeBy: none
+		sourceColumn: kpi_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column module_id
+		dataType: string
+		isHidden
+		lineageTag: c34993e9-e38d-8faa-4296-f7425a592815
+		summarizeBy: none
+		sourceColumn: module_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column label
+		dataType: string
+		lineageTag: 114c8020-5cb5-97e0-7176-18c4396d3cfa
+		summarizeBy: none
+		sourceColumn: label
+
+		annotation SummarizationSetBy = Automatic
+
+	column value
+		dataType: double
+		lineageTag: f10b0c99-8eac-e618-0026-176f6f0f551c
+		summarizeBy: sum
+		sourceColumn: value
+
+		annotation SummarizationSetBy = Automatic
+
+	column unit
+		dataType: string
+		lineageTag: a459c2c7-6130-7cfe-eff4-bddf2d052a65
+		summarizeBy: none
+		sourceColumn: unit
+
+		annotation SummarizationSetBy = Automatic
+
+	column fmt
+		dataType: string
+		lineageTag: 7deab4ff-f536-af3e-dac8-4756ec577e23
+		summarizeBy: none
+		sourceColumn: fmt
+
+		annotation SummarizationSetBy = Automatic
+
+	column higher_is_better
+		dataType: int64
+		lineageTag: 4370dbac-d1f1-03cc-e1ea-a54fcf1aab26
+		summarizeBy: none
+		sourceColumn: higher_is_better
+
+		annotation SummarizationSetBy = Automatic
+
+	column target
+		dataType: double
+		lineageTag: f87d57b8-8c2d-b1be-0665-56dcad0c03bc
+		summarizeBy: sum
+		sourceColumn: target
+
+		annotation SummarizationSetBy = Automatic
+
+	column prior
+		dataType: double
+		lineageTag: 24dc1f6c-c7a4-3df0-96ad-5286ba4243c3
+		summarizeBy: sum
+		sourceColumn: prior
+
+		annotation SummarizationSetBy = Automatic
+
+	column prior_label
+		dataType: string
+		lineageTag: afa407f1-e76d-6114-20d0-3fd0bc83c917
+		summarizeBy: none
+		sourceColumn: prior_label
+
+		annotation SummarizationSetBy = Automatic
+
+	column delta
+		dataType: double
+		lineageTag: 40e28d6a-6df5-b1ae-7b58-aca915a85dd3
+		summarizeBy: sum
+		sourceColumn: delta
+
+		annotation SummarizationSetBy = Automatic
+
+	column status
+		dataType: string
+		lineageTag: 4900f4e5-60fe-5ddb-ca63-a87960ccbc17
+		summarizeBy: none
+		sourceColumn: status
+
+		annotation SummarizationSetBy = Automatic
+
+	column headline
+		dataType: int64
+		lineageTag: 299af30a-8b52-f92f-4a39-436015e77ebc
+		summarizeBy: none
+		sourceColumn: headline
+
+		annotation SummarizationSetBy = Automatic
+
+	column description
+		dataType: string
+		lineageTag: 9957380d-5740-2fc2-b536-35ba5995daf9
+		summarizeBy: none
+		sourceColumn: description
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_kpi = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(Text.TrimEnd(DataFolder, {"\", "/"}) & "\fact_kpi.csv"), [Delimiter = ",", Columns = 14, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"kpi_id", type text}, {"module_id", type text}, {"label", type text}, {"value", type number}, {"unit", type text}, {"fmt", type text}, {"higher_is_better", Int64.Type}, {"target", type number}, {"prior", type number}, {"prior_label", type text}, {"delta", type number}, {"status", type text}, {"headline", Int64.Type}, {"description", type text}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

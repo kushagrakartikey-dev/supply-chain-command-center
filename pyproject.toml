@@ -1,0 +1,33 @@
+[project]
+name = "supply-chain-command-center"
+version = "2.0.0"
+description = "Supply Chain Command Center: six cross-wired supply chain analytics modules on one data model (sourcing, S&OP, Lean Six Sigma, procurement, inventory, logistics)"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+authors = [{name = "Kushagra Kartikey"}]
+
+[project.urls]
+Homepage = "https://kushagrakartikey-dev.github.io/supply-chain-command-center/"
+Repository = "https://github.com/kushagrakartikey-dev/supply-chain-command-center"
+Portfolio = "https://kushagrakartikey-dev.github.io/portfolio/"
+
+[tool.ruff]
+line-length = 150
+target-version = "py311"
+extend-exclude = ["bi", "docs", "outputs", "data"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = ["B008", "B905", "E731", "E741"]
+
+[tool.ruff.lint.per-file-ignores]
+"src/reporting/excel_workbook.py" = ["E501"]
+"src/reporting/figures.py" = ["E501"]
+"src/shared/stats.py" = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q -m \"not smoke\""
+markers = ["smoke: headless-browser tests against the built static dashboard (needs Playwright + Chromium)"]
+filterwarnings = ["ignore::DeprecationWarning", "ignore::FutureWarning"]

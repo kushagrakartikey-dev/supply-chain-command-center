@@ -1,0 +1,108 @@
+/// Daily calendar 2024-2026 with ISO week, fiscal year (Apr-Mar) and festival weeks.
+table dim_date
+	lineageTag: c9bf163b-af64-824c-5ea3-bfa30b340677
+	dataCategory: Time
+
+	column date
+		dataType: dateTime
+		isKey
+		formatString: yyyy-mm-dd
+		lineageTag: d065e047-7d50-4753-d055-27eaf81fb591
+		summarizeBy: none
+		sourceColumn: date
+
+		annotation SummarizationSetBy = Automatic
+
+	column year
+		dataType: int64
+		lineageTag: aad0b77b-7561-989c-afc2-22f556443073
+		summarizeBy: none
+		sourceColumn: year
+
+		annotation SummarizationSetBy = Automatic
+
+	column quarter
+		dataType: int64
+		lineageTag: f882a620-ad10-a71f-7c21-f662bab225bf
+		summarizeBy: none
+		sourceColumn: quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column year_quarter
+		dataType: string
+		lineageTag: 00ed96e5-4e52-902e-6666-b86c3a70ec1b
+		summarizeBy: none
+		sourceColumn: year_quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column month
+		dataType: int64
+		lineageTag: e0ee09ff-accf-599e-0585-02cad1718b11
+		summarizeBy: none
+		sourceColumn: month
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_start
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: aa030e27-c434-d298-6b07-51f0af42e4cb
+		summarizeBy: none
+		sourceColumn: month_start
+
+		annotation SummarizationSetBy = Automatic
+
+	column week_start
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 8b688a37-62b9-860c-c7ba-050ff491596f
+		summarizeBy: none
+		sourceColumn: week_start
+
+		annotation SummarizationSetBy = Automatic
+
+	column week_of_year
+		dataType: int64
+		lineageTag: 4dd1b114-5fd5-45a4-5f24-3cc52799d4e1
+		summarizeBy: none
+		sourceColumn: week_of_year
+
+		annotation SummarizationSetBy = Automatic
+
+	column fiscal_year
+		dataType: string
+		lineageTag: 8da689b8-4e07-6e31-7845-af44e713674a
+		summarizeBy: none
+		sourceColumn: fiscal_year
+
+		annotation SummarizationSetBy = Automatic
+
+	column festival
+		dataType: string
+		lineageTag: 5ef7be66-19dd-df3b-9af3-70cff310016e
+		summarizeBy: none
+		sourceColumn: festival
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_history
+		dataType: int64
+		lineageTag: 6ebd9070-92ad-8244-3676-86bdf37414d6
+		summarizeBy: none
+		sourceColumn: is_history
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_date = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(Text.TrimEnd(DataFolder, {"\", "/"}) & "\dim_date.csv"), [Delimiter = ",", Columns = 11, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"date", type date}, {"year", Int64.Type}, {"quarter", Int64.Type}, {"year_quarter", type text}, {"month", Int64.Type}, {"month_start", type date}, {"week_start", type date}, {"week_of_year", Int64.Type}, {"fiscal_year", type text}, {"festival", type text}, {"is_history", Int64.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

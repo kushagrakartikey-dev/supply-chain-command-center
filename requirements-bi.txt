@@ -1,0 +1,2 @@
+# Optional: writes bi/tableau/Supply_Chain_Command_Center.hyper (the .twb/.twbx and Power BI package need nothing extra)
+tableauhyperapi>=0.0.19000

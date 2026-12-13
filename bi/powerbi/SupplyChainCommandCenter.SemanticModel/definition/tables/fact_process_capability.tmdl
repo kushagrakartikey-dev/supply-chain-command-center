@@ -1,0 +1,168 @@
+/// Cp/Cpk/Pp/Ppk, yield, DPMO and projected Cpk for the 12 sub-assembly steps (last 90 days).
+table fact_process_capability
+	lineageTag: b1b36f41-e957-54aa-b624-710c2e317f75
+
+	column step
+		dataType: int64
+		lineageTag: 1f57170a-833e-fe12-6b53-25ac774139e3
+		summarizeBy: none
+		sourceColumn: step
+
+		annotation SummarizationSetBy = Automatic
+
+	column step_name
+		dataType: string
+		lineageTag: 9491487f-10e2-3e96-5f40-b7faa5db5bf3
+		summarizeBy: none
+		sourceColumn: step_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column machine
+		dataType: string
+		lineageTag: db28f037-ee82-95be-ea07-264af3b258eb
+		summarizeBy: none
+		sourceColumn: machine
+
+		annotation SummarizationSetBy = Automatic
+
+	column characteristic
+		dataType: string
+		lineageTag: aae78316-8771-7a99-3cc4-806a332df807
+		summarizeBy: none
+		sourceColumn: characteristic
+
+		annotation SummarizationSetBy = Automatic
+
+	column lsl
+		dataType: double
+		lineageTag: 75a6990a-6795-8bb5-e32c-dd51a0503924
+		summarizeBy: sum
+		sourceColumn: lsl
+
+		annotation SummarizationSetBy = Automatic
+
+	column usl
+		dataType: double
+		lineageTag: 0b149e20-4b86-cbc0-cb2b-a0d74c51eebf
+		summarizeBy: sum
+		sourceColumn: usl
+
+		annotation SummarizationSetBy = Automatic
+
+	column mean
+		dataType: double
+		lineageTag: 924b6214-6444-7106-8a9b-ddca940aed96
+		summarizeBy: sum
+		sourceColumn: mean
+
+		annotation SummarizationSetBy = Automatic
+
+	column cp
+		dataType: double
+		lineageTag: 91c5ca36-52f8-b276-d692-d15d83982512
+		summarizeBy: sum
+		sourceColumn: cp
+
+		annotation SummarizationSetBy = Automatic
+
+	column cpk
+		dataType: double
+		lineageTag: 75bbcc28-18eb-87ad-3bc5-a4fda109d35f
+		summarizeBy: sum
+		sourceColumn: cpk
+
+		annotation SummarizationSetBy = Automatic
+
+	column pp
+		dataType: double
+		lineageTag: d381a160-47f7-803c-23ce-7e43b5255444
+		summarizeBy: sum
+		sourceColumn: pp
+
+		annotation SummarizationSetBy = Automatic
+
+	column ppk
+		dataType: double
+		lineageTag: 7a73ca78-3ee3-3256-7ed0-499c1f72330d
+		summarizeBy: sum
+		sourceColumn: ppk
+
+		annotation SummarizationSetBy = Automatic
+
+	column yield
+		dataType: double
+		lineageTag: f4499f65-6150-17a6-aab4-61c9569036be
+		summarizeBy: sum
+		sourceColumn: yield
+
+		annotation SummarizationSetBy = Automatic
+
+	column dpmo
+		dataType: double
+		lineageTag: fac210df-9859-5db6-f75d-ea62af0defab
+		summarizeBy: sum
+		sourceColumn: dpmo
+
+		annotation SummarizationSetBy = Automatic
+
+	column sigma_level
+		dataType: double
+		lineageTag: c4859fb4-5ed0-dbf0-f015-cbf9232f498d
+		summarizeBy: sum
+		sourceColumn: sigma_level
+
+		annotation SummarizationSetBy = Automatic
+
+	column produced
+		dataType: int64
+		lineageTag: 9695bdf8-9a5b-1c5c-8c89-1447fa690e31
+		summarizeBy: none
+		sourceColumn: produced
+
+		annotation SummarizationSetBy = Automatic
+
+	column defects
+		dataType: int64
+		lineageTag: 8e417431-602e-6f34-a75a-9606125d3bdb
+		summarizeBy: none
+		sourceColumn: defects
+
+		annotation SummarizationSetBy = Automatic
+
+	column cpk_after
+		dataType: double
+		lineageTag: 70bb326e-9604-ba92-245b-07c9f54e2dac
+		summarizeBy: sum
+		sourceColumn: cpk_after
+
+		annotation SummarizationSetBy = Automatic
+
+	column cpk_prior
+		dataType: double
+		lineageTag: 2f80c839-5a28-a6fe-1059-5b3ba3ca021e
+		summarizeBy: sum
+		sourceColumn: cpk_prior
+
+		annotation SummarizationSetBy = Automatic
+
+	column location_id
+		dataType: string
+		isHidden
+		lineageTag: 87dc6b03-f517-bbca-4b74-bce926b83822
+		summarizeBy: none
+		sourceColumn: location_id
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_process_capability = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(Text.TrimEnd(DataFolder, {"\", "/"}) & "\fact_process_capability.csv"), [Delimiter = ",", Columns = 19, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"step", Int64.Type}, {"step_name", type text}, {"machine", type text}, {"characteristic", type text}, {"lsl", type number}, {"usl", type number}, {"mean", type number}, {"cp", type number}, {"cpk", type number}, {"pp", type number}, {"ppk", type number}, {"yield", type number}, {"dpmo", type number}, {"sigma_level", type number}, {"produced", Int64.Type}, {"defects", Int64.Type}, {"cpk_after", type number}, {"cpk_prior", type number}, {"location_id", type text}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

@@ -1,0 +1,136 @@
+/// Quarterly scorecards (Quality 30, Delivery 25, Cost 25, Service 10, ESG 10).
+table fact_supplier_scorecard
+	lineageTag: 79cd9b76-32a0-5d4f-7672-bce52cf126f5
+
+	column supplier_id
+		dataType: string
+		isHidden
+		lineageTag: cb613aa5-37c1-dba8-43d6-db59d01e256b
+		summarizeBy: none
+		sourceColumn: supplier_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column quarter
+		dataType: string
+		lineageTag: 8f9fb514-4d91-0920-4fce-12d863302361
+		summarizeBy: none
+		sourceColumn: quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column otif
+		dataType: double
+		lineageTag: ae881ea6-42bb-a285-3a23-e070103be184
+		summarizeBy: sum
+		sourceColumn: otif
+
+		annotation SummarizationSetBy = Automatic
+
+	column in_full
+		dataType: double
+		lineageTag: 9a42a3b0-9f99-1387-74f8-badd6e0ee5da
+		summarizeBy: sum
+		sourceColumn: in_full
+
+		annotation SummarizationSetBy = Automatic
+
+	column rel_price
+		dataType: double
+		lineageTag: 9a3493eb-dd74-dfa3-ac03-6082ff7ac18a
+		summarizeBy: sum
+		sourceColumn: rel_price
+
+		annotation SummarizationSetBy = Automatic
+
+	column spend
+		dataType: double
+		lineageTag: deee3868-cfa0-3200-c62a-9467b8388401
+		summarizeBy: sum
+		sourceColumn: spend
+
+		annotation SummarizationSetBy = Automatic
+
+	column cpk_q
+		dataType: double
+		lineageTag: 1b8de97f-ac2e-a948-f0a6-69193220e2ac
+		summarizeBy: sum
+		sourceColumn: cpk_q
+
+		annotation SummarizationSetBy = Automatic
+
+	column quality
+		dataType: double
+		lineageTag: d4ca3d86-bac2-79f2-ef1b-9b57d5be7ef0
+		summarizeBy: sum
+		sourceColumn: quality
+
+		annotation SummarizationSetBy = Automatic
+
+	column delivery
+		dataType: double
+		lineageTag: 3df5a7f0-bd92-5456-4a6b-807cc84bbb4b
+		summarizeBy: sum
+		sourceColumn: delivery
+
+		annotation SummarizationSetBy = Automatic
+
+	column cost
+		dataType: double
+		lineageTag: 21dda63f-61f0-8d88-fc8c-297d4a14d03a
+		summarizeBy: sum
+		sourceColumn: cost
+
+		annotation SummarizationSetBy = Automatic
+
+	column service
+		dataType: double
+		lineageTag: 9d7e2865-b57a-73ba-95ff-a3bf34debb84
+		summarizeBy: sum
+		sourceColumn: service
+
+		annotation SummarizationSetBy = Automatic
+
+	column esg
+		dataType: double
+		lineageTag: ee82a13b-4dd1-f31a-0686-743ba68815e7
+		summarizeBy: sum
+		sourceColumn: esg
+
+		annotation SummarizationSetBy = Automatic
+
+	column score
+		dataType: double
+		lineageTag: 090fe0c5-113c-eb13-49c3-f9b332c68952
+		summarizeBy: sum
+		sourceColumn: score
+
+		annotation SummarizationSetBy = Automatic
+
+	column grade
+		dataType: string
+		lineageTag: dac4b1a4-6382-fdc0-8617-b31543f6c1c6
+		summarizeBy: none
+		sourceColumn: grade
+
+		annotation SummarizationSetBy = Automatic
+
+	column trend
+		dataType: string
+		lineageTag: 172727bb-2611-a81b-ecda-d1ea8233cf57
+		summarizeBy: none
+		sourceColumn: trend
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_supplier_scorecard = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(Text.TrimEnd(DataFolder, {"\", "/"}) & "\fact_supplier_scorecard.csv"), [Delimiter = ",", Columns = 15, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"supplier_id", type text}, {"quarter", type text}, {"otif", type number}, {"in_full", type number}, {"rel_price", type number}, {"spend", type number}, {"cpk_q", type number}, {"quality", type number}, {"delivery", type number}, {"cost", type number}, {"service", type number}, {"esg", type number}, {"score", type number}, {"grade", type text}, {"trend", type text}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

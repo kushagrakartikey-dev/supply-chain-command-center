@@ -1,0 +1,99 @@
+/// Customer orders 2025 with on-time / in-full flags (OTIF).
+table fact_customer_order
+	lineageTag: 9186be1e-c39a-550a-2f5a-522aea5e2f81
+
+	column order_id
+		dataType: string
+		lineageTag: 5612d1af-8a1c-26e9-4279-07194069eb66
+		summarizeBy: none
+		sourceColumn: order_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		isHidden
+		lineageTag: 34f31343-413a-ff92-4d8a-49c43c8027b2
+		summarizeBy: none
+		sourceColumn: order_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column channel
+		dataType: string
+		lineageTag: d1aa4eac-a6cf-fa41-ffe2-a6f6f32f7012
+		summarizeBy: none
+		sourceColumn: channel
+
+		annotation SummarizationSetBy = Automatic
+
+	column sku_id
+		dataType: string
+		isHidden
+		lineageTag: 12660ae0-6810-b92a-e6cc-1d21f8971b8a
+		summarizeBy: none
+		sourceColumn: sku_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column point_id
+		dataType: string
+		lineageTag: d10b1545-d239-c200-f811-8d46326edd10
+		summarizeBy: none
+		sourceColumn: point_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column depot_id
+		dataType: string
+		isHidden
+		lineageTag: 6e09e969-8528-6650-dd63-f6fb804be3bb
+		summarizeBy: none
+		sourceColumn: depot_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column promised_days
+		dataType: int64
+		lineageTag: d3186deb-26a3-7292-eefc-2f7720373f7a
+		summarizeBy: none
+		sourceColumn: promised_days
+
+		annotation SummarizationSetBy = Automatic
+
+	column on_time
+		dataType: int64
+		lineageTag: 5cd5e6a8-d89a-fe9f-a47b-731d590f8d67
+		summarizeBy: none
+		sourceColumn: on_time
+
+		annotation SummarizationSetBy = Automatic
+
+	column in_full
+		dataType: int64
+		lineageTag: be7e2830-6b7f-7a2f-7020-eebbbec80b08
+		summarizeBy: none
+		sourceColumn: in_full
+
+		annotation SummarizationSetBy = Automatic
+
+	column otif_flag
+		dataType: int64
+		lineageTag: 7afff630-588a-5937-9a9c-15dc232dc4e9
+		summarizeBy: none
+		sourceColumn: otif_flag
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_customer_order = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(Text.TrimEnd(DataFolder, {"\", "/"}) & "\fact_customer_order.csv"), [Delimiter = ",", Columns = 10, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"order_id", type text}, {"order_date", type date}, {"channel", type text}, {"sku_id", type text}, {"point_id", type text}, {"depot_id", type text}, {"promised_days", Int64.Type}, {"on_time", Int64.Type}, {"in_full", Int64.Type}, {"otif_flag", Int64.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

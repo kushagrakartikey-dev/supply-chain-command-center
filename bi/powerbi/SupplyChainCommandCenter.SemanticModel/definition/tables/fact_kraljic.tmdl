@@ -1,0 +1,104 @@
+/// Kraljic axes per category (static desk score vs live supplier-risk feed).
+table fact_kraljic
+	lineageTag: 40a4c7dd-8a41-f261-2b9e-6ca33a1510a7
+
+	column category_id
+		dataType: string
+		isHidden
+		lineageTag: 5f8a075e-c00e-1fcd-a2f9-68af52ca6982
+		summarizeBy: none
+		sourceColumn: category_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column category
+		dataType: string
+		lineageTag: 3628be7a-89a0-d120-7529-04dd04ae216c
+		summarizeBy: none
+		sourceColumn: category
+
+		annotation SummarizationSetBy = Automatic
+
+	column supply_risk_static
+		dataType: double
+		lineageTag: 64bf1951-cda6-818b-7469-2c3c0870c4ee
+		summarizeBy: sum
+		sourceColumn: supply_risk_static
+
+		annotation SummarizationSetBy = Automatic
+
+	column supply_risk
+		dataType: double
+		lineageTag: 73f68cbd-6728-c968-5890-42ac60157f9b
+		summarizeBy: sum
+		sourceColumn: supply_risk
+
+		annotation SummarizationSetBy = Automatic
+
+	column profit_impact
+		dataType: double
+		lineageTag: 59c6f5fe-4271-7b3b-a9e0-01d1719d6061
+		summarizeBy: sum
+		sourceColumn: profit_impact
+
+		annotation SummarizationSetBy = Automatic
+
+	column quadrant_static
+		dataType: string
+		lineageTag: 8823d2a6-d84a-ba56-6851-aa95c9077e72
+		summarizeBy: none
+		sourceColumn: quadrant_static
+
+		annotation SummarizationSetBy = Automatic
+
+	column quadrant
+		dataType: string
+		lineageTag: dbf48608-9472-8f0b-a170-b830146b4cba
+		summarizeBy: none
+		sourceColumn: quadrant
+
+		annotation SummarizationSetBy = Automatic
+
+	column moved_by_risk_feed
+		dataType: int64
+		lineageTag: 3c95b4e4-0493-cea8-e8b8-1c0e2ced1442
+		summarizeBy: none
+		sourceColumn: moved_by_risk_feed
+
+		annotation SummarizationSetBy = Automatic
+
+	column hhi
+		dataType: double
+		lineageTag: 4ab29bfb-12ef-3e13-6c11-055326702352
+		summarizeBy: sum
+		sourceColumn: hhi
+
+		annotation SummarizationSetBy = Automatic
+
+	column annual_spend
+		dataType: double
+		lineageTag: 37a3ce59-cc4a-0d93-40bb-2dbdcb5534c6
+		summarizeBy: sum
+		sourceColumn: annual_spend
+
+		annotation SummarizationSetBy = Automatic
+
+	column p_fail_w
+		dataType: double
+		lineageTag: 7c278398-b83c-4aa4-2824-c3fa3bb4663e
+		summarizeBy: sum
+		sourceColumn: p_fail_w
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_kraljic = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(Text.TrimEnd(DataFolder, {"\", "/"}) & "\fact_kraljic.csv"), [Delimiter = ",", Columns = 11, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"category_id", type text}, {"category", type text}, {"supply_risk_static", type number}, {"supply_risk", type number}, {"profit_impact", type number}, {"quadrant_static", type text}, {"quadrant", type text}, {"moved_by_risk_feed", Int64.Type}, {"hhi", type number}, {"annual_spend", type number}, {"p_fail_w", type number}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

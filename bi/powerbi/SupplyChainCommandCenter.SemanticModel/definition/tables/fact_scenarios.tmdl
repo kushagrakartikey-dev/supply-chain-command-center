@@ -1,0 +1,103 @@
+/// What-if presets from the scenario engine.
+table fact_scenarios
+	lineageTag: dacf8d87-ace9-d753-652c-b579f66f6caf
+
+	column scenario_id
+		dataType: string
+		lineageTag: f28ff5d6-eb51-1b5a-25f4-ec30533ca25b
+		summarizeBy: none
+		sourceColumn: scenario_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column scenario
+		dataType: string
+		lineageTag: 5a54688a-b16b-64a8-e330-38294e49aa7e
+		summarizeBy: none
+		sourceColumn: scenario
+
+		annotation SummarizationSetBy = Automatic
+
+	column health
+		dataType: double
+		lineageTag: c47dafb5-38a5-e6ff-976d-38bcc3d7e182
+		summarizeBy: sum
+		sourceColumn: health
+
+		annotation SummarizationSetBy = Automatic
+
+	column fill_rate
+		dataType: double
+		lineageTag: b0ba9dc3-1653-6a14-8889-89b7408acc80
+		summarizeBy: none
+		sourceColumn: fill_rate
+
+		annotation SummarizationSetBy = Automatic
+
+	column fill_rate_replan
+		dataType: double
+		lineageTag: 5d073662-3575-8c9a-8a73-4cf5c150c853
+		summarizeBy: sum
+		sourceColumn: fill_rate_replan
+
+		annotation SummarizationSetBy = Automatic
+
+	column dio
+		dataType: double
+		lineageTag: c7b7ea76-b845-d4db-b344-af5158c559dc
+		summarizeBy: sum
+		sourceColumn: dio
+
+		annotation SummarizationSetBy = Automatic
+
+	column wc_to_protect_inr
+		dataType: double
+		lineageTag: 17e78074-7fd0-f7b9-0627-31e6a64c860e
+		summarizeBy: sum
+		sourceColumn: wc_to_protect_inr
+
+		annotation SummarizationSetBy = Automatic
+
+	column stockout_skus
+		dataType: int64
+		lineageTag: a0efd531-9bcb-cbc8-d49f-7c2f2eb13b5d
+		summarizeBy: none
+		sourceColumn: stockout_skus
+
+		annotation SummarizationSetBy = Automatic
+
+	column vehicles
+		dataType: double
+		lineageTag: 834907fb-5580-c8fb-0c2e-1e69a2c28a8f
+		summarizeBy: sum
+		sourceColumn: vehicles
+
+		annotation SummarizationSetBy = Automatic
+
+	column cost_per_delivery
+		dataType: double
+		lineageTag: 6f779450-3cf5-cd94-5bf0-ba14e029e91a
+		summarizeBy: sum
+		sourceColumn: cost_per_delivery
+
+		annotation SummarizationSetBy = Automatic
+
+	column procurement_cost_delta_inr
+		dataType: double
+		lineageTag: 1ea02c18-f605-6a8c-98f7-78226ec7fa01
+		summarizeBy: sum
+		sourceColumn: procurement_cost_delta_inr
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_scenarios = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(Text.TrimEnd(DataFolder, {"\", "/"}) & "\fact_scenarios.csv"), [Delimiter = ",", Columns = 11, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"scenario_id", type text}, {"scenario", type text}, {"health", type number}, {"fill_rate", type number}, {"fill_rate_replan", type number}, {"dio", type number}, {"wc_to_protect_inr", type number}, {"stockout_skus", Int64.Type}, {"vehicles", type number}, {"cost_per_delivery", type number}, {"procurement_cost_delta_inr", type number}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

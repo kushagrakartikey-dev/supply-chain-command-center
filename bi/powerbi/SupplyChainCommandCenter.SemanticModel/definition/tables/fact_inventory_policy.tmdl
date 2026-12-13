@@ -1,0 +1,234 @@
+/// Per-SKU policy: demand, lead time, SS, ROP, order qty, fill rates, inventory values, excess.
+table fact_inventory_policy
+	lineageTag: acf1a794-4d18-0031-cae8-3f67fcd443e1
+
+	column sku_id
+		dataType: string
+		isHidden
+		lineageTag: 1cac4142-ae08-2be4-d807-21e5c41b023e
+		summarizeBy: none
+		sourceColumn: sku_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column category_id
+		dataType: string
+		isHidden
+		lineageTag: 44987cac-6105-2f63-bda1-ad0c0dfda4bd
+		summarizeBy: none
+		sourceColumn: category_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column family
+		dataType: string
+		lineageTag: f042cbdc-4185-48da-cf75-73067e54affd
+		summarizeBy: none
+		sourceColumn: family
+
+		annotation SummarizationSetBy = Automatic
+
+	column abc
+		dataType: string
+		lineageTag: d449c041-6c94-f9a2-c3a9-35c702b69f2c
+		summarizeBy: none
+		sourceColumn: abc
+
+		annotation SummarizationSetBy = Automatic
+
+	column xyz
+		dataType: string
+		lineageTag: ceb74d04-dae2-6490-4981-ad249f79b7c4
+		summarizeBy: none
+		sourceColumn: xyz
+
+		annotation SummarizationSetBy = Automatic
+
+	column supplier_id
+		dataType: string
+		isHidden
+		lineageTag: 9be2fd90-cfc7-90c1-1f4b-cd9fabf347dd
+		summarizeBy: none
+		sourceColumn: supplier_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column rerouted
+		dataType: int64
+		lineageTag: 2e782327-0d72-7779-c021-6d9f3264cefe
+		summarizeBy: none
+		sourceColumn: rerouted
+
+		annotation SummarizationSetBy = Automatic
+
+	column mu_weekly
+		dataType: double
+		lineageTag: f91b8c03-c21d-2174-a9f0-f9d363d79c83
+		summarizeBy: sum
+		sourceColumn: mu_weekly
+
+		annotation SummarizationSetBy = Automatic
+
+	column sigma_weekly
+		dataType: double
+		lineageTag: 5f7c2404-7299-256b-4af6-3e098519caeb
+		summarizeBy: sum
+		sourceColumn: sigma_weekly
+
+		annotation SummarizationSetBy = Automatic
+
+	column lt_weeks
+		dataType: double
+		lineageTag: adcec898-a54a-e348-27cf-f37843345651
+		summarizeBy: sum
+		sourceColumn: lt_weeks
+
+		annotation SummarizationSetBy = Automatic
+
+	column lt_sd_weeks
+		dataType: double
+		lineageTag: 40fcf840-b6b1-f95a-2e66-2b9b114280e0
+		summarizeBy: sum
+		sourceColumn: lt_sd_weeks
+
+		annotation SummarizationSetBy = Automatic
+
+	column z
+		dataType: double
+		lineageTag: 3676e897-9f66-cbcc-ad8f-f3201a75be82
+		summarizeBy: sum
+		sourceColumn: z
+
+		annotation SummarizationSetBy = Automatic
+
+	column ss_units
+		dataType: double
+		lineageTag: c4cc5c25-0bff-a50a-b3f1-632e51328ae4
+		summarizeBy: sum
+		sourceColumn: ss_units
+
+		annotation SummarizationSetBy = Automatic
+
+	column rop_units
+		dataType: double
+		lineageTag: 61967103-35b7-cd7b-50c4-d696578298e6
+		summarizeBy: sum
+		sourceColumn: rop_units
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_qty
+		dataType: double
+		lineageTag: 7532abd5-cdd8-d45c-13d0-c5ec5d22ad26
+		summarizeBy: sum
+		sourceColumn: order_qty
+
+		annotation SummarizationSetBy = Automatic
+
+	column fill_rate_opt
+		dataType: double
+		lineageTag: 4b9dd144-f9da-5002-5466-192782c56414
+		summarizeBy: sum
+		sourceColumn: fill_rate_opt
+
+		annotation SummarizationSetBy = Automatic
+
+	column fill_rate_base
+		dataType: double
+		lineageTag: ff6d314e-2d1f-b7b9-b96e-cffb7837332a
+		summarizeBy: sum
+		sourceColumn: fill_rate_base
+
+		annotation SummarizationSetBy = Automatic
+
+	column ss_value
+		dataType: double
+		lineageTag: c95915f9-0920-720e-b234-aa032691e2e6
+		summarizeBy: sum
+		sourceColumn: ss_value
+
+		annotation SummarizationSetBy = Automatic
+
+	column ss_base_value
+		dataType: double
+		lineageTag: d2b07399-1977-2b61-62f0-8534645d0f39
+		summarizeBy: sum
+		sourceColumn: ss_base_value
+
+		annotation SummarizationSetBy = Automatic
+
+	column avg_inv_opt_value
+		dataType: double
+		lineageTag: dce6c155-b6ef-3edd-2fd9-5d41ab2efc08
+		summarizeBy: sum
+		sourceColumn: avg_inv_opt_value
+
+		annotation SummarizationSetBy = Automatic
+
+	column avg_inv_base_value
+		dataType: double
+		lineageTag: 40bfd0ad-36b9-3e3f-54a9-9853971f0871
+		summarizeBy: sum
+		sourceColumn: avg_inv_base_value
+
+		annotation SummarizationSetBy = Automatic
+
+	column on_hand_value
+		dataType: double
+		lineageTag: ebdfa911-b3bd-4500-2d18-1cf8691b275a
+		summarizeBy: sum
+		sourceColumn: on_hand_value
+
+		annotation SummarizationSetBy = Automatic
+
+	column excess_value
+		dataType: double
+		lineageTag: cc865d07-f331-451c-dc80-4c0de9746836
+		summarizeBy: sum
+		sourceColumn: excess_value
+
+		annotation SummarizationSetBy = Automatic
+
+	column revenue_week
+		dataType: double
+		lineageTag: 6b08a01e-d12b-707c-4eb7-952e2e14c33c
+		summarizeBy: sum
+		sourceColumn: revenue_week
+
+		annotation SummarizationSetBy = Automatic
+
+	column cogs_week
+		dataType: double
+		lineageTag: d5d8eb8c-6636-e8db-9e39-097465260d74
+		summarizeBy: sum
+		sourceColumn: cogs_week
+
+		annotation SummarizationSetBy = Automatic
+
+	column unit_cost
+		dataType: double
+		lineageTag: 9182ad36-9c13-f31b-feee-42c83e437afe
+		summarizeBy: sum
+		sourceColumn: unit_cost
+
+		annotation SummarizationSetBy = Automatic
+
+	column unit_price
+		dataType: double
+		lineageTag: 3717362a-a4ff-d1c3-fe02-ee5402f44fc4
+		summarizeBy: sum
+		sourceColumn: unit_price
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_inventory_policy = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(Text.TrimEnd(DataFolder, {"\", "/"}) & "\fact_inventory_policy.csv"), [Delimiter = ",", Columns = 27, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"sku_id", type text}, {"category_id", type text}, {"family", type text}, {"abc", type text}, {"xyz", type text}, {"supplier_id", type text}, {"rerouted", Int64.Type}, {"mu_weekly", type number}, {"sigma_weekly", type number}, {"lt_weeks", type number}, {"lt_sd_weeks", type number}, {"z", type number}, {"ss_units", type number}, {"rop_units", type number}, {"order_qty", type number}, {"fill_rate_opt", type number}, {"fill_rate_base", type number}, {"ss_value", type number}, {"ss_base_value", type number}, {"avg_inv_opt_value", type number}, {"avg_inv_base_value", type number}, {"on_hand_value", type number}, {"excess_value", type number}, {"revenue_week", type number}, {"cogs_week", type number}, {"unit_cost", type number}, {"unit_price", type number}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

@@ -1,0 +1,71 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: lint + tests (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+      - name: Install
+        run: pip install -r requirements.txt -r requirements-bi.txt
+      - name: LibreOffice (headless recalculation of the Excel workbook)
+        if: matrix.python-version == '3.12'
+        run: sudo apt-get update -q && sudo apt-get install -y -q --no-install-recommends libreoffice-calc
+      - name: Lint
+        run: |
+          ruff check .
+          ruff format --check .
+      - name: Unit, optimisation, cross-module and export tests
+        run: pytest -q
+      - name: One-command pipeline (fast budgets) and deliverable validation
+        run: |
+          python run_demo.py --modules all --export-reports --fast --no-browser
+          python - <<'PY'
+          import json
+          from openpyxl import load_workbook
+          wb = load_workbook("outputs/Supply_Chain_Command_Center.xlsx")
+          assert len(wb.sheetnames) == 6, wb.sheetnames
+          p = json.load(open("docs/data/payload.json"))
+          reg = json.load(open("outputs/command_center/kpi_registry.json"))
+          assert abs(p["health"]["today"] - reg["health"]["today"]) < 1e-6
+          assert len(reg["kpis"]) >= 100
+          for f in ("bi/tableau/Supply_Chain_Command_Center.twb", "bi/powerbi/SupplyChainCommandCenter.pbip", "bi/powerbi/measures.dax"):
+              open(f).close()
+          print("deliverables ok | health", round(reg["health"]["today"], 1), "->", round(reg["health"]["plan"], 1))
+          PY
+
+  smoke:
+    name: dashboard smoke test (Chromium)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install
+        run: |
+          pip install -r requirements.txt playwright
+          python -m playwright install --with-deps chromium
+      - name: Every view of the committed docs/ site renders without a JavaScript error
+        run: pytest -m smoke -q -o addopts="" tests/test_dashboard_smoke.py

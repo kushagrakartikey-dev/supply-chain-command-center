@@ -1,0 +1,270 @@
+// Supply Chain Command Center - DAX measure library
+// Author: Kushagra Kartikey | https://github.com/kushagrakartikey-dev | All data synthetic (Bharat Auto Components Ltd).
+// Paste into DAX Studio connected to the opened PBIP model. EVALUATE returns the headline values; each must equal
+// the KPI registry (outputs/command_center/kpi_registry.json) - mapping in the comment beside each measure.
+
+DEFINE
+
+    // ===================== Command Center =====================
+    // Weighted cross-module Health Score (0-100) once the recommended plan is executed.  [registry: health.plan]
+    MEASURE _Measures[Health Score (Plan)] =
+        VAR _w = SUM ( fact_health[weight] )
+        RETURN
+            DIVIDE ( SUMX ( fact_health, fact_health[score_plan] * fact_health[weight] ), _w )
+    // Same weights applied to today's as-is / current-practice domain scores.  [registry: health.today]
+    MEASURE _Measures[Health Score (Today)] =
+        VAR _w = SUM ( fact_health[weight] )
+        RETURN
+            DIVIDE ( SUMX ( fact_health, fact_health[score_today] * fact_health[weight] ), _w )
+    // Headline Health Score shown on the War Room gauge (plan executed).
+    MEASURE _Measures[Cross-Module Health Score] =
+        [Health Score (Plan)]
+    // Points gained if the plan is executed.
+    MEASURE _Measures[Health Uplift] =
+        [Health Score (Plan)] - [Health Score (Today)]
+    // Healthy >= 75, Watch >= 55, otherwise At risk.
+    MEASURE _Measures[Health Band] =
+        VAR _s = [Health Score (Plan)]
+        RETURN
+            SWITCH ( TRUE (), _s >= 75, "Healthy", _s >= 55, "Watch", "At risk" )
+    // RAG hex colour for the Health Score (conditional formatting).
+    MEASURE _Measures[Health Color] =
+        VAR _s = [Health Score (Plan)]
+        RETURN
+            SWITCH ( TRUE (), _s >= 75, "#3C8D5A", _s >= 55, "#E3A21A", "#C2413B" )
+    // Domain score in the current module context (plan executed).
+    MEASURE _Measures[Domain Score (Plan)] =
+        AVERAGE ( fact_health[score_plan] )
+    // Domain score in the current module context (today).
+    MEASURE _Measures[Domain Score (Today)] =
+        AVERAGE ( fact_health[score_today] )
+    // Registry value of the KPI in context (single source of truth).
+    MEASURE _Measures[KPI Value] =
+        SUM ( fact_kpi[value] )
+    // Registry target of the KPI in context.
+    MEASURE _Measures[KPI Target] =
+        SUM ( fact_kpi[target] )
+    // Prior-period or baseline value of the KPI in context.
+    MEASURE _Measures[KPI Prior] =
+        SUM ( fact_kpi[prior] )
+    // Value minus prior.
+    MEASURE _Measures[KPI Delta] =
+        [KPI Value] - [KPI Prior]
+    // RAG status of the KPI in context.
+    MEASURE _Measures[KPI Status] =
+        SELECTEDVALUE ( fact_kpi[status], "mixed" )
+    // Hex colour for the KPI status (conditional formatting).
+    MEASURE _Measures[KPI Status Color] =
+        SWITCH ( [KPI Status], "green", "#3C8D5A", "amber", "#E3A21A", "red", "#C2413B", "#6B7A90" )
+    // Expected annual INR impact of the War Room top-5 alerts.
+    MEASURE _Measures[Top-5 Alert Impact (INR Cr)] =
+        DIVIDE ( CALCULATE ( SUM ( fact_alerts[impact_inr] ), fact_alerts[top5] = 1 ), 10000000 )
+    // INR value carried across module interfaces (Sankey).
+    MEASURE _Measures[Cross-Module Flow Value (INR Cr)] =
+        DIVIDE ( SUM ( fact_flows[value_inr] ), 10000000 )
+
+    // ===================== Sourcing =====================
+    // 12-month addressable spend from PO lines.
+    MEASURE _Measures[Annual Spend (INR)] =
+        SUM ( fact_purchase_order[po_value] )
+    // Sum of the four independently priced savings levers.
+    MEASURE _Measures[Addressable Savings (INR)] =
+        SUM ( fact_savings_levers[saving_inr] )
+    // Addressable savings in crore.
+    MEASURE _Measures[Addressable Savings (INR Cr)] =
+        DIVIDE ( [Addressable Savings (INR)], 10000000 )
+    // Addressable savings as a share of 12-month spend.  [registry: sourcing.addressable_savings_pct]
+    MEASURE _Measures[Addressable Savings %] =
+        DIVIDE ( [Addressable Savings (INR)], CALCULATE ( [Annual Spend (INR)], REMOVEFILTERS () ) )
+
+    // ===================== Planning =====================
+    // Weekly sales units (history).
+    MEASURE _Measures[Sales Units] =
+        SUM ( fact_demand[sales] )
+    // Ensemble forecast units (12-week horizon).
+    MEASURE _Measures[Forecast Units] =
+        SUM ( fact_demand[forecast] )
+    // Consensus plan units (after overrides and capacity caps).
+    MEASURE _Measures[Consensus Units] =
+        SUM ( fact_demand[consensus] )
+    // Backtest WMAPE of the ensemble at SKU-week level; censored weeks excluded.  [registry: planning.forecast_wmape_sku]
+    MEASURE _Measures[Forecast WMAPE (SKU-week)] =
+        VAR _bt = FILTER ( fact_demand, fact_demand[bt_flag] = 1 && fact_demand[bt_censored] = 0 )
+        RETURN
+            DIVIDE ( SUMX ( _bt, ABS ( fact_demand[bt_actual] - fact_demand[bt_ensemble] ) ), SUMX ( _bt, fact_demand[bt_actual] ) )
+    // Same window for the 8-week moving-average planner baseline.
+    MEASURE _Measures[Planner WMAPE (SKU-week)] =
+        VAR _bt = FILTER ( fact_demand, fact_demand[bt_flag] = 1 && fact_demand[bt_censored] = 0 )
+        RETURN
+            DIVIDE ( SUMX ( _bt, ABS ( fact_demand[bt_actual] - fact_demand[bt_planner] ) ), SUMX ( _bt, fact_demand[bt_actual] ) )
+    // Ensemble WMAPE at the S&OP decision level (family x month).  [registry: planning.forecast_wmape_family]
+    MEASURE _Measures[Forecast WMAPE (Family-month)] =
+        VAR _t =
+            ADDCOLUMNS (
+                SUMMARIZE (
+                    FILTER ( fact_demand, fact_demand[bt_flag] = 1 && fact_demand[bt_censored] = 0 ),
+                    dim_sku[family],
+                    dim_date[month_start]
+                ),
+                "@a", CALCULATE ( SUM ( fact_demand[bt_actual] ), fact_demand[bt_flag] = 1, fact_demand[bt_censored] = 0 ),
+                "@f", CALCULATE ( SUM ( fact_demand[bt_ensemble] ), fact_demand[bt_flag] = 1, fact_demand[bt_censored] = 0 )
+            )
+        RETURN
+            DIVIDE ( SUMX ( _t, ABS ( [@a] - [@f] ) ), SUMX ( _t, [@a] ) )
+    // Planner baseline at family x month.
+    MEASURE _Measures[Planner WMAPE (Family-month)] =
+        VAR _t =
+            ADDCOLUMNS (
+                SUMMARIZE (
+                    FILTER ( fact_demand, fact_demand[bt_flag] = 1 && fact_demand[bt_censored] = 0 ),
+                    dim_sku[family],
+                    dim_date[month_start]
+                ),
+                "@a", CALCULATE ( SUM ( fact_demand[bt_actual] ), fact_demand[bt_flag] = 1, fact_demand[bt_censored] = 0 ),
+                "@f", CALCULATE ( SUM ( fact_demand[bt_planner] ), fact_demand[bt_flag] = 1, fact_demand[bt_censored] = 0 )
+            )
+        RETURN
+            DIVIDE ( SUMX ( _t, ABS ( [@a] - [@f] ) ), SUMX ( _t, [@a] ) )
+    // Headline forecast error (WMAPE, family-month) as reported in the War Room.
+    MEASURE _Measures[Forecast MAPE] =
+        [Forecast WMAPE (Family-month)]
+    // Signed backtest bias: (forecast - actual) / actual.  [registry: planning.forecast_bias]
+    MEASURE _Measures[Forecast Bias] =
+        VAR _bt = FILTER ( fact_demand, fact_demand[bt_flag] = 1 && fact_demand[bt_censored] = 0 )
+        RETURN
+            DIVIDE ( SUMX ( _bt, fact_demand[bt_ensemble] - fact_demand[bt_actual] ), SUMX ( _bt, fact_demand[bt_actual] ) )
+    // Customer orders delivered on time and in full.  [registry: planning.otif_12m]
+    MEASURE _Measures[OTIF %] =
+        AVERAGE ( fact_customer_order[otif_flag] )
+
+    // ===================== Process =====================
+    // Mean within-subgroup Cpk across the 12 steps (last 90 days).  [registry: process.avg_cpk]
+    MEASURE _Measures[Avg Cpk] =
+        AVERAGE ( fact_process_capability[cpk] )
+    // Mean Cpk after centring and removing the identified assignable causes (projection).  [registry: process.cpk_projected]
+    MEASURE _Measures[Projected Cpk] =
+        AVERAGE ( fact_process_capability[cpk_after] )
+    // Distance to the six-sigma-capable threshold.
+    MEASURE _Measures[Cpk Gap to 1.33] =
+        1.33 - [Avg Cpk]
+    // Count of steps with Cpk below 1.33.
+    MEASURE _Measures[Steps Below 1.33] =
+        COUNTROWS ( FILTER ( fact_process_capability, fact_process_capability[cpk] < 1.33 ) ) + 0
+    // Product of step yields.  [registry: process.rty]
+    MEASURE _Measures[Rolled Throughput Yield] =
+        PRODUCTX ( fact_process_capability, fact_process_capability[yield] )
+    // Monitored subgroups with at least one Western Electric rule hit.
+    MEASURE _Measures[SPC Violations] =
+        SUM ( fact_spc[violation_flag] )
+
+    // ===================== Procurement =====================
+    // Value- and severity-weighted share of 12-month spend without a policy breach (0-100).  [registry: procurement.compliance_score]
+    MEASURE _Measures[Policy Compliance Score] =
+        100 * ( 1 - DIVIDE ( SUMX ( fact_purchase_order, fact_purchase_order[po_value] * fact_purchase_order[severity] ),
+            SUM ( fact_purchase_order[po_value] ) ) )
+    // Priced leakage: off-contract premium, quotes, splits, non-preferred, late-payment interest.
+    MEASURE _Measures[Policy Leakage (INR)] =
+        SUM ( fact_purchase_order[leakage_inr] )
+    // Policy leakage in crore.  [registry: procurement.policy_leakage_cr]
+    MEASURE _Measures[Policy Leakage (INR Cr)] =
+        DIVIDE ( [Policy Leakage (INR)], 10000000 )
+    // Share of spend bought off contract or above contract price.
+    MEASURE _Measures[Off-contract Share] =
+        DIVIDE ( CALCULATE ( SUM ( fact_purchase_order[po_value] ), fact_purchase_order[off_contract_flag] = 1 ),
+            SUM ( fact_purchase_order[po_value] ) )
+    // Spend-weighted total cost of ownership above purchase price.  [registry: procurement.tco_uplift]
+    MEASURE _Measures[TCO Uplift %] =
+        DIVIDE ( SUMX ( fact_supplier_tco, fact_supplier_tco[tco] * fact_supplier_tco[annual_spend_inr] ),
+            SUMX ( fact_supplier_tco, fact_supplier_tco[price] * fact_supplier_tco[annual_spend_inr] ) ) - 1
+    // Suppliers in the High failure-risk band.  [registry: procurement.high_risk_suppliers]
+    MEASURE _Measures[High-Risk Supplier Count] =
+        CALCULATE ( COUNTROWS ( fact_supplier_risk ), fact_supplier_risk[band] = "High" ) + 0
+    // Share of 12-month spend with High-risk suppliers.  [registry: procurement.high_risk_spend_share]
+    MEASURE _Measures[High-Risk Spend %] =
+        DIVIDE ( CALCULATE ( SUM ( fact_supplier_tco[annual_spend_inr] ), fact_supplier_tco[risk_band] = "High" ),
+            SUM ( fact_supplier_tco[annual_spend_inr] ) )
+    // Mean 60-180 day failure probability.
+    MEASURE _Measures[Avg Failure Probability] =
+        AVERAGE ( fact_supplier_risk[p_fail] )
+
+    // ===================== Inventory =====================
+    // Revenue-weighted expected fill rate under the optimized (s, Q) policy.  [registry: inventory.fill_rate]
+    MEASURE _Measures[Fill Rate] =
+        DIVIDE ( SUMX ( fact_inventory_policy, fact_inventory_policy[fill_rate_opt] * fact_inventory_policy[revenue_week] ),
+            SUM ( fact_inventory_policy[revenue_week] ) )
+    // Same weighting under today's monthly 8-week-cover practice.
+    MEASURE _Measures[Fill Rate (Current Practice)] =
+        DIVIDE ( SUMX ( fact_inventory_policy, fact_inventory_policy[fill_rate_base] * fact_inventory_policy[revenue_week] ),
+            SUM ( fact_inventory_policy[revenue_week] ) )
+    // Days inventory outstanding on today's stock.  [registry: inventory.dio_current]
+    MEASURE _Measures[DIO (Current)] =
+        DIVIDE ( SUM ( fact_inventory_policy[on_hand_value] ), DIVIDE ( SUM ( fact_inventory_policy[cogs_week] ), 7 ) )
+    // Days inventory outstanding under the optimized policy (SS + Q/2 + forward stock).  [registry: inventory.dio_optimized]
+    MEASURE _Measures[DIO (Optimized)] =
+        DIVIDE ( SUM ( fact_inventory_policy[avg_inv_opt_value] ), DIVIDE ( SUM ( fact_inventory_policy[cogs_week] ), 7 ) )
+    // Days of inventory released.
+    MEASURE _Measures[DIO Reduction (Days)] =
+        [DIO (Current)] - [DIO (Optimized)]
+    // Inventory today minus optimized average inventory.
+    MEASURE _Measures[Working Capital Release (INR)] =
+        SUM ( fact_inventory_policy[on_hand_value] ) - SUM ( fact_inventory_policy[avg_inv_opt_value] )
+    // Working capital release in crore.  [registry: inventory.wc_release_cr]
+    MEASURE _Measures[Working Capital Release (INR Cr)] =
+        DIVIDE ( [Working Capital Release (INR)], 10000000 )
+    // Excess & obsolete stock (beyond 90 days forward demand and the policy maximum).
+    MEASURE _Measures[E&O Value (INR)] =
+        SUM ( fact_inventory_policy[excess_value] )
+    // Safety stock at cost under the optimized policy.
+    MEASURE _Measures[Safety Stock Value (Optimized)] =
+        SUM ( fact_inventory_policy[ss_value] )
+    // Planner's 4-week buffer at cost.
+    MEASURE _Measures[Safety Stock Value (Current)] =
+        SUM ( fact_inventory_policy[ss_base_value] )
+
+    // ===================== Logistics =====================
+    // OR-Tools CVRPTW plan: total cost / orders (representative day).  [registry: logistics.cost_per_delivery]
+    MEASURE _Measures[Last-Mile Cost per Delivery] =
+        DIVIDE ( CALCULATE ( SUM ( fact_logistics_plan[total_cost] ), fact_logistics_plan[plan] = "optimized" ),
+            CALCULATE ( SUM ( fact_logistics_plan[orders] ), fact_logistics_plan[plan] = "optimized" ) )
+    // Beat-planning baseline: total cost / orders.
+    MEASURE _Measures[Last-Mile Cost per Delivery (Baseline)] =
+        DIVIDE ( CALCULATE ( SUM ( fact_logistics_plan[total_cost] ), fact_logistics_plan[plan] = "baseline" ),
+            CALCULATE ( SUM ( fact_logistics_plan[orders] ), fact_logistics_plan[plan] = "baseline" ) )
+    // Cost reduction of the optimized plan versus baseline.
+    MEASURE _Measures[Last-Mile Saving %] =
+        1 - DIVIDE ( [Last-Mile Cost per Delivery], [Last-Mile Cost per Delivery (Baseline)] )
+    // Vehicles dispatched in the optimized plan.  [registry: logistics.vehicles_used]
+    MEASURE _Measures[Vehicles Used] =
+        CALCULATE ( COUNTROWS ( fact_routes ), fact_routes[plan] = "optimized" ) + 0
+    // Vehicles dispatched by beat planning.
+    MEASURE _Measures[Vehicles Used (Baseline)] =
+        CALCULATE ( COUNTROWS ( fact_routes ), fact_routes[plan] = "baseline" ) + 0
+    // Deliveries inside their time window (optimized plan, time-dependent traffic).  [registry: logistics.on_time]
+    MEASURE _Measures[On-time Delivery %] =
+        CALCULATE ( AVERAGE ( fact_logistics_plan[on_time_all] ), fact_logistics_plan[plan] = "optimized" )
+
+EVALUATE
+ROW (
+    "Health Score (Plan)", [Health Score (Plan)],
+    "Health Score (Today)", [Health Score (Today)],
+    "Addressable Savings %", [Addressable Savings %],
+    "Forecast WMAPE (Family-month)", [Forecast WMAPE (Family-month)],
+    "Forecast WMAPE (SKU-week)", [Forecast WMAPE (SKU-week)],
+    "Forecast Bias", [Forecast Bias],
+    "OTIF %", [OTIF %],
+    "Avg Cpk", [Avg Cpk],
+    "Projected Cpk", [Projected Cpk],
+    "Rolled Throughput Yield", [Rolled Throughput Yield],
+    "Policy Compliance Score", [Policy Compliance Score],
+    "Policy Leakage (INR Cr)", [Policy Leakage (INR Cr)],
+    "TCO Uplift %", [TCO Uplift %],
+    "High-Risk Spend %", [High-Risk Spend %],
+    "High-Risk Supplier Count", [High-Risk Supplier Count],
+    "Fill Rate", [Fill Rate],
+    "DIO (Current)", [DIO (Current)],
+    "DIO (Optimized)", [DIO (Optimized)],
+    "Working Capital Release (INR Cr)", [Working Capital Release (INR Cr)],
+    "Last-Mile Cost per Delivery", [Last-Mile Cost per Delivery],
+    "Vehicles Used", [Vehicles Used],
+    "On-time Delivery %", [On-time Delivery %]
+)

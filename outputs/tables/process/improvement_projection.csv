@@ -1,0 +1,13 @@
+step,step_name,cpk,sigma_within,lsl,usl,target,cpk_after,action
+1,Casting deburr,1.076058895822529,5.723943696060634,20.0,60.0,40.0,1.6638545082761829,Centre on target + remove assignable causes
+2,CNC rough machining,0.8437310204267303,0.018648562147702274,24.95,25.05,25.0,1.276748503232876,Centre on target + remove assignable causes
+3,CNC finish machining,0.9890694519284438,0.13026906786408074,0.4,1.2,0.8,1.462175124143271,Centre on target + remove assignable causes
+4,Heat treatment,1.0118987175653333,0.9438594630744243,28.0,34.0,31.0,1.513542518203035,Centre on target + remove assignable causes
+5,Bearing press-fit,0.8513699798381935,0.7786647558994936,10.0,14.0,12.0,1.2230949778647506,Centre on target + remove assignable causes
+6,Seal installation,0.8739360605385096,1.8537359956689279,20.0,30.0,25.0,1.2844074811705888,Centre on target + remove assignable causes
+7,Fastening & torque,1.0905093375814008,1.1959094455590586,41.0,49.0,45.0,1.5927308809501668,Centre on target + remove assignable causes
+8,Sensor mounting,0.8084765459568889,0.08150882137511545,0.6,1.0,0.8,1.168439116544155,Centre on target + remove assignable causes
+9,Harness crimp check,0.750150843987688,0.038502356612846726,1.55,1.75,1.65,1.2367826753534081,Centre on target + remove assignable causes
+10,Painting & curing,0.7649197827700849,3.5202883984586477,55.0,75.0,65.0,1.3527030239879647,Centre on target + remove assignable causes
+11,Leak test,0.7117726589557585,0.9078007388299736,0.0,4.0,2.0,1.0491079282535465,Centre on target + remove assignable causes
+12,Final inspection & pack,1.1729658658833397,0.1652820770039169,119.4,120.6,120.0,1.7286465108222964,Centre on target + remove assignable causes

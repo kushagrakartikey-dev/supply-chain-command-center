@@ -1,0 +1,72 @@
+step,step_name,machine,date,shift,rule,rules,xbar,action
+2,CNC rough machining,M1,2025-10-31,C,4,4,25.020048,Instability: 2 of 3 points beyond 2-sigma. Review operator method and fixture clamping on this shift.
+2,CNC rough machining,M1,2025-11-01,A,4,4,24.990676,Instability: 2 of 3 points beyond 2-sigma. Review operator method and fixture clamping on this shift.
+2,CNC rough machining,M1,2025-11-05,B,2,2,24.994144,Process shift: 9 points one side of centre. Re-centre the process and check material lot / offset.
+2,CNC rough machining,M1,2025-12-03,C,3,3,25.015849999999997,Trend: 6 points steadily rising or falling. Inspect tool wear and schedule the tool change.
+2,CNC rough machining,M1,2025-12-13,C,1,1,25.027272,Stop and contain: point beyond 3-sigma. Quarantine the subgroup's output and check the machine set-up.
+2,CNC rough machining,M1,2025-12-14,B,4,4,25.014832000000002,Instability: 2 of 3 points beyond 2-sigma. Review operator method and fixture clamping on this shift.
+3,CNC finish machining,M2,2025-11-05,A,2,2,0.7638480000000001,Process shift: 9 points one side of centre. Re-centre the process and check material lot / offset.
+3,CNC finish machining,M2,2025-11-05,B,2,2,0.736482,Process shift: 9 points one side of centre. Re-centre the process and check material lot / offset.
+3,CNC finish machining,M2,2025-11-13,B,4,4,0.931686,Instability: 2 of 3 points beyond 2-sigma. Review operator method and fixture clamping on this shift.
+3,CNC finish machining,M2,2025-11-13,C,4,4,0.965926,Instability: 2 of 3 points beyond 2-sigma. Review operator method and fixture clamping on this shift.
+3,CNC finish machining,M2,2025-11-14,A,4,4,0.786666,Instability: 2 of 3 points beyond 2-sigma. Review operator method and fixture clamping on this shift.
+3,CNC finish machining,M2,2025-11-22,C,1,1,0.9914439999999999,Stop and contain: point beyond 3-sigma. Quarantine the subgroup's output and check the machine set-up.
+3,CNC finish machining,M2,2025-12-13,C,1,1,1.025482,Stop and contain: point beyond 3-sigma. Quarantine the subgroup's output and check the machine set-up.
+3,CNC finish machining,M2,2025-12-27,C,1,1,0.9888640000000001,Stop and contain: point beyond 3-sigma. Quarantine the subgroup's output and check the machine set-up.
+4,Heat treatment,M2,2025-11-12,C,4,4,31.736518,Instability: 2 of 3 points beyond 2-sigma. Review operator method and fixture clamping on this shift.
+4,Heat treatment,M2,2025-12-24,B,1,1,29.379904,Stop and contain: point beyond 3-sigma. Quarantine the subgroup's output and check the machine set-up.
+5,Bearing press-fit,M3,2025-11-28,C,1,1,13.235320000000002,Stop and contain: point beyond 3-sigma. Quarantine the subgroup's output and check the machine set-up.
+5,Bearing press-fit,M3,2025-12-15,C,4,4,11.204728,Instability: 2 of 3 points beyond 2-sigma. Review operator method and fixture clamping on this shift.
+5,Bearing press-fit,M3,2025-12-16,C,1,1,13.176128,Stop and contain: point beyond 3-sigma. Quarantine the subgroup's output and check the machine set-up.
+5,Bearing press-fit,M3,2025-12-17,C,1,1,13.799817999999998,Stop and contain: point beyond 3-sigma. Quarantine the subgroup's output and check the machine set-up.
+5,Bearing press-fit,M3,2025-12-19,C,1,1,10.07521,Stop and contain: point beyond 3-sigma. Quarantine the subgroup's output and check the machine set-up.
+5,Bearing press-fit,M3,2025-12-23,A,4,4,11.303132000000002,Instability: 2 of 3 points beyond 2-sigma. Review operator method and fixture clamping on this shift.
+5,Bearing press-fit,M3,2025-12-23,B,4,4,11.254672,Instability: 2 of 3 points beyond 2-sigma. Review operator method and fixture clamping on this shift.
+5,Bearing press-fit,M3,2025-12-23,C,4,4,12.022219999999999,Instability: 2 of 3 points beyond 2-sigma. Review operator method and fixture clamping on this shift.
+6,Seal installation,M3,2025-11-15,C,1,1,20.844074,Stop and contain: point beyond 3-sigma. Quarantine the subgroup's output and check the machine set-up.
+6,Seal installation,M3,2025-11-19,C,1,1,28.350344,Stop and contain: point beyond 3-sigma. Quarantine the subgroup's output and check the machine set-up.
+6,Seal installation,M3,2025-11-27,C,1,1,29.155883999999997,Stop and contain: point beyond 3-sigma. Quarantine the subgroup's output and check the machine set-up.
+6,Seal installation,M3,2025-12-27,A,1,1,27.97161,Stop and contain: point beyond 3-sigma. Quarantine the subgroup's output and check the machine set-up.
+6,Seal installation,M3,2025-12-28,C,1,1,20.92302,Stop and contain: point beyond 3-sigma. Quarantine the subgroup's output and check the machine set-up.
+7,Fastening & torque,M4,2025-12-12,C,1,1,43.018302,Stop and contain: point beyond 3-sigma. Quarantine the subgroup's output and check the machine set-up.
+7,Fastening & torque,M4,2025-12-13,A,4,4,43.971222,Instability: 2 of 3 points beyond 2-sigma. Review operator method and fixture clamping on this shift.
+7,Fastening & torque,M4,2025-12-13,B,4,4,44.303716,Instability: 2 of 3 points beyond 2-sigma. Review operator method and fixture clamping on this shift.
+7,Fastening & torque,M4,2025-12-24,A,1,1,47.27957,Stop and contain: point beyond 3-sigma. Quarantine the subgroup's output and check the machine set-up.
+8,Sensor mounting,M4,2025-11-10,A,4,4,0.7292860000000001,Instability: 2 of 3 points beyond 2-sigma. Review operator method and fixture clamping on this shift.
+8,Sensor mounting,M4,2025-11-10,B,4,4,0.7974880000000001,Instability: 2 of 3 points beyond 2-sigma. Review operator method and fixture clamping on this shift.
+8,Sensor mounting,M4,2025-11-14,C,1,1,0.684494,Stop and contain: point beyond 3-sigma. Quarantine the subgroup's output and check the machine set-up.
+8,Sensor mounting,M4,2025-11-21,C,2,2,0.818774,Process shift: 9 points one side of centre. Re-centre the process and check material lot / offset.
+8,Sensor mounting,M4,2025-11-22,A,2,2,0.8064959999999999,Process shift: 9 points one side of centre. Re-centre the process and check material lot / offset.
+8,Sensor mounting,M4,2025-11-22,B,2,2,0.8581240000000001,Process shift: 9 points one side of centre. Re-centre the process and check material lot / offset.
+8,Sensor mounting,M4,2025-12-26,C,1,1,0.9322140000000001,Stop and contain: point beyond 3-sigma. Quarantine the subgroup's output and check the machine set-up.
+9,Harness crimp check,M5,2025-11-23,C,2,2,1.63972,Process shift: 9 points one side of centre. Re-centre the process and check material lot / offset.
+9,Harness crimp check,M5,2025-11-24,A,2,2,1.632502,Process shift: 9 points one side of centre. Re-centre the process and check material lot / offset.
+9,Harness crimp check,M5,2025-11-24,B,2,2,1.6400460000000003,Process shift: 9 points one side of centre. Re-centre the process and check material lot / offset.
+9,Harness crimp check,M5,2025-11-24,C,2,2,1.6544519999999998,Process shift: 9 points one side of centre. Re-centre the process and check material lot / offset.
+9,Harness crimp check,M5,2025-11-25,A,2,2,1.6443539999999999,Process shift: 9 points one side of centre. Re-centre the process and check material lot / offset.
+9,Harness crimp check,M5,2025-11-25,B,2,2,1.6350159999999998,Process shift: 9 points one side of centre. Re-centre the process and check material lot / offset.
+9,Harness crimp check,M5,2025-11-25,C,2,2,1.656306,Process shift: 9 points one side of centre. Re-centre the process and check material lot / offset.
+9,Harness crimp check,M5,2025-11-26,A,2,2,1.6460919999999999,Process shift: 9 points one side of centre. Re-centre the process and check material lot / offset.
+9,Harness crimp check,M5,2025-11-26,B,2,2,1.6314920000000002,Process shift: 9 points one side of centre. Re-centre the process and check material lot / offset.
+9,Harness crimp check,M5,2025-11-26,C,2,2,1.646084,Process shift: 9 points one side of centre. Re-centre the process and check material lot / offset.
+9,Harness crimp check,M5,2025-11-27,A,2,2,1.643384,Process shift: 9 points one side of centre. Re-centre the process and check material lot / offset.
+9,Harness crimp check,M5,2025-11-30,A,4,4,1.6291040000000003,Instability: 2 of 3 points beyond 2-sigma. Review operator method and fixture clamping on this shift.
+9,Harness crimp check,M5,2025-12-17,C,1,1,1.731658,Stop and contain: point beyond 3-sigma. Quarantine the subgroup's output and check the machine set-up.
+9,Harness crimp check,M5,2025-12-18,C,1,1,1.72242,Stop and contain: point beyond 3-sigma. Quarantine the subgroup's output and check the machine set-up.
+10,Painting & curing,M5,2025-11-19,C,1,1,71.844096,Stop and contain: point beyond 3-sigma. Quarantine the subgroup's output and check the machine set-up.
+10,Painting & curing,M5,2025-11-20,B,4,4,71.20919,Instability: 2 of 3 points beyond 2-sigma. Review operator method and fixture clamping on this shift.
+10,Painting & curing,M5,2025-11-25,A,2,2,66.352572,Process shift: 9 points one side of centre. Re-centre the process and check material lot / offset.
+10,Painting & curing,M5,2025-11-25,B,2,2,66.03245199999999,Process shift: 9 points one side of centre. Re-centre the process and check material lot / offset.
+10,Painting & curing,M5,2025-12-18,A,1,1,72.337284,Stop and contain: point beyond 3-sigma. Quarantine the subgroup's output and check the machine set-up.
+10,Painting & curing,M5,2025-12-19,B,1,"1,4",72.207456,Stop and contain: point beyond 3-sigma. Quarantine the subgroup's output and check the machine set-up.
+10,Painting & curing,M5,2025-12-19,C,4,4,65.117598,Instability: 2 of 3 points beyond 2-sigma. Review operator method and fixture clamping on this shift.
+11,Leak test,M6,2025-11-20,A,4,4,2.7513639999999997,Instability: 2 of 3 points beyond 2-sigma. Review operator method and fixture clamping on this shift.
+11,Leak test,M6,2025-11-20,B,4,4,2.102518,Instability: 2 of 3 points beyond 2-sigma. Review operator method and fixture clamping on this shift.
+11,Leak test,M6,2025-11-21,A,2,2,2.4405859999999997,Process shift: 9 points one side of centre. Re-centre the process and check material lot / offset.
+11,Leak test,M6,2025-11-21,B,2,2,2.1076740000000003,Process shift: 9 points one side of centre. Re-centre the process and check material lot / offset.
+11,Leak test,M6,2025-11-21,C,2,2,2.123628,Process shift: 9 points one side of centre. Re-centre the process and check material lot / offset.
+11,Leak test,M6,2025-11-22,A,2,2,2.2886319999999998,Process shift: 9 points one side of centre. Re-centre the process and check material lot / offset.
+11,Leak test,M6,2025-12-25,C,4,4,2.7771840000000005,Instability: 2 of 3 points beyond 2-sigma. Review operator method and fixture clamping on this shift.
+12,Final inspection & pack,M6,2025-12-13,A,4,4,119.777452,Instability: 2 of 3 points beyond 2-sigma. Review operator method and fixture clamping on this shift.
+12,Final inspection & pack,M6,2025-12-13,B,4,4,119.81344199999998,Instability: 2 of 3 points beyond 2-sigma. Review operator method and fixture clamping on this shift.
+12,Final inspection & pack,M6,2025-12-13,C,4,4,120.122452,Instability: 2 of 3 points beyond 2-sigma. Review operator method and fixture clamping on this shift.

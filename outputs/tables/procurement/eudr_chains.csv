@@ -1,0 +1,91 @@
+chain_id,supplier_id,commodity,tier2_processor,origin_country,origin_lat,origin_lon,geolocated,certification,cert_expiry,deforestation_free_evidence,volume_t_year,code,freedom_house,supplier_name,country,days_to_expiry,cert_status,edd_required,gap,gap_reasons,spend_at_risk_inr
+CHN-001,SUP-031,rubber,IN-P82,IN,18.8803,72.4357,True,FSC,2026-03-12,False,29.5,IN,66,Tapti Elastomers Pvt Ltd,IN,73.0,<=90 days,False,True,no deforestation-free evidence,1940365.74375126
+CHN-002,SUP-031,rubber,MY-P97,MY,2.032,103.1338,True,FSC,2026-07-16,True,178.2,MY,53,Tapti Elastomers Pvt Ltd,IN,199.0,Valid,False,False,,0.0
+CHN-003,SUP-031,rubber,TH-P24,TH,13.8481,100.6299,True,FSC,2027-01-18,True,110.7,TH,34,Tapti Elastomers Pvt Ltd,IN,385.0,Valid,True,False,,0.0
+CHN-004,SUP-031,rubber,VN-P19,VN,10.4329,106.7376,False,,,False,177.7,VN,19,Tapti Elastomers Pvt Ltd,IN,,Uncertified,True,True,"no geolocation, no deforestation-free evidence, certificate uncertified",11688237.039477928
+CHN-005,SUP-032,rubber,CI-P83,CI,6.5951,-4.2138,False,FSC,2027-08-30,False,347.1,CI,41,Narmada Elastomers Pvt Ltd,IN,609.0,Valid,False,True,"no geolocation, no deforestation-free evidence",10938337.256491343
+CHN-006,SUP-032,rubber,MY-P39,MY,1.969,101.0111,True,FSC,2026-11-07,True,105.2,MY,53,Narmada Elastomers Pvt Ltd,IN,313.0,Valid,False,False,,0.0
+CHN-007,SUP-032,rubber,ID-P61,ID,-6.7921,105.662,True,FSC,2027-06-26,True,177.0,ID,57,Narmada Elastomers Pvt Ltd,IN,544.0,Valid,False,False,,0.0
+CHN-008,SUP-033,rubber,TH-P10,TH,11.9679,99.4861,False,FSC,2026-10-10,False,17.3,TH,34,Vidarbha Elastomers Pvt Ltd,IN,285.0,Valid,True,True,"no geolocation, no deforestation-free evidence",283951.64742506144
+CHN-009,SUP-033,rubber,TH-P44,TH,11.6613,101.0016,True,,,True,112.8,TH,34,Vidarbha Elastomers Pvt Ltd,IN,,Uncertified,True,True,certificate uncertified,1851430.3947714989
+CHN-010,SUP-033,rubber,IN-P17,IN,18.5274,72.248,True,FSC,2026-10-29,False,73.4,IN,66,Vidarbha Elastomers Pvt Ltd,IN,304.0,Valid,False,True,no deforestation-free evidence,1204742.82780344
+CHN-011,SUP-034,rubber,CI-P44,CI,3.9836,-3.3453,False,FSC,2027-07-01,False,75.4,CI,41,Chaopraya Elastomers Co Ltd,TH,549.0,Valid,False,True,"no geolocation, no deforestation-free evidence",4790642.843548463
+CHN-012,SUP-034,rubber,ID-P71,ID,-6.5745,108.0385,True,FSC,2027-06-12,True,122.8,ID,57,Chaopraya Elastomers Co Ltd,TH,530.0,Valid,False,False,,0.0
+CHN-013,SUP-034,rubber,VN-P10,VN,11.2061,105.9197,True,,,True,182.9,VN,19,Chaopraya Elastomers Co Ltd,TH,,Uncertified,True,True,certificate uncertified,11620803.396352967
+CHN-014,SUP-034,rubber,CI-P41,CI,4.0248,-2.5531,True,FSC,2026-05-21,True,45.0,CI,41,Chaopraya Elastomers Co Ltd,TH,143.0,Valid,False,False,,0.0
+CHN-015,SUP-035,rubber,VN-P71,VN,9.5645,107.6552,True,FSC,2026-05-23,True,77.0,VN,19,Malwa Elastomers Pvt Ltd,IN,145.0,Valid,True,False,,0.0
+CHN-016,SUP-035,rubber,TH-P69,TH,12.4632,100.0055,True,,,False,110.1,TH,34,Malwa Elastomers Pvt Ltd,IN,,Uncertified,True,True,"no deforestation-free evidence, certificate uncertified",26357408.142266165
+CHN-017,SUP-036,rubber,TH-P82,TH,12.4526,100.8034,True,,,True,56.2,TH,34,Songhong Elastomers JSC,VN,,Uncertified,True,True,certificate uncertified,2350806.966864275
+CHN-018,SUP-036,rubber,TH-P90,TH,14.6685,99.4494,True,FSC,2026-05-21,True,188.5,TH,34,Songhong Elastomers JSC,VN,143.0,Valid,True,False,,0.0
+CHN-019,SUP-036,rubber,IN-P69,IN,17.7748,74.0572,True,FSC,2027-05-06,True,97.4,IN,66,Songhong Elastomers JSC,VN,493.0,Valid,False,False,,0.0
+CHN-020,SUP-036,rubber,IN-P45,IN,19.4601,72.8217,True,FSC,2027-09-04,True,42.5,IN,66,Songhong Elastomers JSC,VN,614.0,Valid,False,False,,0.0
+CHN-021,SUP-037,rubber,ID-P71,ID,-7.1267,104.5954,True,FSC,2027-06-12,True,70.3,ID,57,Lagunaire Elastomers SA,CI,530.0,Valid,False,False,,0.0
+CHN-022,SUP-037,rubber,ID-P41,ID,-4.4847,107.8055,False,FSC,2026-08-21,False,53.7,ID,57,Lagunaire Elastomers SA,CI,235.0,Valid,False,True,"no geolocation, no deforestation-free evidence",5367229.162972807
+CHN-023,SUP-037,rubber,IN-P86,IN,17.0371,70.8317,True,FSC,2026-02-06,True,114.0,IN,66,Lagunaire Elastomers SA,CI,39.0,<=60 days,False,False,,0.0
+CHN-024,SUP-037,rubber,VN-P65,VN,9.875,106.6783,True,FSC,2026-01-31,True,85.6,VN,19,Lagunaire Elastomers SA,CI,33.0,<=60 days,True,False,,0.0
+CHN-025,SUP-038,rubber,VN-P80,VN,11.4617,107.0067,True,,,True,51.8,VN,19,Klangvale Elastomers Sdn Bhd,MY,,Uncertified,True,True,certificate uncertified,9583183.156925695
+CHN-026,SUP-038,rubber,CI-P16,CI,3.9438,-5.861,False,FSC,2026-03-26,False,253.6,CI,41,Klangvale Elastomers Sdn Bhd,MY,87.0,<=90 days,False,True,"no geolocation, no deforestation-free evidence",46916896.691049345
+CHN-027,SUP-038,rubber,ID-P42,ID,-5.4599,106.0332,False,FSC,2026-07-09,False,47.2,ID,57,Klangvale Elastomers Sdn Bhd,MY,192.0,Valid,False,True,"no geolocation, no deforestation-free evidence",8732166.892024959
+CHN-028,SUP-083,oil_palm,MY-P39,MY,2.918,102.4767,True,,,False,184.9,MY,53,Chambal Lubes Pvt Ltd,IN,,Uncertified,False,True,"no deforestation-free evidence, certificate uncertified",33079510.386557512
+CHN-029,SUP-083,oil_palm,MY-P51,MY,2.0955,103.7957,True,RSPO,2026-07-28,True,59.4,MY,53,Chambal Lubes Pvt Ltd,IN,211.0,Valid,False,False,,0.0
+CHN-030,SUP-084,oil_palm,ID-P92,ID,-6.5815,106.9695,True,RSPO,2026-05-05,True,38.4,ID,57,Klangvale Lubes Sdn Bhd,MY,127.0,Valid,False,False,,0.0
+CHN-031,SUP-084,oil_palm,ID-P56,ID,-7.1605,107.8223,True,RSPO,2027-10-11,True,66.0,ID,57,Klangvale Lubes Sdn Bhd,MY,651.0,Valid,False,False,,0.0
+CHN-032,SUP-084,oil_palm,ID-P20,ID,-8.0872,107.7372,True,RSPO,2027-01-14,False,194.6,ID,57,Klangvale Lubes Sdn Bhd,MY,381.0,Valid,False,True,no deforestation-free evidence,1553625.6119063545
+CHN-033,SUP-085,oil_palm,MY-P25,MY,2.5711,102.4907,True,RSPO,2027-07-23,True,250.3,MY,53,Klangvale Lubes Works Sdn Bhd,MY,571.0,Valid,False,False,,0.0
+CHN-034,SUP-085,oil_palm,MY-P92,MY,3.5858,102.1681,True,RSPO,2026-10-28,True,146.1,MY,53,Klangvale Lubes Works Sdn Bhd,MY,303.0,Valid,False,False,,0.0
+CHN-035,SUP-086,oil_palm,MY-P66,MY,4.8302,99.8385,True,RSPO,2026-03-27,True,191.8,MY,53,Klangvale Lubes Components Sdn Bhd,MY,88.0,<=90 days,False,False,,0.0
+CHN-036,SUP-086,oil_palm,ID-P79,ID,-6.7129,106.7767,True,RSPO,2027-03-22,False,105.4,ID,57,Klangvale Lubes Components Sdn Bhd,MY,448.0,Valid,False,True,no deforestation-free evidence,8825220.627400538
+CHN-037,SUP-086,oil_palm,ID-P10,ID,-7.7546,108.7801,True,RSPO,2026-04-29,True,187.9,ID,57,Klangvale Lubes Components Sdn Bhd,MY,121.0,Valid,False,False,,0.0
+CHN-038,SUP-087,oil_palm,MY-P53,MY,2.6382,105.4451,True,RSPO,2027-11-28,True,69.2,MY,53,Varuna Lubes Pvt Ltd,IN,699.0,Valid,False,False,,0.0
+CHN-039,SUP-087,oil_palm,MY-P32,MY,4.395,102.807,True,RSPO,2026-09-24,True,227.6,MY,53,Varuna Lubes Pvt Ltd,IN,269.0,Valid,False,False,,0.0
+CHN-040,SUP-087,oil_palm,MY-P43,MY,4.6455,102.1667,True,RSPO,2027-01-24,True,142.7,MY,53,Varuna Lubes Pvt Ltd,IN,391.0,Valid,False,False,,0.0
+CHN-041,SUP-088,oil_palm,MY-P44,MY,2.5091,102.1768,True,RSPO,2027-07-22,True,155.1,MY,53,Semenanjung Lubes Industries Sdn Bhd,MY,570.0,Valid,False,False,,0.0
+CHN-042,SUP-088,oil_palm,MY-P92,MY,2.5863,100.6176,True,RSPO,2025-12-21,False,86.3,MY,53,Semenanjung Lubes Industries Sdn Bhd,MY,-8.0,Expired,False,True,"no deforestation-free evidence, certificate expired",11423469.28870754
+CHN-043,SUP-089,oil_palm,MY-P93,MY,4.2318,100.7489,True,RSPO,2026-09-16,True,129.7,MY,53,Semenanjung Lubes Sdn Bhd,MY,261.0,Valid,False,False,,0.0
+CHN-044,SUP-089,oil_palm,ID-P15,ID,-7.6847,106.4082,True,RSPO,2026-05-17,True,87.5,ID,57,Semenanjung Lubes Sdn Bhd,MY,139.0,Valid,False,False,,0.0
+CHN-045,SUP-089,oil_palm,MY-P40,MY,4.513,99.5697,True,RSPO,2027-04-15,True,84.9,MY,53,Semenanjung Lubes Sdn Bhd,MY,472.0,Valid,False,False,,0.0
+CHN-046,SUP-089,oil_palm,ID-P73,ID,-5.0336,107.843,True,RSPO,2026-03-23,True,149.4,ID,57,Semenanjung Lubes Sdn Bhd,MY,84.0,<=90 days,False,False,,0.0
+CHN-047,SUP-096,wood,MM-P84,MM,14.7302,97.8758,True,FSC,2026-10-08,True,171.2,MM,8,Tapti Packaging Pvt Ltd,IN,283.0,Valid,True,False,,0.0
+CHN-048,SUP-096,wood,BR-P52,BR,-26.0063,-46.0454,True,FSC,2026-10-22,True,61.0,BR,72,Tapti Packaging Pvt Ltd,IN,297.0,Valid,False,False,,0.0
+CHN-049,SUP-096,wood,MM-P75,MM,14.1108,97.5926,True,FSC,2027-09-10,True,200.1,MM,8,Tapti Packaging Pvt Ltd,IN,620.0,Valid,True,False,,0.0
+CHN-050,SUP-096,wood,CM-P37,CM,5.9372,8.8018,True,FSC,2025-12-12,True,74.0,CM,15,Tapti Packaging Pvt Ltd,IN,-17.0,Expired,True,True,certificate expired,2784497.7911119885
+CHN-051,SUP-097,wood,IN-P32,IN,21.1184,72.5834,True,FSC,2027-08-19,True,124.1,IN,66,Indrayani Packaging Pvt Ltd,IN,598.0,Valid,False,False,,0.0
+CHN-052,SUP-097,wood,VN-P93,VN,11.7462,105.8787,True,FSC,2027-07-12,True,70.1,VN,19,Indrayani Packaging Pvt Ltd,IN,560.0,Valid,True,False,,0.0
+CHN-053,SUP-097,wood,MM-P54,MM,16.4058,97.0065,False,FSC,2026-06-19,False,120.9,MM,8,Indrayani Packaging Pvt Ltd,IN,172.0,Valid,True,True,"no geolocation, no deforestation-free evidence",1739481.4325198347
+CHN-054,SUP-098,wood,MM-P53,MM,17.0155,99.3644,False,FSC,2027-08-29,False,55.3,MM,8,Varuna Packaging Pvt Ltd,IN,608.0,Valid,True,True,"no geolocation, no deforestation-free evidence",1091295.1695050087
+CHN-055,SUP-098,wood,MM-P87,MM,18.0661,94.8564,True,FSC,2026-12-08,True,62.4,MM,8,Varuna Packaging Pvt Ltd,IN,344.0,Valid,True,False,,0.0
+CHN-056,SUP-098,wood,IN-P40,IN,18.5794,73.3994,True,FSC,2026-08-04,True,177.4,IN,66,Varuna Packaging Pvt Ltd,IN,218.0,Valid,False,False,,0.0
+CHN-057,SUP-098,wood,IN-P59,IN,19.6393,71.6743,True,,,True,383.7,IN,66,Varuna Packaging Pvt Ltd,IN,,Uncertified,False,True,certificate uncertified,7571970.280995876
+CHN-058,SUP-099,wood,BR-P31,BR,-23.518,-47.2027,True,FSC,2027-10-25,True,89.2,BR,72,Mekoviet Packaging JSC,VN,665.0,Valid,False,False,,0.0
+CHN-059,SUP-099,wood,MM-P58,MM,15.1824,94.4714,True,FSC,2027-08-28,True,123.0,MM,8,Mekoviet Packaging JSC,VN,607.0,Valid,True,False,,0.0
+CHN-060,SUP-100,wood,MM-P14,MM,16.9282,94.7518,False,FSC,2026-01-15,False,129.6,MM,8,Satpura Packaging Pvt Ltd,IN,17.0,<=30 days,True,True,"no geolocation, no deforestation-free evidence",4117437.5970731704
+CHN-061,SUP-100,wood,MM-P87,MM,16.6972,96.0,False,FSC,2026-01-19,False,34.4,MM,8,Satpura Packaging Pvt Ltd,IN,21.0,<=30 days,True,True,"no geolocation, no deforestation-free evidence",1092900.1029268291
+CHN-062,SUP-101,wood,VN-P52,VN,13.3697,106.5546,True,,,True,200.9,VN,19,Sanagavert Packaging SARL,CM,,Uncertified,True,True,certificate uncertified,9247046.563916024
+CHN-063,SUP-101,wood,BR-P48,BR,-22.2813,-44.146,True,FSC,2026-04-04,True,32.5,BR,72,Sanagavert Packaging SARL,CM,96.0,Valid,False,False,,0.0
+CHN-064,SUP-102,wood,MM-P24,MM,14.1924,92.4671,True,,,True,119.0,MM,8,Ayeyar Packaging Co Ltd,MM,,Uncertified,True,True,certificate uncertified,9672710.850116009
+CHN-065,SUP-102,wood,CM-P51,CM,2.702,9.3293,False,FSC,2026-02-08,False,96.5,CM,15,Ayeyar Packaging Co Ltd,MM,41.0,<=60 days,True,True,"no geolocation, no deforestation-free evidence",7843836.949883991
+CHN-066,SUP-103,wood,BR-P72,BR,-24.2823,-46.1478,True,,,True,246.4,BR,72,Kalinga Packaging Industries Pvt Ltd,IN,,Uncertified,False,True,certificate uncertified,9378711.283861673
+CHN-067,SUP-103,wood,IN-P52,IN,20.3147,72.7441,True,FSC,2027-04-29,True,125.1,IN,66,Kalinga Packaging Industries Pvt Ltd,IN,486.0,Valid,False,False,,0.0
+CHN-068,SUP-103,wood,CM-P40,CM,3.0308,8.6881,False,,,False,183.7,CM,15,Kalinga Packaging Industries Pvt Ltd,IN,,Uncertified,True,True,"no geolocation, no deforestation-free evidence, certificate uncertified",6992164.2160933
+CHN-069,SUP-104,cattle,IN-P60,IN,18.3827,73.1648,False,LWG,2026-12-14,False,254.4,IN,66,Coromandel Trims Pvt Ltd,IN,350.0,Valid,False,True,"no geolocation, no deforestation-free evidence",0.0
+CHN-070,SUP-104,cattle,BR-P41,BR,-24.4954,-48.0872,True,LWG,2027-06-13,True,93.2,BR,72,Coromandel Trims Pvt Ltd,IN,531.0,Valid,False,False,,0.0
+CHN-071,SUP-104,cattle,IN-P97,IN,19.8055,75.1221,True,LWG,2027-10-30,True,50.6,IN,66,Coromandel Trims Pvt Ltd,IN,670.0,Valid,False,False,,0.0
+CHN-072,SUP-105,cattle,IN-P80,IN,17.8604,72.9154,True,LWG,2027-06-24,True,50.0,IN,66,Cerradura Trims Ltda,BR,542.0,Valid,False,False,,0.0
+CHN-073,SUP-105,cattle,IN-P55,IN,18.4608,74.084,True,LWG,2025-12-23,True,157.3,IN,66,Cerradura Trims Ltda,BR,-6.0,Expired,False,True,certificate expired,305792.89079027355
+CHN-074,SUP-105,cattle,IN-P96,IN,19.5123,73.7276,True,LWG,2026-01-11,True,154.6,IN,66,Cerradura Trims Ltda,BR,13.0,<=30 days,False,False,,0.0
+CHN-075,SUP-106,cattle,IN-P79,IN,19.0983,74.7034,True,LWG,2026-10-14,True,90.5,IN,66,Cerradura Trims Works Ltda,BR,289.0,Valid,False,False,,0.0
+CHN-076,SUP-106,cattle,BR-P85,BR,-21.1677,-46.6982,True,,,True,74.4,BR,72,Cerradura Trims Works Ltda,BR,,Uncertified,False,True,certificate uncertified,9291819.994666668
+CHN-077,SUP-106,cattle,IN-P16,IN,19.6124,71.4569,True,LWG,2027-08-10,True,71.9,IN,66,Cerradura Trims Works Ltda,BR,589.0,Valid,False,False,,0.0
+CHN-078,SUP-106,cattle,IN-P26,IN,17.7153,73.5202,True,LWG,2026-05-14,True,42.2,IN,66,Cerradura Trims Works Ltda,BR,136.0,Valid,False,False,,0.0
+CHN-079,SUP-107,cattle,IN-P74,IN,18.7095,75.1328,True,LWG,2027-06-15,True,18.5,IN,66,Nilgiri Trims Pvt Ltd,IN,533.0,Valid,False,False,,0.0
+CHN-080,SUP-107,cattle,IN-P57,IN,19.2254,72.6367,True,LWG,2026-03-25,True,69.3,IN,66,Nilgiri Trims Pvt Ltd,IN,86.0,<=90 days,False,False,,0.0
+CHN-081,SUP-107,cattle,BR-P49,BR,-24.0984,-45.5467,True,LWG,2026-04-19,True,25.2,BR,72,Nilgiri Trims Pvt Ltd,IN,111.0,Valid,False,False,,0.0
+CHN-082,SUP-107,cattle,IN-P35,IN,20.4078,74.5892,True,,,True,176.2,IN,66,Nilgiri Trims Pvt Ltd,IN,,Uncertified,False,True,certificate uncertified,2778764.5248824344
+CHN-083,SUP-108,cattle,BR-P50,BR,-21.9059,-48.7122,True,LWG,2025-11-30,True,196.6,BR,72,Tapti Trims Pvt Ltd,IN,-29.0,Expired,False,True,certificate expired,15793308.859732235
+CHN-084,SUP-108,cattle,IN-P61,IN,18.3019,75.8874,True,LWG,2027-04-13,True,79.7,IN,66,Tapti Trims Pvt Ltd,IN,470.0,Valid,False,False,,0.0
+CHN-085,SUP-108,cattle,IN-P77,IN,18.7056,71.6797,True,LWG,2026-08-29,True,67.7,IN,66,Tapti Trims Pvt Ltd,IN,243.0,Valid,False,False,,0.0
+CHN-086,SUP-108,cattle,BR-P13,BR,-23.9575,-45.2529,False,LWG,2027-01-08,False,141.5,BR,72,Tapti Trims Pvt Ltd,IN,375.0,Valid,False,True,"no geolocation, no deforestation-free evidence",11367005.105046343
+CHN-087,SUP-109,cattle,BR-P40,BR,-23.0835,-45.5879,True,LWG,2026-11-26,True,114.5,BR,72,Indrayani Trims Pvt Ltd,IN,332.0,Valid,False,False,,0.0
+CHN-088,SUP-109,cattle,IN-P62,IN,20.5354,71.2633,True,LWG,2027-06-24,True,298.0,IN,66,Indrayani Trims Pvt Ltd,IN,542.0,Valid,False,False,,0.0
+CHN-089,SUP-109,cattle,BR-P28,BR,-24.0953,-46.0365,True,LWG,2026-11-09,True,66.7,BR,72,Indrayani Trims Pvt Ltd,IN,315.0,Valid,False,False,,0.0
+CHN-090,SUP-109,cattle,BR-P49,BR,-22.9151,-46.6694,True,LWG,2026-04-13,True,168.9,BR,72,Indrayani Trims Pvt Ltd,IN,105.0,Valid,False,False,,0.0

@@ -1,0 +1,13 @@
+step,step_name,failure_mode,effect,severity,occurrence,detection,rpn,current_control,flag,recommended_action,rpn_after
+9,Harness crimp check,Crimp height drift,Intermittent electrical fault,8,7,6,336,Crimp force monitor (alarm off),True,Error-proof + SPC reaction plan; tighten detection,128
+6,Seal installation,Seal under-compressed,Oil leak at customer,9,7,5,315,Leak test (step 11),True,Error-proof + SPC reaction plan; tighten detection,108
+8,Sensor mounting,Sensor gap wide,ABS fault code,9,7,5,315,End-of-line function test,True,Error-proof + SPC reaction plan; tighten detection,108
+4,Heat treatment,Hardness low,Premature wear in field,8,6,6,288,Rockwell per batch,True,Error-proof + SPC reaction plan; tighten detection,96
+5,Bearing press-fit,Press force out of window,Bearing brinelling,9,7,4,252,Force monitor,True,Error-proof + SPC reaction plan; tighten detection,72
+2,CNC rough machining,Bore oversize,Bearing loose fit / noise,8,6,5,240,Air gauge 1-in-20,True,Error-proof + SPC reaction plan; tighten detection,72
+11,Leak test,Leak escape,Field fluid loss,10,7,3,210,Pressure decay 100%,True,Error-proof + SPC reaction plan; tighten detection,80
+10,Painting & curing,Film thin,Corrosion,6,7,5,210,Elcometer 1-in-50,True,Error-proof + SPC reaction plan; tighten detection,72
+3,CNC finish machining,Surface roughness high,Seal wear,6,6,4,144,Profilometer per shift,True,Error-proof + SPC reaction plan; tighten detection,36
+7,Fastening & torque,Torque out of spec,Joint loosening,8,5,3,120,DC nutrunner with OK/NOK,True,Error-proof + SPC reaction plan; tighten detection,32
+12,Final inspection & pack,Height out of spec,Assembly fit at OEM,7,5,3,105,CMM sample,True,Error-proof + SPC reaction plan; tighten detection,28
+1,Casting deburr,Residual burr,Seal damage downstream,5,5,4,100,Visual check,False,Maintain control plan,100

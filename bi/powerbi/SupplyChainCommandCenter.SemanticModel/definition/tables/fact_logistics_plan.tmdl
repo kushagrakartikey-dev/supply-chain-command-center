@@ -1,0 +1,119 @@
+/// Plan-level last-mile totals (orders, vehicles, km, cost, on-time).
+table fact_logistics_plan
+	lineageTag: c1bb51f8-5cde-84e0-a21a-66de24705c42
+
+	column plan
+		dataType: string
+		lineageTag: 9e74340f-a180-46db-cf4c-bdf90d0c26e3
+		summarizeBy: none
+		sourceColumn: plan
+
+		annotation SummarizationSetBy = Automatic
+
+	column orders
+		dataType: int64
+		lineageTag: b85a48c8-7881-ebd4-55b8-e7f9d022c392
+		summarizeBy: none
+		sourceColumn: orders
+
+		annotation SummarizationSetBy = Automatic
+
+	column delivered
+		dataType: int64
+		lineageTag: 9b65759b-08ff-b8b0-5de8-c7e5b0944e37
+		summarizeBy: none
+		sourceColumn: delivered
+
+		annotation SummarizationSetBy = Automatic
+
+	column outsourced
+		dataType: int64
+		lineageTag: e83999c1-fbb1-c26f-c83f-bcfbb14f9387
+		summarizeBy: none
+		sourceColumn: outsourced
+
+		annotation SummarizationSetBy = Automatic
+
+	column vehicles
+		dataType: int64
+		lineageTag: ea72877c-72c0-5091-e8e3-5ca8dfeae078
+		summarizeBy: none
+		sourceColumn: vehicles
+
+		annotation SummarizationSetBy = Automatic
+
+	column km
+		dataType: double
+		lineageTag: 8282e57a-17eb-3793-fde0-99106d609623
+		summarizeBy: sum
+		sourceColumn: km
+
+		annotation SummarizationSetBy = Automatic
+
+	column fleet_cost
+		dataType: double
+		lineageTag: 57c83e34-d70d-7595-fb5c-000ecaf23f59
+		summarizeBy: sum
+		sourceColumn: fleet_cost
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_cost
+		dataType: double
+		lineageTag: 4bb8c24b-a287-60b0-a785-4dd24b5b2bfe
+		summarizeBy: sum
+		sourceColumn: total_cost
+
+		annotation SummarizationSetBy = Automatic
+
+	column cost_per_delivery
+		dataType: double
+		lineageTag: 5b90de72-e7db-30d7-d341-bf3be2276a4c
+		summarizeBy: sum
+		sourceColumn: cost_per_delivery
+
+		annotation SummarizationSetBy = Automatic
+
+	column on_time
+		dataType: double
+		lineageTag: afb25c64-bcc4-0125-ddb0-992c9f043bf1
+		summarizeBy: sum
+		sourceColumn: on_time
+
+		annotation SummarizationSetBy = Automatic
+
+	column on_time_all
+		dataType: double
+		lineageTag: 3d3e60d6-9243-6965-452e-bef994bf5c53
+		summarizeBy: sum
+		sourceColumn: on_time_all
+
+		annotation SummarizationSetBy = Automatic
+
+	column kg
+		dataType: double
+		lineageTag: 8d7d1342-132a-07e8-4a97-7aca9e48d21e
+		summarizeBy: sum
+		sourceColumn: kg
+
+		annotation SummarizationSetBy = Automatic
+
+	column utilisation
+		dataType: double
+		lineageTag: 169396e2-f11a-b269-6d78-6f47016111b4
+		summarizeBy: sum
+		sourceColumn: utilisation
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_logistics_plan = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(Text.TrimEnd(DataFolder, {"\", "/"}) & "\fact_logistics_plan.csv"), [Delimiter = ",", Columns = 13, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"plan", type text}, {"orders", Int64.Type}, {"delivered", Int64.Type}, {"outsourced", Int64.Type}, {"vehicles", Int64.Type}, {"km", type number}, {"fleet_cost", type number}, {"total_cost", type number}, {"cost_per_delivery", type number}, {"on_time", type number}, {"on_time_all", type number}, {"kg", type number}, {"utilisation", type number}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

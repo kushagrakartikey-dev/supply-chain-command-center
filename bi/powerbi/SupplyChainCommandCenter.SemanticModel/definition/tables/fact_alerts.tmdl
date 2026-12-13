@@ -1,0 +1,104 @@
+/// Business-impact alerts (expected annual INR) with the War Room top 5 flagged.
+table fact_alerts
+	lineageTag: 723606d9-aa11-04f3-0b41-16faa2785a26
+
+	column rank
+		dataType: int64
+		lineageTag: f9d36ee3-1b7d-1988-ed23-52233fe1b337
+		summarizeBy: none
+		sourceColumn: rank
+
+		annotation SummarizationSetBy = Automatic
+
+	column module_id
+		dataType: string
+		isHidden
+		lineageTag: 597af9a7-98bb-82ca-2e03-5037dcc484f4
+		summarizeBy: none
+		sourceColumn: module_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column type
+		dataType: string
+		lineageTag: e45e978e-4bd7-54f1-edca-dc8aee0a36e5
+		summarizeBy: none
+		sourceColumn: type
+
+		annotation SummarizationSetBy = Automatic
+
+	column severity
+		dataType: string
+		lineageTag: 5650defb-97f4-0954-f05b-75c5f9d54f63
+		summarizeBy: none
+		sourceColumn: severity
+
+		annotation SummarizationSetBy = Automatic
+
+	column title
+		dataType: string
+		lineageTag: 830bfa24-ddf0-2f78-07f6-7593d805975e
+		summarizeBy: none
+		sourceColumn: title
+
+		annotation SummarizationSetBy = Automatic
+
+	column detail
+		dataType: string
+		lineageTag: 332cea3e-d719-cf83-b6a1-2b51d182064c
+		summarizeBy: none
+		sourceColumn: detail
+
+		annotation SummarizationSetBy = Automatic
+
+	column impact_inr
+		dataType: double
+		lineageTag: 0603d1cf-9596-d25a-88ea-7c8310991e38
+		summarizeBy: sum
+		sourceColumn: impact_inr
+
+		annotation SummarizationSetBy = Automatic
+
+	column impact_basis
+		dataType: string
+		lineageTag: 8656efbb-5067-e9da-e077-7a7dd92bdc58
+		summarizeBy: none
+		sourceColumn: impact_basis
+
+		annotation SummarizationSetBy = Automatic
+
+	column action
+		dataType: string
+		lineageTag: 09f2cad7-d9fa-8a1b-10a0-4f856d8507c6
+		summarizeBy: none
+		sourceColumn: action
+
+		annotation SummarizationSetBy = Automatic
+
+	column owner
+		dataType: string
+		lineageTag: bc1181cf-cfef-b2e4-d5e2-444ef3c5f780
+		summarizeBy: none
+		sourceColumn: owner
+
+		annotation SummarizationSetBy = Automatic
+
+	column top5
+		dataType: int64
+		lineageTag: f5878ee8-00f1-6e85-83e9-4a59f300dbba
+		summarizeBy: none
+		sourceColumn: top5
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_alerts = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(Text.TrimEnd(DataFolder, {"\", "/"}) & "\fact_alerts.csv"), [Delimiter = ",", Columns = 11, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"rank", Int64.Type}, {"module_id", type text}, {"type", type text}, {"severity", type text}, {"title", type text}, {"detail", type text}, {"impact_inr", type number}, {"impact_basis", type text}, {"action", type text}, {"owner", type text}, {"top5", Int64.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

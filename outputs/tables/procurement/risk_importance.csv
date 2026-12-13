@@ -1,0 +1,14 @@
+feature,label,gain,mean_abs_shap
+cpk_3m,Incoming Cpk,4.9268059730529785,1.2980956
+fin_trend,Financial health trend,6.222694396972656,0.7805983
+esg,ESG score,2.4321088790893555,0.6424713
+fin_health,Financial health,2.9127817153930664,0.61666596
+cpk_trend,Cpk trend,1.6985145807266235,0.3245912
+otd_3m,On-time delivery (3m),2.6982781887054443,0.28968728
+lt_cv_6m,Lead-time variability,2.1390249729156494,0.26667938
+otd_trend,OTD trend,1.4606353044509888,0.19705649
+cap_util,Capacity utilisation,1.3883192539215088,0.18718068
+single_source,Single-source share,1.606189250946045,0.18165936
+country_risk,Country risk,2.467808961868286,0.16209169
+infull_3m,In-full rate (3m),2.3724193572998047,0.12798533
+cap_trend,Utilisation trend,1.4793527126312256,0.12489812

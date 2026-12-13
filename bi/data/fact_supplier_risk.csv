@@ -1,0 +1,117 @@
+supplier_id,supplier_name,p_fail,band,blocked,action,top_drivers,otd_3m,fin_health,fin_trend,cpk_3m,cap_util,grade
+SUP-002,Nilgiri Castings Pvt Ltd,0.5835011,High,1,Qualify alternative / dual-source now,Financial health trend (+3.83); Incoming Cpk (+1.13); Financial health (+0.41),0.7013888888888888,32.57,-15.25,0.8815520783202238,0.7427,D
+SUP-040,Hongtai Fasteners Co Ltd,0.44887346,High,1,Qualify alternative / dual-source now,Financial health (+1.28); Lead-time variability (+0.48); Country risk (+0.44),1.0,33.44,-1.7600000000000051,0.4344490656820839,0.7163,C
+SUP-001,Sahyadri Castings Pvt Ltd,0.18424292,Medium,1,Dual-source plan + extra safety stock,Financial health trend (+4.00); Incoming Cpk (+0.86); Financial health (+0.49),0.7066276803118908,37.37,-13.75,0.7470564355234107,0.7865,D
+SUP-074,Aravali Friction Precision Pvt Ltd,0.1324822,Medium,0,Dual-source plan + extra safety stock,Financial health trend (+4.13); Financial health (+0.49); Incoming Cpk (+0.29),0.8333333333333334,35.49,-12.629999999999995,0.528240749017369,0.957,D
+SUP-063,Kalinga Polymers Pvt Ltd,0.071080625,Low,0,Monitor,Incoming Cpk (+0.98); ESG score (+0.55); Capacity utilisation (+0.46),1.0,57.94,-0.8800000000000026,1.002901781014317,0.7013,C
+SUP-084,Klangvale Lubes Sdn Bhd,0.06200256,Low,1,Monitor,Financial health trend (+4.05); Financial health (+0.51); Cpk trend (+0.08),0.5,19.66,-14.209999999999997,0.5083088591482124,1.0,D
+SUP-038,Klangvale Elastomers Sdn Bhd,0.061934654,Low,0,Monitor,Financial health (+1.28); ESG score (+0.57); On-time delivery (3m) (+0.32),0.9444444444444443,41.11,-0.9299999999999997,0.513070559538034,0.9627,C
+SUP-111,Chambal Industrial Supply Pvt Ltd,0.060395762,Low,1,Monitor,Financial health trend (+3.66); Financial health (+0.48); ESG score (+0.41),,35.83,-12.550000000000004,,0.7252,D
+SUP-107,Nilgiri Trims Pvt Ltd,0.059399698,Low,0,Monitor,Incoming Cpk (+0.99); Capacity utilisation (+0.30); Cpk trend (+0.30),1.0,60.01,-2.969999999999999,1.0088304877910834,0.7225,D
+SUP-092,Narmada Coatings Industries Pvt Ltd,0.045882083,Low,0,Monitor,Incoming Cpk (+0.75); ESG score (+0.70); Cpk trend (+0.30),1.0,61.35,-0.6700000000000017,1.2082852101281973,0.6728,C
+SUP-004,Godavari Castings Pvt Ltd,0.03863152,Low,0,Monitor,Incoming Cpk (+1.29); Capacity utilisation (+0.24); On-time delivery (3m) (+0.12),0.9487179487179486,71.09,1.9000000000000057,0.8533208954105032,0.6874,C
+SUP-067,Varuna Polymers Works Pvt Ltd,0.03710607,Low,0,Monitor,ESG score (+0.81); Financial health trend (+0.27); On-time delivery (3m) (+0.27),0.9444444444444445,44.39,-3.289999999999999,0.6035310317314196,0.8679,D
+SUP-042,Taiheng Fasteners Co Ltd,0.036680695,Low,0,Monitor,Incoming Cpk (+0.76); Country risk (+0.34); Financial health (+0.34),1.0,50.15,0.36999999999999744,1.0446299897192624,0.7829,C
+SUP-019,Mahi Forge Pvt Ltd,0.03607279,Low,1,Monitor,Incoming Cpk (+1.10); ESG score (+1.08); Capacity utilisation (+0.39),0.8411764705882353,48.93,25.56,0.8537360206716856,0.6829,D
+SUP-077,Konkan Filtration Pvt Ltd,0.030420968,Low,1,Monitor,Financial health (+1.20); ESG score (+0.77); Lead-time variability (+0.33),0.3333333333333333,41.58,26.159999999999997,0.4270633564569148,0.7471,D
+SUP-045,Chambal Fasteners Components Pvt Ltd,0.03041396,Low,0,Monitor,Incoming Cpk (+1.03); Financial health trend (+0.53); ESG score (+0.39),1.0,60.41,-3.5700000000000003,0.7538630203355329,0.7775,B
+SUP-106,Cerradura Trims Works Ltda,0.022747163,Low,0,Monitor,Financial health trend (+1.99); Incoming Cpk (+0.62); Country risk (+0.32),1.0,59.27,-5.029999999999994,1.052080784460575,0.7632,C
+SUP-086,Klangvale Lubes Components Sdn Bhd,0.022484008,Low,0,Monitor,Financial health (+1.00); ESG score (+0.95); Lead-time variability (+0.56),0.7361111111111112,30.19,-0.13999999999999702,0.4432380511483575,0.9662,D
+SUP-029,Rheinwerk Bearings Works GmbH,0.022090143,Low,0,Monitor,Financial health (+0.68); Capacity utilisation (+0.35); Incoming Cpk (+0.33),1.0,45.46,1.9100000000000037,0.4382329800930517,0.6819,C
+SUP-035,Malwa Elastomers Pvt Ltd,0.02061769,Low,0,Monitor,ESG score (+0.84); Incoming Cpk (+0.73); Single-source share (+0.49),0.8333333333333334,74.67,2.010000000000005,1.157474518241037,0.8301,D
+SUP-058,Chambal Harness Systems Pvt Ltd,0.019582316,Low,0,Monitor,Financial health (+0.81); ESG score (+0.43); On-time delivery (3m) (+0.35),1.0,20.43,-0.3200000000000003,0.41983004880109437,0.9789,C
+SUP-053,Bhima Sensortech Pvt Ltd,0.01901737,Low,0,Monitor,Financial health (+0.62); Cpk trend (+0.42); Capacity utilisation (+0.25),0.8333333333333334,40.35,-0.30999999999999517,0.5881227761040534,0.7131,D
+SUP-018,Varuna Forge Pvt Ltd,0.011446556,Low,0,Monitor,ESG score (+0.62); Capacity utilisation (+0.37); Single-source share (+0.33),0.49999999999999994,52.42,0.4299999999999997,0.5106087280751036,0.6795,D
+SUP-028,Rheinwerk Bearings GmbH,0.011182712,Low,0,Monitor,Financial health (+0.95); Incoming Cpk (+0.85); Lead-time variability (+0.43),0.9074074074074073,28.39,-0.9199999999999982,0.9970737562187045,0.6147,D
+SUP-070,Satpura Friction Pvt Ltd,0.010950432,Low,0,Monitor,Incoming Cpk (+0.99); ESG score (+0.30); Lead-time variability (+0.15),0.9722222222222222,64.26,0.14000000000000057,0.7651892195082347,0.8479,C
+SUP-080,Coromandel Filtration Pvt Ltd,0.010041655,Low,0,Monitor,Incoming Cpk (+0.81); ESG score (+0.77); In-full rate (3m) (+0.07),0.611111111111111,59.07,-0.18999999999999773,1.0004046286369173,0.8557,C
+SUP-060,Saurashtra Polymers Pvt Ltd,0.009674071,Low,0,Monitor,ESG score (+0.97); Lead-time variability (+0.37); Capacity utilisation (+0.36),0.8888888888888888,77.8,-0.6899999999999977,1.9989636658523908,0.7317,D
+SUP-049,Kitaseiki Sensortech KK,0.009055431,Low,0,Monitor,Incoming Cpk (+0.66); Utilisation trend (+0.25); ESG score (+0.23),0.986111111111111,58.14,-2.8299999999999983,1.0140221120853459,0.7587,B
+SUP-024,Sahyadri Forge Pvt Ltd,0.007854398,Low,0,Monitor,Incoming Cpk (+1.00); ESG score (+0.66); Utilisation trend (+0.14),0.9153439153439153,70.07,2.009999999999991,0.8092769997491764,0.8296,C
+SUP-036,Songhong Elastomers JSC,0.007741877,Low,1,Monitor,Incoming Cpk (+0.86); Financial health (+0.54); Capacity utilisation (+0.30),0.5,33.07,28.07,0.7305183501167613,0.6931,D
+SUP-037,Lagunaire Elastomers SA,0.007543153,Low,0,Monitor,Incoming Cpk (+0.61); Country risk (+0.34); Cpk trend (+0.28),1.0,52.56,1.6300000000000026,1.020965972723045,0.718,C
+SUP-039,Coromandel Fasteners Pvt Ltd,0.006689133,Low,0,Monitor,Incoming Cpk (+0.64); Lead-time variability (+0.21); In-full rate (3m) (+0.09),0.8222222222222223,63.49,2.450000000000003,1.1745264061459648,0.8844,B
+SUP-094,Kaveri Coatings Precision Pvt Ltd,0.0063418713,Low,0,Monitor,Financial health trend (+1.52); ESG score (+0.30); Capacity utilisation (+0.10),0.8888888888888888,64.33,-4.1000000000000085,1.5164509715418966,0.6458,B
+SUP-089,Semenanjung Lubes Sdn Bhd,0.006246008,Low,0,Monitor,Incoming Cpk (+0.55); OTD trend (+0.23); Single-source share (+0.21),1.0,66.28,1.1599999999999966,1.103977064856973,0.6622,B
+SUP-013,Narmada Diecast Pvt Ltd,0.0057046628,Low,0,Monitor,Incoming Cpk (+0.64); Cpk trend (+0.38); On-time delivery (3m) (+0.11),0.9521531100478468,79.87,0.20000000000000284,1.0333523460799519,0.7704,C
+SUP-088,Semenanjung Lubes Industries Sdn Bhd,0.0053337105,Low,0,Monitor,ESG score (+0.87); Cpk trend (+0.26); On-time delivery (3m) (+0.17),1.0,64.75,-1.6800000000000068,1.581691779860994,0.7606,B
+SUP-064,Varuna Polymers Pvt Ltd,0.005032342,Low,1,Monitor,Financial health trend (+1.21); Incoming Cpk (+0.80); Financial health (+0.56),0.875,34.4,-4.100000000000001,1.2628081498564632,0.7706,D
+SUP-032,Narmada Elastomers Pvt Ltd,0.0047183577,Low,1,Monitor,Financial health (+0.52); Cpk trend (+0.22); Single-source share (+0.08),0.7037037037037037,32.84,27.840000000000003,0.3368005188893845,0.8043,D
+SUP-044,Kaveri Fasteners Pvt Ltd,0.004552674,Low,0,Monitor,Incoming Cpk (+0.61); Cpk trend (+0.32); On-time delivery (3m) (+0.27),1.0,52.52,2.1400000000000006,1.1905357062179802,0.8778,B
+SUP-009,Mahi Diecast Pvt Ltd,0.004547376,Low,1,Monitor,Incoming Cpk (+0.98); Cpk trend (+0.28); Lead-time variability (+0.11),0.6666666666666666,64.6,-0.9100000000000108,0.9274305372510437,0.7664,D
+SUP-062,Tapti Polymers Pvt Ltd,0.0037991325,Low,0,Monitor,Incoming Cpk (+0.67); Cpk trend (+0.24); Single-source share (+0.17),0.8333333333333334,73.63,1.1999999999999886,1.0121276661797223,0.882,C
+SUP-068,Godavari Polymers Pvt Ltd,0.0037353812,Low,1,Monitor,Incoming Cpk (+0.67); Single-source share (+0.48); Capacity utilisation (+0.28),0.5,54.3,-0.5200000000000031,1.1189517285997461,0.7344,D
+SUP-083,Chambal Lubes Pvt Ltd,0.003361842,Low,0,Monitor,OTD trend (+0.20); Capacity utilisation (+0.13); Single-source share (+0.09),0.9249999999999999,72.63,1.7299999999999898,1.3588614277674746,0.7135,C
+SUP-005,Hongtai Castings Co Ltd,0.0029042677,Low,0,Monitor,Country risk (+0.45); Capacity utilisation (+0.23); OTD trend (+0.19),1.0,63.25,-0.4799999999999969,1.4786276342912055,0.7197,B
+SUP-090,Kalinga Coatings Pvt Ltd,0.0028330954,Low,0,Monitor,Cpk trend (+0.30); Capacity utilisation (+0.24); Incoming Cpk (+0.22),1.0,58.84,0.09000000000000341,0.6219432376516588,0.6741,D
+SUP-047,Varuna Fasteners Pvt Ltd,0.0027059396,Low,0,Monitor,Cpk trend (+0.35); Capacity utilisation (+0.27); OTD trend (+0.20),1.0,63.4,-0.46999999999999886,1.7984485385898326,0.721,B
+SUP-008,Taiheng Castings Co Ltd,0.002696175,Low,0,Monitor,Financial health (+0.39); Country risk (+0.35); On-time delivery (3m) (+0.25),1.0,49.88,-1.8699999999999974,1.5607302989865086,0.7859,B
+SUP-017,Chaopraya Diecast Co Ltd,0.002630833,Low,0,Monitor,Single-source share (+0.12); Utilisation trend (+0.10); Lead-time variability (+0.05),0.75,65.63,-2.3400000000000034,1.3341904489387106,0.757,C
+SUP-027,Kitaseiki Bearings KK,0.0024732724,Low,0,Monitor,Financial health (+1.05); Incoming Cpk (+0.67); In-full rate (3m) (+0.07),0.8888888888888888,38.79,-1.480000000000004,1.2660279266920402,0.776,B
+SUP-011,Jialian Diecast Co Ltd,0.0024227144,Low,0,Monitor,Country risk (+0.38); Cpk trend (+0.26); Capacity utilisation (+0.13),0.8888888888888888,57.4,1.769999999999996,1.3159769871133602,0.6318,B
+SUP-066,Malwa Polymers Pvt Ltd,0.0023776656,Low,0,Monitor,Cpk trend (+0.33); Financial health (+0.07); Incoming Cpk (+0.05),,45.33,0.9899999999999949,0.49085842240770156,0.9413,D
+SUP-033,Vidarbha Elastomers Pvt Ltd,0.0021683583,Low,0,Monitor,Incoming Cpk (+0.60); Capacity utilisation (+0.10); Lead-time variability (+0.10),0.25,66.73,-0.3299999999999983,1.2457563863759658,0.6122,C
+SUP-061,Mekoviet Polymers JSC,0.0019917616,Low,0,Monitor,Capacity utilisation (+0.23); Country risk (+0.21); Utilisation trend (+0.19),,69.92,0.5900000000000034,3.156638865793892,0.6761,A
+SUP-105,Cerradura Trims Ltda,0.0019854542,Low,0,Monitor,ESG score (+0.47); Cpk trend (+0.35); Capacity utilisation (+0.13),1.0,77.75,3.1099999999999994,2.1390773874852416,0.6246,A
+SUP-046,Aravali Fasteners Pvt Ltd,0.0018800481,Low,0,Monitor,Financial health (+0.48); On-time delivery (3m) (+0.32); Cpk trend (+0.26),0.9333333333333332,47.09,-0.46999999999999886,1.370453654653349,0.629,B
+SUP-055,Songhong Harness Systems JSC,0.0016897661,Low,0,Monitor,Cpk trend (+0.29); Country risk (+0.24); Utilisation trend (+0.20),1.0,59.85,1.0,1.8065567102091675,0.6579,B
+SUP-006,Bhima Castings Pvt Ltd,0.0016481761,Low,0,Monitor,ESG score (+0.59); Cpk trend (+0.31); OTD trend (+0.23),1.0,79.05,-1.710000000000008,2.17560590125943,0.588,A
+SUP-076,Vidarbha Filtration Pvt Ltd,0.0015708728,Low,0,Monitor,ESG score (+0.21); Capacity utilisation (+0.15); In-full rate (3m) (+0.11),,69.11,-0.14000000000000057,3.339929305031242,0.4958,C
+SUP-022,Konkan Forge Pvt Ltd,0.0013686625,Low,0,Monitor,Incoming Cpk (+0.67); Cpk trend (+0.31); Capacity utilisation (+0.16),0.7830687830687829,66.1,3.0999999999999943,1.2133917890583916,0.7255,C
+SUP-104,Coromandel Trims Pvt Ltd,0.0013143683,Low,0,Monitor,Capacity utilisation (+0.12); In-full rate (3m) (+0.12); ESG score (+0.11),,91.6,0.29999999999999716,2.4036186518827414,0.4882,
+SUP-075,Bhima Friction Precision Pvt Ltd,0.0012650128,Low,0,Monitor,ESG score (+0.44); Lead-time variability (+0.20); In-full rate (3m) (+0.05),0.8333333333333334,61.51,0.25,1.3260017431917792,0.8409,B
+SUP-031,Tapti Elastomers Pvt Ltd,0.0010919637,Low,0,Monitor,ESG score (+0.33); Lead-time variability (+0.18); Capacity utilisation (+0.15),0.9166666666666666,51.11,-2.9299999999999997,1.6918362500500546,0.5995,C
+SUP-051,Aravali Sensortech Pvt Ltd,0.0010736162,Low,0,Monitor,ESG score (+0.53); Capacity utilisation (+0.32); OTD trend (+0.20),1.0,82.6,-1.0600000000000023,1.708632706365399,0.7295,A
+SUP-095,Nilgiri Coatings Pvt Ltd,0.0010487635,Low,0,Monitor,ESG score (+0.39); Lead-time variability (+0.32); In-full rate (3m) (+0.08),0.9166666666666666,67.17,-1.25,2.3705267706726363,0.8567,B
+SUP-043,Bhima Fasteners Pvt Ltd,0.000988588,Low,0,Monitor,Cpk trend (+0.32); OTD trend (+0.18); On-time delivery (3m) (+0.13),1.0,58.3,1.519999999999996,2.2349391597279,0.8206,A
+SUP-114,Kalinga Industrial Supply Pvt Ltd,0.0009801035,Low,0,Monitor,ESG score (+0.72); Financial health trend (+0.47); In-full rate (3m) (+0.09),0.65,50.58,-3.8000000000000043,,0.878,C
+SUP-091,Rheinwerk Coatings GmbH,0.0009480462,Low,0,Monitor,ESG score (+0.53); Capacity utilisation (+0.27); OTD trend (+0.18),1.0,79.14,1.3900000000000006,1.6542666671002078,0.7259,A
+SUP-014,Ruixin Diecast Co Ltd,0.00094644335,Low,0,Monitor,Country risk (+0.38); OTD trend (+0.18); On-time delivery (3m) (+0.13),1.0,75.58,-0.7900000000000063,1.5277173883994093,0.7897,B
+SUP-010,Konkan Diecast Pvt Ltd,0.00090171734,Low,0,Monitor,Financial health trend (+0.43); Lead-time variability (+0.21); On-time delivery (3m) (+0.21),0.9444444444444443,74.88,-3.5900000000000034,3.854443751038522,0.6537,B
+SUP-056,Deccan Harness Systems Pvt Ltd,0.0008159676,Low,0,Monitor,OTD trend (+0.17); Capacity utilisation (+0.16); Lead-time variability (+0.11),0.9629629629629629,94.75,2.769999999999996,3.3877231386965754,0.7211,B
+SUP-108,Tapti Trims Pvt Ltd,0.0008136682,Low,0,Monitor,ESG score (+0.60); Cpk trend (+0.24); Capacity utilisation (+0.24),0.9259259259259259,81.55,1.6499999999999915,1.6914077417151345,0.6916,A
+SUP-021,Satpura Forge Pvt Ltd,0.0008053339,Low,0,Monitor,Capacity utilisation (+0.37); ESG score (+0.27); On-time delivery (3m) (+0.05),1.0,84.86,0.39000000000000057,2.041977333659757,0.7437,A
+SUP-020,Nordring Forge GmbH,0.0008001907,Low,0,Monitor,Cpk trend (+0.29); Capacity utilisation (+0.14); In-full rate (3m) (+0.07),0.9629629629629629,66.28,1.7600000000000051,1.9424100900975416,0.6884,A
+SUP-030,Nordring Bearings GmbH,0.000752551,Low,0,Monitor,ESG score (+0.18); Utilisation trend (+0.15); OTD trend (+0.14),0.9553962564715253,67.59,0.14000000000000057,2.1110726649243277,0.7619,B
+SUP-085,Klangvale Lubes Works Sdn Bhd,0.0007465257,Low,0,Monitor,Incoming Cpk (+0.76); Financial health (+0.65); In-full rate (3m) (+0.11),0.75,24.64,3.080000000000002,0.8195239864266829,0.9197,D
+SUP-072,Jialian Friction Co Ltd,0.0007381538,Low,0,Monitor,Country risk (+0.40); Cpk trend (+0.30); Capacity utilisation (+0.23),1.0,99.0,0.0,3.0111390575018504,0.7249,A
+SUP-093,Godavari Coatings Precision Pvt Ltd,0.0007036696,Low,0,Monitor,Lead-time variability (+0.35); ESG score (+0.31); OTD trend (+0.15),0.85,69.21,-1.0200000000000102,1.9738381412565325,0.5298,B
+SUP-025,Satpura Bearings Pvt Ltd,0.000698471,Low,0,Monitor,Lead-time variability (+0.33); Single-source share (+0.01),0.8333333333333333,67.32,2.759999999999991,1.4337813570712763,0.8771,C
+SUP-057,Satpura Harness Systems Pvt Ltd,0.00067560584,Low,0,Monitor,Cpk trend (+0.32); On-time delivery (3m) (+0.13); Lead-time variability (+0.11),1.0,65.35,-0.09000000000000341,1.6239000903564633,0.5694,B
+SUP-048,Coromandel Sensortech Pvt Ltd,0.00064774294,Low,0,Monitor,OTD trend (+0.27); Capacity utilisation (+0.06); Lead-time variability (+0.00),0.8948412698412698,52.87,-0.4100000000000037,2.7733431499706493,0.6024,A
+SUP-087,Varuna Lubes Pvt Ltd,0.000606165,Low,1,Monitor,Incoming Cpk (+0.71); Lead-time variability (+0.10); Capacity utilisation (+0.09),0.6000000000000001,59.93,0.45000000000000284,1.2587661558530605,0.6004,D
+SUP-003,Deccan Castings Pvt Ltd,0.00060371973,Low,0,Monitor,In-full rate (3m) (+0.13); Utilisation trend (+0.08); On-time delivery (3m) (+0.07),,88.68,0.6200000000000045,2.0187315065166733,0.4751,B
+SUP-069,Varuna Friction Pvt Ltd,0.0005989741,Low,0,Monitor,Single-source share (+0.28); Cpk trend (+0.12); On-time delivery (3m) (+0.12),1.0,72.32,0.8599999999999994,1.412942940031071,0.6092,A
+SUP-113,Nilgiri Industrial Supply Pvt Ltd,0.0005779824,Low,0,Monitor,OTD trend (+0.25); Utilisation trend (+0.17); On-time delivery (3m) (+0.12),1.0,54.31,-3.269999999999996,,0.8364,A
+SUP-071,Nilgiri Friction Works Pvt Ltd,0.000567512,Low,0,Monitor,ESG score (+0.35); Lead-time variability (+0.25); OTD trend (+0.15),0.8833333333333333,86.22,0.8100000000000023,1.6091816208448142,0.5714,B
+SUP-016,Satpura Diecast Pvt Ltd,0.0005539044,Low,0,Monitor,Lead-time variability (+0.10); In-full rate (3m) (+0.07); Single-source share (+0.03),0.8630952380952381,54.83,-0.39000000000000057,1.4384830262028456,0.7677,C
+SUP-041,Mahi Fasteners Pvt Ltd,0.0005224591,Low,0,Monitor,Lead-time variability (+0.24); OTD trend (+0.18); On-time delivery (3m) (+0.14),1.0,71.52,-1.4500000000000028,2.3898062137611897,0.5721,A
+SUP-079,Tapti Filtration Pvt Ltd,0.00051445665,Low,0,Monitor,Capacity utilisation (+0.17); Lead-time variability (+0.10); Cpk trend (+0.06),0.9166666666666666,59.35,1.75,1.5386587765447317,0.6897,B
+SUP-052,Narmada Sensortech Works Pvt Ltd,0.00044736406,Low,0,Monitor,ESG score (+0.20); On-time delivery (3m) (+0.17); Utilisation trend (+0.12),1.0,72.62,0.3200000000000074,1.427791297713945,0.7955,A
+SUP-065,Chambal Polymers Pvt Ltd,0.00044355064,Low,0,Monitor,On-time delivery (3m) (+0.18); Cpk trend (+0.17); Utilisation trend (+0.13),0.9422657952069716,81.23,0.13000000000000966,1.4481275378483245,0.9092,B
+SUP-023,Tapti Forge Pvt Ltd,0.00043241007,Low,0,Monitor,On-time delivery (3m) (+0.18); OTD trend (+0.14); Single-source share (+0.08),1.0,75.48,-0.519999999999996,1.891249537441684,0.7678,B
+SUP-115,Nilgiri Industrial Supply Works Pvt Ltd,0.00042107626,Low,0,Monitor,ESG score (+0.60); OTD trend (+0.23); Capacity utilisation (+0.15),1.0,78.18,-2.3599999999999994,,0.7199,A
+SUP-081,Siamtek Filtration Co Ltd,0.00039213072,Low,0,Monitor,Cpk trend (+0.25); In-full rate (3m) (+0.06); Capacity utilisation (+0.05),0.8771043771043772,77.54,-1.3999999999999915,1.845037506477559,0.6327,B
+SUP-015,Jialian Diecast Precision Co Ltd,0.00037224908,Low,0,Monitor,Country risk (+0.24); In-full rate (3m) (+0.12); On-time delivery (3m) (+0.07),,71.79,0.21000000000000796,1.9251353793398056,0.8859,B
+SUP-101,Sanagavert Packaging SARL,0.00036701703,Low,0,Monitor,Financial health (+0.51); Country risk (+0.28); Lead-time variability (+0.15),0.8888888888888888,44.25,1.5200000000000031,,0.7277,B
+SUP-054,Sahyadri Harness Systems Pvt Ltd,0.00035652748,Low,0,Monitor,Single-source share (+0.20); OTD trend (+0.15); On-time delivery (3m) (+0.13),1.0,67.5,2.1200000000000045,1.6589871536348049,0.9199,B
+SUP-102,Ayeyar Packaging Co Ltd,0.00033985102,Low,0,Monitor,Country risk (+0.36); OTD trend (+0.12); On-time delivery (3m) (+0.07),0.9523809523809522,76.91,-2.240000000000009,,0.5933,B
+SUP-059,Indrayani Harness Systems Pvt Ltd,0.00033159967,Low,0,Monitor,Cpk trend (+0.27); Incoming Cpk (+0.16); In-full rate (3m) (+0.09),0.7857142857142857,51.25,1.3100000000000023,0.29204602296650184,0.8358,D
+SUP-026,Nilgiri Bearings Pvt Ltd,0.00030892392,Low,0,Monitor,In-full rate (3m) (+0.16); Utilisation trend (+0.12); On-time delivery (3m) (+0.12),,68.91,0.45999999999999375,2.1900124261938614,0.841,
+SUP-012,Vidarbha Diecast Pvt Ltd,0.0002666517,Low,0,Monitor,Cpk trend (+0.28); On-time delivery (3m) (+0.24); Capacity utilisation (+0.13),0.9444444444444443,75.47,-1.25,1.4841064224703846,0.714,B
+SUP-103,Kalinga Packaging Industries Pvt Ltd,0.00026336988,Low,0,Monitor,ESG score (+0.70); Lead-time variability (+0.11); Utilisation trend (+0.10),0.8518518518518517,68.87,-0.8299999999999983,,0.7894,C
+SUP-034,Chaopraya Elastomers Co Ltd,0.0002561351,Low,0,Monitor,On-time delivery (3m) (+0.08); Country risk (+0.04); In-full rate (3m) (+0.03),0.9523809523809522,76.42,-0.1599999999999966,1.5888151492226308,0.7913,B
+SUP-109,Indrayani Trims Pvt Ltd,0.00022111554,Low,0,Monitor,On-time delivery (3m) (+0.17); In-full rate (3m) (+0.04); Single-source share (+0.03),1.0,59.51,-1.4299999999999997,2.3172205374046935,0.8151,B
+SUP-082,Satpura Filtration Industries Pvt Ltd,0.00019357719,Low,0,Monitor,Capacity utilisation (+0.08); In-full rate (3m) (+0.01); Utilisation trend (+0.01),0.8888888888888888,75.97,-0.21999999999999886,2.031605796003555,0.6658,B
+SUP-050,Higashiwa Sensortech Industries KK,0.00018799253,Low,0,Monitor,Cpk trend (+0.26); Capacity utilisation (+0.03),0.9166666666666666,73.35,-1.8000000000000114,2.914616858018201,0.5564,B
+SUP-116,Coromandel Industrial Supply Pvt Ltd,0.0001703639,Low,0,Monitor,OTD trend (+0.22); ESG score (+0.20); Capacity utilisation (+0.20),1.0,80.08,-0.12000000000000455,,0.7258,D
+SUP-078,Saurashtra Filtration Pvt Ltd,0.00016758642,Low,0,Monitor,On-time delivery (3m) (+0.11); Capacity utilisation (+0.05); Single-source share (+0.03),0.9583333333333334,73.85,-0.3300000000000125,1.4113091973030822,0.6503,B
+SUP-073,Saurashtra Friction Pvt Ltd,0.00015233994,Low,0,Monitor,On-time delivery (3m) (+0.10); Capacity utilisation (+0.07); In-full rate (3m) (+0.03),1.0,66.4,1.1000000000000085,4.160131644703755,0.638,B
+SUP-007,Satpura Castings Pvt Ltd,0.0001505318,Low,0,Monitor,Single-source share (+0.17); On-time delivery (3m) (+0.16); Utilisation trend (+0.07),1.0,89.12,0.5900000000000034,3.06557478620392,0.7108,A
+SUP-099,Mekoviet Packaging JSC,0.0001411422,Low,0,Monitor,Country risk (+0.28); In-full rate (3m) (+0.14); Capacity utilisation (+0.08),,77.12,-0.6799999999999926,,0.6584,B
+SUP-110,Indrayani Industrial Supply Pvt Ltd,0.00013902294,Low,0,Monitor,Single-source share (+0.43); In-full rate (3m) (+0.14); On-time delivery (3m) (+0.09),,84.57,-1.480000000000004,,0.6455,A
+SUP-100,Satpura Packaging Pvt Ltd,0.00013548008,Low,0,Monitor,Capacity utilisation (+0.13); In-full rate (3m) (+0.04),0.0,51.36,-2.4299999999999997,,0.726,C
+SUP-098,Varuna Packaging Pvt Ltd,0.00013034552,Low,0,Monitor,OTD trend (+0.20); On-time delivery (3m) (+0.18); In-full rate (3m) (+0.06),1.0,72.57,0.0799999999999983,,0.8161,A
+SUP-096,Tapti Packaging Pvt Ltd,0.00012664909,Low,0,Monitor,ESG score (+0.55); On-time delivery (3m) (+0.16),1.0,66.74,-0.9500000000000028,,0.5873,B
+SUP-112,Aravali Industrial Supply Pvt Ltd,0.0001210142,Low,0,Monitor,OTD trend (+0.17); On-time delivery (3m) (+0.16); In-full rate (3m) (+0.02),1.0,81.78,1.6899999999999977,,0.755,A
+SUP-097,Indrayani Packaging Pvt Ltd,6.952111e-05,Low,0,Monitor,ESG score (+0.34); In-full rate (3m) (+0.02); Capacity utilisation (+0.00),0.0,77.6,0.789999999999992,,0.6607,C

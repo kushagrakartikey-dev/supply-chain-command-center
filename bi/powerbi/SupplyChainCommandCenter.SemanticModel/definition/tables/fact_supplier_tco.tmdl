@@ -1,0 +1,145 @@
+/// Seven-component TCO per INR of benchmark price with 12-month spend.
+table fact_supplier_tco
+	lineageTag: 354957c2-46b6-e5f0-95ae-2a652bf4d14a
+
+	column supplier_id
+		dataType: string
+		isHidden
+		lineageTag: 6f220d26-93fa-201e-579c-090d655dfd36
+		summarizeBy: none
+		sourceColumn: supplier_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column category_id
+		dataType: string
+		isHidden
+		lineageTag: d88b740c-80e2-672c-f29b-635588f50ecf
+		summarizeBy: none
+		sourceColumn: category_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column price
+		dataType: double
+		lineageTag: 951f5622-80e4-6e37-961f-fca4f82b2375
+		summarizeBy: sum
+		sourceColumn: price
+
+		annotation SummarizationSetBy = Automatic
+
+	column freight_duty
+		dataType: double
+		lineageTag: 0a8a2090-c195-9ddc-5410-718328f03e68
+		summarizeBy: sum
+		sourceColumn: freight_duty
+
+		annotation SummarizationSetBy = Automatic
+
+	column quality
+		dataType: double
+		lineageTag: 5fa6483a-b552-c0e7-b218-927bffd0bad6
+		summarizeBy: sum
+		sourceColumn: quality
+
+		annotation SummarizationSetBy = Automatic
+
+	column carrying
+		dataType: double
+		lineageTag: 27d0481c-d93a-400e-b624-728e754064c5
+		summarizeBy: sum
+		sourceColumn: carrying
+
+		annotation SummarizationSetBy = Automatic
+
+	column working_capital
+		dataType: double
+		lineageTag: c4767ec3-02b6-3373-1a55-a6edcac2c9e0
+		summarizeBy: sum
+		sourceColumn: working_capital
+
+		annotation SummarizationSetBy = Automatic
+
+	column risk
+		dataType: double
+		lineageTag: facc33a6-8e3e-4b4a-ba96-83ccf9466747
+		summarizeBy: sum
+		sourceColumn: risk
+
+		annotation SummarizationSetBy = Automatic
+
+	column carbon
+		dataType: double
+		lineageTag: 554cfd83-821c-adb8-074e-8ba9822ad2b8
+		summarizeBy: sum
+		sourceColumn: carbon
+
+		annotation SummarizationSetBy = Automatic
+
+	column tco
+		dataType: double
+		lineageTag: 191fbd6e-aa8b-4c3a-fccd-778e3348dd62
+		summarizeBy: sum
+		sourceColumn: tco
+
+		annotation SummarizationSetBy = Automatic
+
+	column tco_uplift
+		dataType: double
+		lineageTag: f3b7fb95-6a45-ce92-d6fc-cb1ac9372907
+		summarizeBy: sum
+		sourceColumn: tco_uplift
+
+		annotation SummarizationSetBy = Automatic
+
+	column annual_spend_inr
+		dataType: double
+		lineageTag: 6dd14ec0-9513-d723-ddf3-53b6a460f977
+		summarizeBy: sum
+		sourceColumn: annual_spend_inr
+
+		annotation SummarizationSetBy = Automatic
+
+	column price_rank
+		dataType: int64
+		lineageTag: 6fda06e8-76fb-6269-f7bc-dcd28ae5523e
+		summarizeBy: none
+		sourceColumn: price_rank
+
+		annotation SummarizationSetBy = Automatic
+
+	column tco_rank
+		dataType: int64
+		lineageTag: 2b7fb989-b965-ba46-f044-59f26ac706a5
+		summarizeBy: none
+		sourceColumn: tco_rank
+
+		annotation SummarizationSetBy = Automatic
+
+	column cheapest_price_not_tco
+		dataType: int64
+		lineageTag: acc736d7-8fb5-2256-a467-8bb73c6471f1
+		summarizeBy: none
+		sourceColumn: cheapest_price_not_tco
+
+		annotation SummarizationSetBy = Automatic
+
+	column risk_band
+		dataType: string
+		lineageTag: 64ed2912-ce97-190f-cece-7aad72a10da4
+		summarizeBy: none
+		sourceColumn: risk_band
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_supplier_tco = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(Text.TrimEnd(DataFolder, {"\", "/"}) & "\fact_supplier_tco.csv"), [Delimiter = ",", Columns = 16, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"supplier_id", type text}, {"category_id", type text}, {"price", type number}, {"freight_duty", type number}, {"quality", type number}, {"carrying", type number}, {"working_capital", type number}, {"risk", type number}, {"carbon", type number}, {"tco", type number}, {"tco_uplift", type number}, {"annual_spend_inr", type number}, {"price_rank", Int64.Type}, {"tco_rank", Int64.Type}, {"cheapest_price_not_tco", Int64.Type}, {"risk_band", type text}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

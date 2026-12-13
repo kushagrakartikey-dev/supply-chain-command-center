@@ -1,0 +1,63 @@
+/// Plant, DC, MFC, hub and the 15 candidate MFC sites.
+table dim_location
+	lineageTag: a3c765f0-f134-bbf0-790d-05c7c4fdc369
+
+	column location_id
+		dataType: string
+		lineageTag: 91b32b13-5356-4cc4-e37c-f90b28f78e80
+		summarizeBy: none
+		sourceColumn: location_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column location_name
+		dataType: string
+		lineageTag: 10129bf1-515f-353d-e657-c2357429beeb
+		summarizeBy: none
+		sourceColumn: location_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column location_type
+		dataType: string
+		lineageTag: 150573e6-6187-e6d9-2dfd-7d4fc07be0a5
+		summarizeBy: none
+		sourceColumn: location_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column lat
+		dataType: double
+		lineageTag: 9bdfde3b-34e1-31a7-b364-6a33040aa96c
+		summarizeBy: sum
+		sourceColumn: lat
+
+		annotation SummarizationSetBy = Automatic
+
+	column lon
+		dataType: double
+		lineageTag: 3f62fe3f-e7ad-3cb6-eae8-9e46f27ac318
+		summarizeBy: sum
+		sourceColumn: lon
+
+		annotation SummarizationSetBy = Automatic
+
+	column existing
+		dataType: int64
+		lineageTag: 76e551d4-f851-df70-5e6a-4fd3f9a57511
+		summarizeBy: none
+		sourceColumn: existing
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_location = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(Text.TrimEnd(DataFolder, {"\", "/"}) & "\dim_location.csv"), [Delimiter = ",", Columns = 6, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"location_id", type text}, {"location_name", type text}, {"location_type", type text}, {"lat", type number}, {"lon", type number}, {"existing", Int64.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

@@ -1,0 +1,8 @@
+module_id,module_label,output_no,color_hex
+command_center,Command Center,0,#E6ECF5
+sourcing,Strategic Sourcing,1,#00A888
+planning,S&OP Planning,2,#D28E05
+process,Lean Six Sigma,3,#338CED
+procurement,Procurement,4,#E24D8B
+inventory,Inventory,5,#9887EF
+logistics,Logistics & Network,6,#0AAC23

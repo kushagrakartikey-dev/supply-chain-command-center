@@ -1,0 +1,10 @@
+abc,tier,ss_value_inr,holding_cost_inr,status
+A,DC,8296180.8,1991083.392,Optimal
+A,Regional hub,18586734.0,5129938.584,Optimal
+A,MFC,8840192.7,2864222.4348,Optimal
+B,DC,0.0,0.0,Optimal
+B,Regional hub,7605821.0,2099206.596,Optimal
+B,MFC,0.0,0.0,Optimal
+C,DC,0.0,0.0,Optimal
+C,Regional hub,4272108.7,1179102.0011999998,Optimal
+C,MFC,0.0,0.0,Optimal

@@ -1,0 +1,162 @@
+/// Weekly sales (104 wks), 12-week ensemble forecast with 80/95% intervals, consensus plan, and the 12-week backtest (actual, planner baseline, ensemble).
+table fact_demand
+	lineageTag: a698e105-6120-2363-4fa8-7c093972dd20
+
+	column sku_id
+		dataType: string
+		isHidden
+		lineageTag: 0e350650-3a45-d387-e9fb-06c835b4cd8e
+		summarizeBy: none
+		sourceColumn: sku_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column week_start
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		isHidden
+		lineageTag: c6153a63-7cfa-4013-32b0-10e94ae653ae
+		summarizeBy: none
+		sourceColumn: week_start
+
+		annotation SummarizationSetBy = Automatic
+
+	column week_idx
+		dataType: int64
+		lineageTag: c269b1e6-c5e4-d2da-9e7f-3b2ddc046bc3
+		summarizeBy: none
+		sourceColumn: week_idx
+
+		annotation SummarizationSetBy = Automatic
+
+	column sales
+		dataType: double
+		lineageTag: ebff789a-9371-41d0-b92b-0b18f3eb38eb
+		summarizeBy: sum
+		sourceColumn: sales
+
+		annotation SummarizationSetBy = Automatic
+
+	column stockout_flag
+		dataType: int64
+		lineageTag: 2eb7963c-85fe-724a-1da7-fe8cc126bb9e
+		summarizeBy: none
+		sourceColumn: stockout_flag
+
+		annotation SummarizationSetBy = Automatic
+
+	column promo_flag
+		dataType: int64
+		lineageTag: 6cce2b00-bdc4-0dbf-e8f5-1d70a5b697e7
+		summarizeBy: none
+		sourceColumn: promo_flag
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_forecast
+		dataType: int64
+		lineageTag: c68c9b06-f06c-c48d-b8a4-bcf480bde7a1
+		summarizeBy: none
+		sourceColumn: is_forecast
+
+		annotation SummarizationSetBy = Automatic
+
+	column forecast
+		dataType: double
+		lineageTag: 1c1cac00-3447-f91b-0ebb-eed91f680da6
+		summarizeBy: sum
+		sourceColumn: forecast
+
+		annotation SummarizationSetBy = Automatic
+
+	column lo80
+		dataType: double
+		lineageTag: d1f51dc7-c718-0b7b-d864-37b88b9678e8
+		summarizeBy: sum
+		sourceColumn: lo80
+
+		annotation SummarizationSetBy = Automatic
+
+	column hi80
+		dataType: double
+		lineageTag: e97d4c82-de07-0dd1-8f00-cae7d3308c1b
+		summarizeBy: sum
+		sourceColumn: hi80
+
+		annotation SummarizationSetBy = Automatic
+
+	column lo95
+		dataType: double
+		lineageTag: ea9b0ad7-d22c-d629-3cfb-a15d7ad72ef1
+		summarizeBy: sum
+		sourceColumn: lo95
+
+		annotation SummarizationSetBy = Automatic
+
+	column hi95
+		dataType: double
+		lineageTag: b5dc0413-d9e9-6bf1-477c-642acd09d108
+		summarizeBy: sum
+		sourceColumn: hi95
+
+		annotation SummarizationSetBy = Automatic
+
+	column consensus
+		dataType: double
+		lineageTag: f2d0e924-2eb4-251d-5332-dad46d49a406
+		summarizeBy: sum
+		sourceColumn: consensus
+
+		annotation SummarizationSetBy = Automatic
+
+	column bt_actual
+		dataType: double
+		lineageTag: eb5d586d-b35b-d2a3-6375-9349b1390536
+		summarizeBy: sum
+		sourceColumn: bt_actual
+
+		annotation SummarizationSetBy = Automatic
+
+	column bt_censored
+		dataType: int64
+		lineageTag: cbaf9dae-20fc-65df-2bfa-98f3e7635531
+		summarizeBy: none
+		sourceColumn: bt_censored
+
+		annotation SummarizationSetBy = Automatic
+
+	column bt_planner
+		dataType: double
+		lineageTag: b4b6af68-7155-3c9e-9343-94f032c179d0
+		summarizeBy: sum
+		sourceColumn: bt_planner
+
+		annotation SummarizationSetBy = Automatic
+
+	column bt_ensemble
+		dataType: double
+		lineageTag: 217eb225-6f92-b28d-8d85-65570fd39761
+		summarizeBy: sum
+		sourceColumn: bt_ensemble
+
+		annotation SummarizationSetBy = Automatic
+
+	column bt_flag
+		dataType: int64
+		lineageTag: 03af8f43-fea5-2546-38bb-49e05b374bd1
+		summarizeBy: none
+		sourceColumn: bt_flag
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_demand = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(Text.TrimEnd(DataFolder, {"\", "/"}) & "\fact_demand.csv"), [Delimiter = ",", Columns = 18, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"sku_id", type text}, {"week_start", type date}, {"week_idx", Int64.Type}, {"sales", type number}, {"stockout_flag", Int64.Type}, {"promo_flag", Int64.Type}, {"is_forecast", Int64.Type}, {"forecast", type number}, {"lo80", type number}, {"hi80", type number}, {"lo95", type number}, {"hi95", type number}, {"consensus", type number}, {"bt_actual", type number}, {"bt_censored", Int64.Type}, {"bt_planner", type number}, {"bt_ensemble", type number}, {"bt_flag", Int64.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

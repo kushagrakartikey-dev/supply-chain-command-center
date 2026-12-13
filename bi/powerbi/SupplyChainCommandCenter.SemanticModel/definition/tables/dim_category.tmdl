@@ -1,0 +1,87 @@
+/// 16 procurement categories with Kraljic quadrant and strategy.
+table dim_category
+	lineageTag: 0cd5015c-a980-15c1-f897-35d7919b907a
+
+	column category_id
+		dataType: string
+		lineageTag: f247a864-91ad-e3d7-180f-b3c279acf771
+		summarizeBy: none
+		sourceColumn: category_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column category
+		dataType: string
+		lineageTag: 500a9de7-a331-1c48-4047-3cae003d2c87
+		summarizeBy: none
+		sourceColumn: category
+
+		annotation SummarizationSetBy = Automatic
+
+	column type
+		dataType: string
+		lineageTag: 966d5425-a7a8-6fa2-b204-92ed1f30a8c8
+		summarizeBy: none
+		sourceColumn: type
+
+		annotation SummarizationSetBy = Automatic
+
+	column eudr
+		dataType: string
+		lineageTag: ddf2945c-0963-88cf-0c97-6877a9c8a028
+		summarizeBy: none
+		sourceColumn: eudr
+
+		annotation SummarizationSetBy = Automatic
+
+	column crit
+		dataType: int64
+		lineageTag: 28746407-d0d1-9501-e76d-0fe5accb2981
+		summarizeBy: none
+		sourceColumn: crit
+
+		annotation SummarizationSetBy = Automatic
+
+	column subst
+		dataType: int64
+		lineageTag: e21b6506-08f1-255b-a494-371416a4817e
+		summarizeBy: none
+		sourceColumn: subst
+
+		annotation SummarizationSetBy = Automatic
+
+	column vol
+		dataType: double
+		lineageTag: 165ab328-2e25-ce0b-3438-a9064dbe974e
+		summarizeBy: sum
+		sourceColumn: vol
+
+		annotation SummarizationSetBy = Automatic
+
+	column quadrant
+		dataType: string
+		lineageTag: c0dfd8df-eac2-bb50-e401-269cfb1fdfba
+		summarizeBy: none
+		sourceColumn: quadrant
+
+		annotation SummarizationSetBy = Automatic
+
+	column strategy
+		dataType: string
+		lineageTag: ed4f4100-b168-8df9-5552-512d67b97e4d
+		summarizeBy: none
+		sourceColumn: strategy
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_category = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(Text.TrimEnd(DataFolder, {"\", "/"}) & "\dim_category.csv"), [Delimiter = ",", Columns = 9, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"category_id", type text}, {"category", type text}, {"type", type text}, {"eudr", type text}, {"crit", Int64.Type}, {"subst", Int64.Type}, {"vol", type number}, {"quadrant", type text}, {"strategy", type text}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

@@ -1,0 +1,159 @@
+{
+  "name": "Supply Chain Command Center Light",
+  "dataColors": [
+    "#0E7C86",
+    "#E3A21A",
+    "#2F6DB5",
+    "#6E59A5",
+    "#C2417E",
+    "#3C8D5A",
+    "#C2413B",
+    "#6B7A90",
+    "#00A888",
+    "#D28E05"
+  ],
+  "background": "#F3F5F8",
+  "foreground": "#1F2A44",
+  "tableAccent": "#0E7C86",
+  "good": "#3C8D5A",
+  "neutral": "#E3A21A",
+  "bad": "#C2413B",
+  "maximum": "#3C8D5A",
+  "center": "#E3A21A",
+  "minimum": "#C2413B",
+  "hyperlink": "#2F6DB5",
+  "textClasses": {
+    "callout": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 28,
+      "color": "#1F2A44"
+    },
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 12,
+      "color": "#1F2A44"
+    },
+    "header": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 11,
+      "color": "#1F2A44"
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "fontSize": 10,
+      "color": "#6B7A90"
+    }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [
+          {
+            "color": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "border": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#CFD6DF"
+              }
+            },
+            "radius": 10
+          }
+        ],
+        "title": [
+          {
+            "fontColor": {
+              "solid": {
+                "color": "#1F2A44"
+              }
+            },
+            "fontSize": 11
+          }
+        ],
+        "categoryAxis": [
+          {
+            "labelColor": {
+              "solid": {
+                "color": "#6B7A90"
+              }
+            },
+            "gridlineColor": {
+              "solid": {
+                "color": "#CFD6DF"
+              }
+            }
+          }
+        ],
+        "valueAxis": [
+          {
+            "labelColor": {
+              "solid": {
+                "color": "#6B7A90"
+              }
+            },
+            "gridlineColor": {
+              "solid": {
+                "color": "#CFD6DF"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "page": {
+      "*": {
+        "background": [
+          {
+            "color": {
+              "solid": {
+                "color": "#F3F5F8"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "outspace": [
+          {
+            "color": {
+              "solid": {
+                "color": "#F3F5F8"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "card": {
+      "*": {
+        "labels": [
+          {
+            "color": {
+              "solid": {
+                "color": "#1F2A44"
+              }
+            },
+            "fontSize": 26
+          }
+        ],
+        "categoryLabels": [
+          {
+            "color": {
+              "solid": {
+                "color": "#6B7A90"
+              }
+            },
+            "fontSize": 10
+          }
+        ]
+      }
+    }
+  }
+}

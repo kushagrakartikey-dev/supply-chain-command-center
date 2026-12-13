@@ -1,0 +1,460 @@
+{
+  "config": "{\"version\": \"5.43\", \"themeCollection\": {\"customTheme\": {\"name\": \"SCC_Dark.json\", \"version\": \"5.55\", \"type\": 1}}, \"activeSectionIndex\": 0, \"defaultDrillFilterOtherVisuals\": true, \"settings\": {\"useStylableVisualContainerHeader\": true, \"exportDataMode\": 1, \"useNewFilterPaneExperience\": true}}",
+  "layoutOptimization": 0,
+  "resourcePackages": [
+    {
+      "resourcePackage": {
+        "name": "RegisteredResources",
+        "type": 1,
+        "disabled": false,
+        "items": [
+          {
+            "type": 202,
+            "path": "SCC_Dark.json",
+            "name": "SCC_Dark.json"
+          }
+        ]
+      }
+    }
+  ],
+  "sections": [
+    {
+      "name": "ReportSection453e356834c90222f915",
+      "displayName": "Executive War Room",
+      "displayOption": 1,
+      "filters": "[]",
+      "ordinal": 0,
+      "width": 1280,
+      "height": 720,
+      "config": "{}",
+      "visualContainers": [
+        {
+          "x": 16,
+          "y": 16,
+          "z": 0,
+          "width": 300,
+          "height": 104,
+          "config": "{\"name\": \"66a97f2864749be730e5\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 16, \"y\": 16, \"z\": 0, \"width\": 300, \"height\": 104}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Cross-Module Health Score\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Cross-Module Health Score\"}, \"Name\": \"_Measures.Cross-Module Health Score\", \"NativeReferenceName\": \"Cross-Module Health Score\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Cross-Module Health Score'\"}}}}}]}}}",
+          "filters": "[]",
+          "tabOrder": 0
+        },
+        {
+          "x": 328,
+          "y": 16,
+          "z": 1,
+          "width": 300,
+          "height": 104,
+          "config": "{\"name\": \"aae55305fa36e9209ee5\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 328, \"y\": 16, \"z\": 1, \"width\": 300, \"height\": 104}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Health Score (Today)\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Health Score (Today)\"}, \"Name\": \"_Measures.Health Score (Today)\", \"NativeReferenceName\": \"Health Score (Today)\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Health Score (Today)'\"}}}}}]}}}",
+          "filters": "[]",
+          "tabOrder": 1
+        },
+        {
+          "x": 640,
+          "y": 16,
+          "z": 2,
+          "width": 300,
+          "height": 104,
+          "config": "{\"name\": \"e9b88fc9835974336f53\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 640, \"y\": 16, \"z\": 2, \"width\": 300, \"height\": 104}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Addressable Savings %\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Addressable Savings %\"}, \"Name\": \"_Measures.Addressable Savings %\", \"NativeReferenceName\": \"Addressable Savings %\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Addressable Savings %'\"}}}}}]}}}",
+          "filters": "[]",
+          "tabOrder": 2
+        },
+        {
+          "x": 952,
+          "y": 16,
+          "z": 3,
+          "width": 300,
+          "height": 104,
+          "config": "{\"name\": \"e03d80bda65ba439d96f\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 952, \"y\": 16, \"z\": 3, \"width\": 300, \"height\": 104}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Forecast MAPE\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Forecast MAPE\"}, \"Name\": \"_Measures.Forecast MAPE\", \"NativeReferenceName\": \"Forecast MAPE\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Forecast MAPE'\"}}}}}]}}}",
+          "filters": "[]",
+          "tabOrder": 3
+        },
+        {
+          "x": 16,
+          "y": 132,
+          "z": 4,
+          "width": 300,
+          "height": 104,
+          "config": "{\"name\": \"710293b5559ce8af6460\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 16, \"y\": 132, \"z\": 4, \"width\": 300, \"height\": 104}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Avg Cpk\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Avg Cpk\"}, \"Name\": \"_Measures.Avg Cpk\", \"NativeReferenceName\": \"Avg Cpk\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Avg Cpk'\"}}}}}]}}}",
+          "filters": "[]",
+          "tabOrder": 4
+        },
+        {
+          "x": 328,
+          "y": 132,
+          "z": 5,
+          "width": 300,
+          "height": 104,
+          "config": "{\"name\": \"5eb4db7d818377a04e1f\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 328, \"y\": 132, \"z\": 5, \"width\": 300, \"height\": 104}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Policy Compliance Score\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Policy Compliance Score\"}, \"Name\": \"_Measures.Policy Compliance Score\", \"NativeReferenceName\": \"Policy Compliance Score\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Policy Compliance Score'\"}}}}}]}}}",
+          "filters": "[]",
+          "tabOrder": 5
+        },
+        {
+          "x": 640,
+          "y": 132,
+          "z": 6,
+          "width": 300,
+          "height": 104,
+          "config": "{\"name\": \"23289f9201b99fa7111d\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 640, \"y\": 132, \"z\": 6, \"width\": 300, \"height\": 104}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Fill Rate\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Fill Rate\"}, \"Name\": \"_Measures.Fill Rate\", \"NativeReferenceName\": \"Fill Rate\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Fill Rate'\"}}}}}]}}}",
+          "filters": "[]",
+          "tabOrder": 6
+        },
+        {
+          "x": 952,
+          "y": 132,
+          "z": 7,
+          "width": 300,
+          "height": 104,
+          "config": "{\"name\": \"9ff17da0a38783d0ab12\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 952, \"y\": 132, \"z\": 7, \"width\": 300, \"height\": 104}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Last-Mile Cost per Delivery\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Last-Mile Cost per Delivery\"}, \"Name\": \"_Measures.Last-Mile Cost per Delivery\", \"NativeReferenceName\": \"Last-Mile Cost per Delivery\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Last-Mile Cost per Delivery'\"}}}}}]}}}",
+          "filters": "[]",
+          "tabOrder": 7
+        },
+        {
+          "x": 16,
+          "y": 256,
+          "z": 8,
+          "width": 618,
+          "height": 448,
+          "config": "{\"name\": \"8c3976554618b5207229\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 16, \"y\": 256, \"z\": 8, \"width\": 618, \"height\": 448}}], \"singleVisual\": {\"visualType\": \"clusteredBarChart\", \"projections\": {\"Category\": [{\"queryRef\": \"dim_module.module_label\", \"active\": true}], \"Y\": [{\"queryRef\": \"_Measures.Domain Score (Plan)\"}, {\"queryRef\": \"_Measures.Domain Score (Today)\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}, {\"Name\": \"t0\", \"Entity\": \"dim_module\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"module_label\"}, \"Name\": \"dim_module.module_label\", \"NativeReferenceName\": \"module_label\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Domain Score (Plan)\"}, \"Name\": \"_Measures.Domain Score (Plan)\", \"NativeReferenceName\": \"Domain Score (Plan)\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Domain Score (Today)\"}, \"Name\": \"_Measures.Domain Score (Today)\", \"NativeReferenceName\": \"Domain Score (Today)\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Domain scores: today vs plan'\"}}}}}]}}}",
+          "filters": "[]",
+          "tabOrder": 8
+        },
+        {
+          "x": 646,
+          "y": 256,
+          "z": 9,
+          "width": 618,
+          "height": 448,
+          "config": "{\"name\": \"d770bcdadb9491a8736d\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 646, \"y\": 256, \"z\": 9, \"width\": 618, \"height\": 448}}], \"singleVisual\": {\"visualType\": \"tableEx\", \"projections\": {\"Values\": [{\"queryRef\": \"fact_alerts.rank\"}, {\"queryRef\": \"fact_alerts.title\"}, {\"queryRef\": \"fact_alerts.severity\"}, {\"queryRef\": \"_Measures.Top-5 Alert Impact (INR Cr)\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}, {\"Name\": \"t0\", \"Entity\": \"fact_alerts\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"rank\"}, \"Name\": \"fact_alerts.rank\", \"NativeReferenceName\": \"rank\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"title\"}, \"Name\": \"fact_alerts.title\", \"NativeReferenceName\": \"title\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"severity\"}, \"Name\": \"fact_alerts.severity\", \"NativeReferenceName\": \"severity\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Top-5 Alert Impact (INR Cr)\"}, \"Name\": \"_Measures.Top-5 Alert Impact (INR Cr)\", \"NativeReferenceName\": \"Top-5 Alert Impact (INR Cr)\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Top business-impact alerts'\"}}}}}]}}}",
+          "filters": "[]",
+          "tabOrder": 9
+        }
+      ]
+    },
+    {
+      "name": "ReportSectionc756a974d798394a5ebd",
+      "displayName": "Planning & Inventory",
+      "displayOption": 1,
+      "filters": "[]",
+      "ordinal": 1,
+      "width": 1280,
+      "height": 720,
+      "config": "{}",
+      "visualContainers": [
+        {
+          "x": 16,
+          "y": 16,
+          "z": 0,
+          "width": 300,
+          "height": 104,
+          "config": "{\"name\": \"d7092de9b844148f196a\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 16, \"y\": 16, \"z\": 0, \"width\": 300, \"height\": 104}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Forecast WMAPE (SKU-week)\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Forecast WMAPE (SKU-week)\"}, \"Name\": \"_Measures.Forecast WMAPE (SKU-week)\", \"NativeReferenceName\": \"Forecast WMAPE (SKU-week)\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Forecast WMAPE (SKU-week)'\"}}}}}]}}}",
+          "filters": "[]",
+          "tabOrder": 0
+        },
+        {
+          "x": 328,
+          "y": 16,
+          "z": 1,
+          "width": 300,
+          "height": 104,
+          "config": "{\"name\": \"ee7c1daaa80cb54d02fa\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 328, \"y\": 16, \"z\": 1, \"width\": 300, \"height\": 104}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Planner WMAPE (SKU-week)\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Planner WMAPE (SKU-week)\"}, \"Name\": \"_Measures.Planner WMAPE (SKU-week)\", \"NativeReferenceName\": \"Planner WMAPE (SKU-week)\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Planner WMAPE (SKU-week)'\"}}}}}]}}}",
+          "filters": "[]",
+          "tabOrder": 1
+        },
+        {
+          "x": 640,
+          "y": 16,
+          "z": 2,
+          "width": 300,
+          "height": 104,
+          "config": "{\"name\": \"eadf76a10419408cb024\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 640, \"y\": 16, \"z\": 2, \"width\": 300, \"height\": 104}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.OTIF %\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"OTIF %\"}, \"Name\": \"_Measures.OTIF %\", \"NativeReferenceName\": \"OTIF %\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'OTIF %'\"}}}}}]}}}",
+          "filters": "[]",
+          "tabOrder": 2
+        },
+        {
+          "x": 952,
+          "y": 16,
+          "z": 3,
+          "width": 300,
+          "height": 104,
+          "config": "{\"name\": \"cd6ee401e4b1aac0d678\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 952, \"y\": 16, \"z\": 3, \"width\": 300, \"height\": 104}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.DIO (Current)\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"DIO (Current)\"}, \"Name\": \"_Measures.DIO (Current)\", \"NativeReferenceName\": \"DIO (Current)\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'DIO (Current)'\"}}}}}]}}}",
+          "filters": "[]",
+          "tabOrder": 3
+        },
+        {
+          "x": 16,
+          "y": 132,
+          "z": 4,
+          "width": 300,
+          "height": 104,
+          "config": "{\"name\": \"0a8d7c49f532679ac562\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 16, \"y\": 132, \"z\": 4, \"width\": 300, \"height\": 104}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.DIO (Optimized)\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"DIO (Optimized)\"}, \"Name\": \"_Measures.DIO (Optimized)\", \"NativeReferenceName\": \"DIO (Optimized)\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'DIO (Optimized)'\"}}}}}]}}}",
+          "filters": "[]",
+          "tabOrder": 4
+        },
+        {
+          "x": 328,
+          "y": 132,
+          "z": 5,
+          "width": 300,
+          "height": 104,
+          "config": "{\"name\": \"b4435fcae61078f42ef4\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 328, \"y\": 132, \"z\": 5, \"width\": 300, \"height\": 104}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Working Capital Release (INR Cr)\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Working Capital Release (INR Cr)\"}, \"Name\": \"_Measures.Working Capital Release (INR Cr)\", \"NativeReferenceName\": \"Working Capital Release (INR Cr)\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Working Capital Release (INR Cr)'\"}}}}}]}}}",
+          "filters": "[]",
+          "tabOrder": 5
+        },
+        {
+          "x": 640,
+          "y": 132,
+          "z": 6,
+          "width": 300,
+          "height": 104,
+          "config": "{\"name\": \"492c3161393809ceefa5\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 640, \"y\": 132, \"z\": 6, \"width\": 300, \"height\": 104}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Fill Rate (Current Practice)\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Fill Rate (Current Practice)\"}, \"Name\": \"_Measures.Fill Rate (Current Practice)\", \"NativeReferenceName\": \"Fill Rate (Current Practice)\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Fill Rate (Current Practice)'\"}}}}}]}}}",
+          "filters": "[]",
+          "tabOrder": 6
+        },
+        {
+          "x": 952,
+          "y": 132,
+          "z": 7,
+          "width": 300,
+          "height": 104,
+          "config": "{\"name\": \"bb8d0cce16b71c06682a\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 952, \"y\": 132, \"z\": 7, \"width\": 300, \"height\": 104}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Fill Rate\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Fill Rate\"}, \"Name\": \"_Measures.Fill Rate\", \"NativeReferenceName\": \"Fill Rate\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Fill Rate'\"}}}}}]}}}",
+          "filters": "[]",
+          "tabOrder": 7
+        },
+        {
+          "x": 16,
+          "y": 256,
+          "z": 8,
+          "width": 618,
+          "height": 448,
+          "config": "{\"name\": \"7dc40f1c5f2043cc42d2\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 16, \"y\": 256, \"z\": 8, \"width\": 618, \"height\": 448}}], \"singleVisual\": {\"visualType\": \"lineChart\", \"projections\": {\"Category\": [{\"queryRef\": \"dim_date.week_start\", \"active\": true}], \"Y\": [{\"queryRef\": \"_Measures.Sales Units\"}, {\"queryRef\": \"_Measures.Forecast Units\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}, {\"Name\": \"t0\", \"Entity\": \"dim_date\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"week_start\"}, \"Name\": \"dim_date.week_start\", \"NativeReferenceName\": \"week_start\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Sales Units\"}, \"Name\": \"_Measures.Sales Units\", \"NativeReferenceName\": \"Sales Units\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Forecast Units\"}, \"Name\": \"_Measures.Forecast Units\", \"NativeReferenceName\": \"Forecast Units\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Sales and 12-week forecast'\"}}}}}]}}}",
+          "filters": "[]",
+          "tabOrder": 8
+        },
+        {
+          "x": 646,
+          "y": 256,
+          "z": 9,
+          "width": 618,
+          "height": 448,
+          "config": "{\"name\": \"8676d7ee6f33aa4bb822\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 646, \"y\": 256, \"z\": 9, \"width\": 618, \"height\": 448}}], \"singleVisual\": {\"visualType\": \"clusteredBarChart\", \"projections\": {\"Category\": [{\"queryRef\": \"dim_sku.family\", \"active\": true}], \"Y\": [{\"queryRef\": \"_Measures.DIO (Current)\"}, {\"queryRef\": \"_Measures.DIO (Optimized)\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}, {\"Name\": \"t0\", \"Entity\": \"dim_sku\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"family\"}, \"Name\": \"dim_sku.family\", \"NativeReferenceName\": \"family\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"DIO (Current)\"}, \"Name\": \"_Measures.DIO (Current)\", \"NativeReferenceName\": \"DIO (Current)\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"DIO (Optimized)\"}, \"Name\": \"_Measures.DIO (Optimized)\", \"NativeReferenceName\": \"DIO (Optimized)\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'DIO by family'\"}}}}}]}}}",
+          "filters": "[]",
+          "tabOrder": 9
+        }
+      ]
+    },
+    {
+      "name": "ReportSectiondaa7908e852603f37223",
+      "displayName": "Procurement & Sourcing",
+      "displayOption": 1,
+      "filters": "[]",
+      "ordinal": 2,
+      "width": 1280,
+      "height": 720,
+      "config": "{}",
+      "visualContainers": [
+        {
+          "x": 16,
+          "y": 16,
+          "z": 0,
+          "width": 300,
+          "height": 104,
+          "config": "{\"name\": \"ffdbccda5a805cc01372\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 16, \"y\": 16, \"z\": 0, \"width\": 300, \"height\": 104}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Policy Compliance Score\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Policy Compliance Score\"}, \"Name\": \"_Measures.Policy Compliance Score\", \"NativeReferenceName\": \"Policy Compliance Score\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Policy Compliance Score'\"}}}}}]}}}",
+          "filters": "[]",
+          "tabOrder": 0
+        },
+        {
+          "x": 328,
+          "y": 16,
+          "z": 1,
+          "width": 300,
+          "height": 104,
+          "config": "{\"name\": \"cdc5739cdd72c0fe36c9\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 328, \"y\": 16, \"z\": 1, \"width\": 300, \"height\": 104}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Policy Leakage (INR Cr)\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Policy Leakage (INR Cr)\"}, \"Name\": \"_Measures.Policy Leakage (INR Cr)\", \"NativeReferenceName\": \"Policy Leakage (INR Cr)\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Policy Leakage (INR Cr)'\"}}}}}]}}}",
+          "filters": "[]",
+          "tabOrder": 1
+        },
+        {
+          "x": 640,
+          "y": 16,
+          "z": 2,
+          "width": 300,
+          "height": 104,
+          "config": "{\"name\": \"4079dd2d180d2c5c6f94\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 640, \"y\": 16, \"z\": 2, \"width\": 300, \"height\": 104}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Off-contract Share\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Off-contract Share\"}, \"Name\": \"_Measures.Off-contract Share\", \"NativeReferenceName\": \"Off-contract Share\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Off-contract Share'\"}}}}}]}}}",
+          "filters": "[]",
+          "tabOrder": 2
+        },
+        {
+          "x": 952,
+          "y": 16,
+          "z": 3,
+          "width": 300,
+          "height": 104,
+          "config": "{\"name\": \"1cdb66b7668c50b4207b\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 952, \"y\": 16, \"z\": 3, \"width\": 300, \"height\": 104}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.TCO Uplift %\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"TCO Uplift %\"}, \"Name\": \"_Measures.TCO Uplift %\", \"NativeReferenceName\": \"TCO Uplift %\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'TCO Uplift %'\"}}}}}]}}}",
+          "filters": "[]",
+          "tabOrder": 3
+        },
+        {
+          "x": 16,
+          "y": 132,
+          "z": 4,
+          "width": 300,
+          "height": 104,
+          "config": "{\"name\": \"f44d1c915825ff8b736f\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 16, \"y\": 132, \"z\": 4, \"width\": 300, \"height\": 104}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.High-Risk Supplier Count\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"High-Risk Supplier Count\"}, \"Name\": \"_Measures.High-Risk Supplier Count\", \"NativeReferenceName\": \"High-Risk Supplier Count\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'High-Risk Supplier Count'\"}}}}}]}}}",
+          "filters": "[]",
+          "tabOrder": 4
+        },
+        {
+          "x": 328,
+          "y": 132,
+          "z": 5,
+          "width": 300,
+          "height": 104,
+          "config": "{\"name\": \"af2f2c1ffbc422ae70ad\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 328, \"y\": 132, \"z\": 5, \"width\": 300, \"height\": 104}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.High-Risk Spend %\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"High-Risk Spend %\"}, \"Name\": \"_Measures.High-Risk Spend %\", \"NativeReferenceName\": \"High-Risk Spend %\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'High-Risk Spend %'\"}}}}}]}}}",
+          "filters": "[]",
+          "tabOrder": 5
+        },
+        {
+          "x": 640,
+          "y": 132,
+          "z": 6,
+          "width": 300,
+          "height": 104,
+          "config": "{\"name\": \"9d29999659f9664fcc86\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 640, \"y\": 132, \"z\": 6, \"width\": 300, \"height\": 104}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Addressable Savings (INR Cr)\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Addressable Savings (INR Cr)\"}, \"Name\": \"_Measures.Addressable Savings (INR Cr)\", \"NativeReferenceName\": \"Addressable Savings (INR Cr)\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Addressable Savings (INR Cr)'\"}}}}}]}}}",
+          "filters": "[]",
+          "tabOrder": 6
+        },
+        {
+          "x": 952,
+          "y": 132,
+          "z": 7,
+          "width": 300,
+          "height": 104,
+          "config": "{\"name\": \"eeb2833cb513cffe586f\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 952, \"y\": 132, \"z\": 7, \"width\": 300, \"height\": 104}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Avg Failure Probability\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Avg Failure Probability\"}, \"Name\": \"_Measures.Avg Failure Probability\", \"NativeReferenceName\": \"Avg Failure Probability\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Avg Failure Probability'\"}}}}}]}}}",
+          "filters": "[]",
+          "tabOrder": 7
+        },
+        {
+          "x": 16,
+          "y": 256,
+          "z": 8,
+          "width": 618,
+          "height": 448,
+          "config": "{\"name\": \"585b10d8e7f1fa7af110\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 16, \"y\": 256, \"z\": 8, \"width\": 618, \"height\": 448}}], \"singleVisual\": {\"visualType\": \"clusteredBarChart\", \"projections\": {\"Category\": [{\"queryRef\": \"dim_category.category\", \"active\": true}], \"Y\": [{\"queryRef\": \"_Measures.TCO Uplift %\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}, {\"Name\": \"t0\", \"Entity\": \"dim_category\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"category\"}, \"Name\": \"dim_category.category\", \"NativeReferenceName\": \"category\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"TCO Uplift %\"}, \"Name\": \"_Measures.TCO Uplift %\", \"NativeReferenceName\": \"TCO Uplift %\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'TCO above price by category'\"}}}}}]}}}",
+          "filters": "[]",
+          "tabOrder": 8
+        },
+        {
+          "x": 646,
+          "y": 256,
+          "z": 9,
+          "width": 618,
+          "height": 448,
+          "config": "{\"name\": \"52737e19fb9020ec1a08\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 646, \"y\": 256, \"z\": 9, \"width\": 618, \"height\": 448}}], \"singleVisual\": {\"visualType\": \"tableEx\", \"projections\": {\"Values\": [{\"queryRef\": \"dim_supplier.supplier_name\"}, {\"queryRef\": \"fact_supplier_risk.band\"}, {\"queryRef\": \"fact_supplier_risk.action\"}, {\"queryRef\": \"_Measures.Avg Failure Probability\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}, {\"Name\": \"t0\", \"Entity\": \"dim_supplier\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"fact_supplier_risk\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"supplier_name\"}, \"Name\": \"dim_supplier.supplier_name\", \"NativeReferenceName\": \"supplier_name\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"band\"}, \"Name\": \"fact_supplier_risk.band\", \"NativeReferenceName\": \"band\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"action\"}, \"Name\": \"fact_supplier_risk.action\", \"NativeReferenceName\": \"action\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Avg Failure Probability\"}, \"Name\": \"_Measures.Avg Failure Probability\", \"NativeReferenceName\": \"Avg Failure Probability\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Supplier failure risk (XGBoost + SHAP)'\"}}}}}]}}}",
+          "filters": "[]",
+          "tabOrder": 9
+        }
+      ]
+    },
+    {
+      "name": "ReportSectiondf591b9bf009e0b0468b",
+      "displayName": "Process & Logistics",
+      "displayOption": 1,
+      "filters": "[]",
+      "ordinal": 3,
+      "width": 1280,
+      "height": 720,
+      "config": "{}",
+      "visualContainers": [
+        {
+          "x": 16,
+          "y": 16,
+          "z": 0,
+          "width": 300,
+          "height": 104,
+          "config": "{\"name\": \"07ad23e026ba3f0549b6\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 16, \"y\": 16, \"z\": 0, \"width\": 300, \"height\": 104}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Avg Cpk\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Avg Cpk\"}, \"Name\": \"_Measures.Avg Cpk\", \"NativeReferenceName\": \"Avg Cpk\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Avg Cpk'\"}}}}}]}}}",
+          "filters": "[]",
+          "tabOrder": 0
+        },
+        {
+          "x": 328,
+          "y": 16,
+          "z": 1,
+          "width": 300,
+          "height": 104,
+          "config": "{\"name\": \"47b0f5b664492a03098f\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 328, \"y\": 16, \"z\": 1, \"width\": 300, \"height\": 104}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Projected Cpk\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Projected Cpk\"}, \"Name\": \"_Measures.Projected Cpk\", \"NativeReferenceName\": \"Projected Cpk\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Projected Cpk'\"}}}}}]}}}",
+          "filters": "[]",
+          "tabOrder": 1
+        },
+        {
+          "x": 640,
+          "y": 16,
+          "z": 2,
+          "width": 300,
+          "height": 104,
+          "config": "{\"name\": \"31e483c140a2169a5554\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 640, \"y\": 16, \"z\": 2, \"width\": 300, \"height\": 104}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Steps Below 1.33\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Steps Below 1.33\"}, \"Name\": \"_Measures.Steps Below 1.33\", \"NativeReferenceName\": \"Steps Below 1.33\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Steps Below 1.33'\"}}}}}]}}}",
+          "filters": "[]",
+          "tabOrder": 2
+        },
+        {
+          "x": 952,
+          "y": 16,
+          "z": 3,
+          "width": 300,
+          "height": 104,
+          "config": "{\"name\": \"b1ab59c95b9a309d8402\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 952, \"y\": 16, \"z\": 3, \"width\": 300, \"height\": 104}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Rolled Throughput Yield\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Rolled Throughput Yield\"}, \"Name\": \"_Measures.Rolled Throughput Yield\", \"NativeReferenceName\": \"Rolled Throughput Yield\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Rolled Throughput Yield'\"}}}}}]}}}",
+          "filters": "[]",
+          "tabOrder": 3
+        },
+        {
+          "x": 16,
+          "y": 132,
+          "z": 4,
+          "width": 300,
+          "height": 104,
+          "config": "{\"name\": \"b51ee86d78648f9d86c6\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 16, \"y\": 132, \"z\": 4, \"width\": 300, \"height\": 104}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Last-Mile Cost per Delivery\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Last-Mile Cost per Delivery\"}, \"Name\": \"_Measures.Last-Mile Cost per Delivery\", \"NativeReferenceName\": \"Last-Mile Cost per Delivery\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Last-Mile Cost per Delivery'\"}}}}}]}}}",
+          "filters": "[]",
+          "tabOrder": 4
+        },
+        {
+          "x": 328,
+          "y": 132,
+          "z": 5,
+          "width": 300,
+          "height": 104,
+          "config": "{\"name\": \"8bef016c27755dc6c37e\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 328, \"y\": 132, \"z\": 5, \"width\": 300, \"height\": 104}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Last-Mile Cost per Delivery (Baseline)\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Last-Mile Cost per Delivery (Baseline)\"}, \"Name\": \"_Measures.Last-Mile Cost per Delivery (Baseline)\", \"NativeReferenceName\": \"Last-Mile Cost per Delivery (Baseline)\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Last-Mile Cost per Delivery (Baseline)'\"}}}}}]}}}",
+          "filters": "[]",
+          "tabOrder": 5
+        },
+        {
+          "x": 640,
+          "y": 132,
+          "z": 6,
+          "width": 300,
+          "height": 104,
+          "config": "{\"name\": \"ef321b68830e655a11ca\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 640, \"y\": 132, \"z\": 6, \"width\": 300, \"height\": 104}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Vehicles Used\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Vehicles Used\"}, \"Name\": \"_Measures.Vehicles Used\", \"NativeReferenceName\": \"Vehicles Used\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Vehicles Used'\"}}}}}]}}}",
+          "filters": "[]",
+          "tabOrder": 6
+        },
+        {
+          "x": 952,
+          "y": 132,
+          "z": 7,
+          "width": 300,
+          "height": 104,
+          "config": "{\"name\": \"b14a38dc0da23039f7f1\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 952, \"y\": 132, \"z\": 7, \"width\": 300, \"height\": 104}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.On-time Delivery %\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"On-time Delivery %\"}, \"Name\": \"_Measures.On-time Delivery %\", \"NativeReferenceName\": \"On-time Delivery %\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'On-time Delivery %'\"}}}}}]}}}",
+          "filters": "[]",
+          "tabOrder": 7
+        },
+        {
+          "x": 16,
+          "y": 256,
+          "z": 8,
+          "width": 1248,
+          "height": 448,
+          "config": "{\"name\": \"89f6ebaf20c0ba73aab0\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 16, \"y\": 256, \"z\": 8, \"width\": 1248, \"height\": 448}}], \"singleVisual\": {\"visualType\": \"clusteredBarChart\", \"projections\": {\"Category\": [{\"queryRef\": \"fact_process_capability.step_name\", \"active\": true}], \"Y\": [{\"queryRef\": \"_Measures.Avg Cpk\"}, {\"queryRef\": \"_Measures.Projected Cpk\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}, {\"Name\": \"t0\", \"Entity\": \"fact_process_capability\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"step_name\"}, \"Name\": \"fact_process_capability.step_name\", \"NativeReferenceName\": \"step_name\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Avg Cpk\"}, \"Name\": \"_Measures.Avg Cpk\", \"NativeReferenceName\": \"Avg Cpk\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Projected Cpk\"}, \"Name\": \"_Measures.Projected Cpk\", \"NativeReferenceName\": \"Projected Cpk\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Cpk by step: now vs projected'\"}}}}}]}}}",
+          "filters": "[]",
+          "tabOrder": 8
+        }
+      ]
+    }
+  ]
+}

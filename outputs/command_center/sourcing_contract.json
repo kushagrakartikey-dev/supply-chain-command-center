@@ -1,0 +1,31 @@
+{
+  "module": "sourcing",
+  "title": "Output 1 - Strategic Sourcing",
+  "version": "2.0",
+  "generated_at": "2026-12-13T17:36:23+00:00",
+  "status": "ok",
+  "kpis": {
+    "sourcing.addressable_savings_pct": 0.09186255007286906,
+    "sourcing.addressable_savings_cr": 39.7252592800343,
+    "sourcing.l1_contract_cr": 14.04925130565,
+    "sourcing.l2_maverick_cr": 5.49164534272903,
+    "sourcing.l3_tail_cr": 5.123745145860001,
+    "sourcing.l4_tco_cr": 15.060617485795277,
+    "sourcing.categories_mapped": 1.0,
+    "sourcing.hhi_flagged": 4.0,
+    "sourcing.strategic_categories": 7.0,
+    "sourcing.quadrant_moves": 5.0,
+    "sourcing.kmeans_agreement": 0.75,
+    "sourcing.contract_coverage": 0.9933643912569913,
+    "sourcing.contracts_critical": 45.0,
+    "sourcing.buyer_favourable": 15.0,
+    "sourcing.supplier_favourable": 2.0,
+    "sourcing.auto_po_uncontracted_cr": 1.218598996
+  },
+  "interfaces": [
+    "contract_pipeline",
+    "kraljic",
+    "levers"
+  ],
+  "notes": []
+}

@@ -1,0 +1,20 @@
+location_id,location_name,location_type,lat,lon,existing
+PLT-CHK,Chakan Sub-Assembly Plant,Plant,18.7606,73.8636,1
+DEP-BHW,Bhiwandi DC,DC,19.2967,73.0631,1
+DEP-AND,Andheri MFC,MFC,19.1197,72.8468,1
+DEP-NVM,Navi Mumbai Hub,HUB,19.033,73.0297,1
+MFC-01,Goregaon,Candidate MFC,19.165,72.849,0
+MFC-02,Malad,Candidate MFC,19.187,72.848,0
+MFC-03,Kurla,Candidate MFC,19.072,72.879,0
+MFC-04,Vashi,Candidate MFC,19.077,72.998,0
+MFC-05,Kalyan,Candidate MFC,19.243,73.13,0
+MFC-06,Dadar,Candidate MFC,19.018,72.844,0
+MFC-07,Powai,Candidate MFC,19.117,72.906,0
+MFC-08,Thane West,Candidate MFC,19.197,72.963,0
+MFC-09,Borivali,Candidate MFC,19.231,72.857,0
+MFC-10,Chembur,Candidate MFC,19.062,72.9,0
+MFC-11,Belapur,Candidate MFC,19.023,73.039,0
+MFC-12,Mulund,Candidate MFC,19.172,72.956,0
+MFC-13,Lower Parel,Candidate MFC,18.995,72.83,0
+MFC-14,Vikhroli,Candidate MFC,19.111,72.928,0
+MFC-15,Mira Road,Candidate MFC,19.281,72.871,0

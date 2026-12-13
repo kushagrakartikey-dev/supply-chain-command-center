@@ -1,0 +1,29 @@
+{
+  "module": "planning",
+  "title": "Output 2 - S&OP Planning",
+  "version": "2.0",
+  "generated_at": "2026-12-13T17:34:48+00:00",
+  "status": "ok",
+  "kpis": {
+    "planning.forecast_wmape_family": 0.039986232686791856,
+    "planning.forecast_wmape_sku": 0.20494965805091112,
+    "planning.forecast_bias": 0.012658268159416543,
+    "planning.forecast_wmape_trend": 0.20494965805091112,
+    "planning.otif_12m": 0.8940322580645161,
+    "planning.otif_q4": 0.8765843895930621,
+    "planning.otif_flagged_months": 1.0,
+    "planning.overrides_flagged": 18.0,
+    "planning.capacity_alerts": 4.0,
+    "planning.capacity_alert_lead_weeks": 1.0,
+    "planning.consensus_value_cr": 46.949684789280006
+  },
+  "interfaces": [
+    "capacity_alerts",
+    "consensus_plan",
+    "otif_summary",
+    "sku_demand_stats"
+  ],
+  "notes": [
+    "Prophet and SARIMA from the Output 2 blueprint are replaced by pooled-seasonality Holt and seasonal naive members (no CmdStan dependency, 104-week history)."
+  ]
+}

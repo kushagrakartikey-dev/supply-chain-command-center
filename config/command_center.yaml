@@ -1,0 +1,241 @@
+# Supply Chain Command Center - single configuration file.
+# Every threshold, weight, budget and business rule lives here; no module hardcodes a business number.
+# All data is synthetic: "Bharat Auto Components Ltd" is a fictitious company.
+
+company:
+  name: Bharat Auto Components Ltd
+  short: BACL
+  description: >-
+    Fictitious Tier-1 auto components manufacturer (OEM sub-assembly plant at Chakan, Pune) with an
+    aftermarket spare-parts distribution arm serving workshops and retailers across Mumbai MMR.
+  currency: INR
+
+author:
+  name: Kushagra Kartikey
+  github: https://github.com/kushagrakartikey-dev
+  portfolio: https://kushagrakartikey-dev.github.io/portfolio/
+  linkedin: https://www.linkedin.com/in/kushagrakartikey
+  repo: https://github.com/kushagrakartikey-dev/supply-chain-command-center
+  pages: https://kushagrakartikey-dev.github.io/supply-chain-command-center/
+
+run:
+  seed: 42
+  history_start: "2024-01-01"      # Monday
+  history_weeks: 104               # Jan 2024 - Dec 2025
+  as_of: "2025-12-29"              # analysis date (Monday after the last history week)
+  forecast_horizon_weeks: 12
+  budgets:                         # solver / simulation budgets; --fast uses the second set
+    full: {vrp_seconds: 8, fleet_seconds: 2, mc_iterations: 1000, dc_sim_runs: 100, xgb_rounds: 300}
+    fast: {vrp_seconds: 2, fleet_seconds: 1, mc_iterations: 200, dc_sim_runs: 30, xgb_rounds: 120}
+
+sites:
+  plants:
+    - {id: PLT-CHK, name: Chakan Sub-Assembly Plant, lat: 18.7606, lon: 73.8636}
+  depots:
+    - {id: DEP-BHW, name: Bhiwandi DC, lat: 19.2967, lon: 73.0631, type: DC, capacity_pallets: 9000}
+    - {id: DEP-AND, name: Andheri MFC, lat: 19.1197, lon: 72.8468, type: MFC, capacity_pallets: 1800}
+    - {id: DEP-NVM, name: Navi Mumbai Hub, lat: 19.0330, lon: 73.0297, type: HUB, capacity_pallets: 3200}
+
+zones:   # delivery zones: name, centre lat, lon, spread (deg), share of delivery points, serving depot
+  - {name: South Mumbai, lat: 18.935, lon: 72.830, spread: 0.018, share: 0.10, depot: DEP-AND}
+  - {name: Bandra-Dadar, lat: 19.040, lon: 72.845, spread: 0.020, share: 0.12, depot: DEP-AND}
+  - {name: Andheri-Goregaon, lat: 19.140, lon: 72.855, spread: 0.022, share: 0.16, depot: DEP-AND}
+  - {name: Borivali-Mira Road, lat: 19.250, lon: 72.865, spread: 0.022, share: 0.10, depot: DEP-BHW}
+  - {name: Kurla-Ghatkopar, lat: 19.075, lon: 72.900, spread: 0.018, share: 0.12, depot: DEP-NVM}
+  - {name: Thane, lat: 19.205, lon: 72.975, spread: 0.022, share: 0.14, depot: DEP-BHW}
+  - {name: Navi Mumbai, lat: 19.050, lon: 73.025, spread: 0.025, share: 0.16, depot: DEP-NVM}
+  - {name: Kalyan-Dombivli, lat: 19.225, lon: 73.110, spread: 0.020, share: 0.10, depot: DEP-BHW}
+
+product_families:   # family, primary procurement category, seasonality profile, share of SKUs
+  - {family: Brakes, category: CAT-FRC, season: monsoon, share: 0.13}
+  - {family: Filtration, category: CAT-FIL, season: flat, share: 0.12}
+  - {family: Suspension, category: CAT-FRG, season: monsoon, share: 0.10}
+  - {family: Electricals, category: CAT-SNS, season: monsoon, share: 0.11}
+  - {family: Wiring, category: CAT-WRH, season: flat, share: 0.07}
+  - {family: Engine, category: CAT-ALU, season: flat, share: 0.10}
+  - {family: Bearings, category: CAT-BRG, season: flat, share: 0.09}
+  - {family: Sealing & Hoses, category: CAT-RUB, season: summer, share: 0.10}
+  - {family: Body & Trim, category: CAT-PLS, season: festive, share: 0.09}
+  - {family: Lubricants, category: CAT-LUB, season: festive, share: 0.09}
+
+categories:
+  # id, name, type, EUDR commodity, suppliers, annual spend (INR Cr), price volatility, criticality 1-5,
+  # substitutability 1-5 (5 = easy), incoming-inspection characteristic with spec limits
+  - {id: CAT-STL, name: Steel Castings, type: direct, eudr: null, n_sup: 8, spend_cr: 62, vol: 0.06, crit: 5, subst: 2, char: Bore diameter (mm), lsl: 24.95, usl: 25.05}
+  - {id: CAT-ALU, name: Aluminium Die-Castings, type: direct, eudr: null, n_sup: 9, spend_cr: 58, vol: 0.08, crit: 5, subst: 2, char: Wall thickness (mm), lsl: 3.90, usl: 4.10}
+  - {id: CAT-FRG, name: Forgings, type: direct, eudr: null, n_sup: 7, spend_cr: 47, vol: 0.05, crit: 4, subst: 2, char: Hardness (HRC), lsl: 28.0, usl: 34.0}
+  - {id: CAT-BRG, name: Bearings, type: direct, eudr: null, n_sup: 6, spend_cr: 36, vol: 0.03, crit: 5, subst: 1, char: Radial play (um), lsl: 8.0, usl: 20.0}
+  - {id: CAT-RUB, name: Rubber Seals & Hoses, type: direct, eudr: rubber, n_sup: 8, spend_cr: 24, vol: 0.09, crit: 3, subst: 3, char: Shore A hardness, lsl: 65.0, usl: 75.0}
+  - {id: CAT-FST, name: Fasteners, type: direct, eudr: null, n_sup: 9, spend_cr: 14, vol: 0.04, crit: 2, subst: 5, char: Tensile load (kN), lsl: 38.0, usl: 46.0}
+  - {id: CAT-SNS, name: Electronic Sensors, type: direct, eudr: null, n_sup: 6, spend_cr: 41, vol: 0.04, crit: 5, subst: 1, char: Output offset (mV), lsl: -5.0, usl: 5.0}
+  - {id: CAT-WRH, name: Wiring Harnesses, type: direct, eudr: null, n_sup: 6, spend_cr: 29, vol: 0.05, crit: 4, subst: 2, char: Crimp height (mm), lsl: 1.55, usl: 1.75}
+  - {id: CAT-PLS, name: Injection-Moulded Plastics, type: direct, eudr: null, n_sup: 9, spend_cr: 21, vol: 0.07, crit: 2, subst: 4, char: Part weight (g), lsl: 118.0, usl: 126.0}
+  - {id: CAT-FRC, name: Friction Materials, type: direct, eudr: null, n_sup: 7, spend_cr: 27, vol: 0.05, crit: 4, subst: 3, char: Friction coefficient, lsl: 0.35, usl: 0.45}
+  - {id: CAT-FIL, name: Filters & Media, type: direct, eudr: null, n_sup: 7, spend_cr: 18, vol: 0.04, crit: 3, subst: 4, char: Pressure drop (kPa), lsl: 2.0, usl: 3.0}
+  - {id: CAT-LUB, name: Lubricants & Oleochemicals, type: direct, eudr: oil_palm, n_sup: 7, spend_cr: 16, vol: 0.10, crit: 2, subst: 4, char: Viscosity (cSt), lsl: 90.0, usl: 110.0}
+  - {id: CAT-PNT, name: Paints & Coatings, type: direct, eudr: null, n_sup: 6, spend_cr: 11, vol: 0.06, crit: 2, subst: 4, char: Film thickness (um), lsl: 55.0, usl: 75.0}
+  - {id: CAT-PKG, name: Packaging & Pallets, type: indirect, eudr: wood, n_sup: 8, spend_cr: 9, vol: 0.08, crit: 1, subst: 5, char: null, lsl: null, usl: null}
+  - {id: CAT-LTH, name: Leather & Trim, type: direct, eudr: cattle, n_sup: 6, spend_cr: 8, vol: 0.07, crit: 2, subst: 3, char: Thickness (mm), lsl: 1.1, usl: 1.4}
+  - {id: CAT-MRO, name: MRO Supplies, type: indirect, eudr: null, n_sup: 7, spend_cr: 7, vol: 0.03, crit: 1, subst: 5, char: null, lsl: null, usl: null}
+
+countries:   # code, name, Freedom House score, country risk 0-1, import duty, sea/road transit days to Mumbai, lat, lon
+  - {code: IN, name: India, fh: 66, risk: 0.20, duty: 0.00, transit: 0, lat: 19.0, lon: 73.0}
+  - {code: CN, name: China, fh: 9, risk: 0.45, duty: 0.10, transit: 24, lat: 31.2, lon: 121.5}
+  - {code: DE, name: Germany, fh: 93, risk: 0.10, duty: 0.075, transit: 28, lat: 53.5, lon: 10.0}
+  - {code: JP, name: Japan, fh: 96, risk: 0.10, duty: 0.075, transit: 21, lat: 35.4, lon: 139.6}
+  - {code: TH, name: Thailand, fh: 34, risk: 0.30, duty: 0.05, transit: 14, lat: 13.7, lon: 100.5}
+  - {code: VN, name: Vietnam, fh: 19, risk: 0.35, duty: 0.05, transit: 16, lat: 10.8, lon: 106.7}
+  - {code: ID, name: Indonesia, fh: 57, risk: 0.30, duty: 0.05, transit: 15, lat: -6.2, lon: 106.8}
+  - {code: MY, name: Malaysia, fh: 53, risk: 0.25, duty: 0.05, transit: 12, lat: 3.1, lon: 101.7}
+  - {code: CI, name: Cote d'Ivoire, fh: 41, risk: 0.45, duty: 0.075, transit: 30, lat: 5.3, lon: -4.0}
+  - {code: BR, name: Brazil, fh: 72, risk: 0.35, duty: 0.10, transit: 35, lat: -23.5, lon: -46.6}
+  - {code: MM, name: Myanmar, fh: 8, risk: 0.70, duty: 0.075, transit: 12, lat: 16.8, lon: 96.2}
+  - {code: CM, name: Cameroon, fh: 15, risk: 0.60, duty: 0.075, transit: 32, lat: 4.0, lon: 9.7}
+
+indian_supplier_hubs:   # Indian supplier clusters (state, city, lat, lon, road km to Bhiwandi)
+  - {state: Maharashtra, city: Pune-Chakan, lat: 18.76, lon: 73.86, km: 175}
+  - {state: Maharashtra, city: Nashik, lat: 19.99, lon: 73.79, km: 150}
+  - {state: Gujarat, city: Rajkot, lat: 22.30, lon: 70.80, km: 620}
+  - {state: Gujarat, city: Vadodara, lat: 22.31, lon: 73.18, km: 410}
+  - {state: Tamil Nadu, city: Chennai-Oragadam, lat: 12.83, lon: 79.95, km: 1340}
+  - {state: Karnataka, city: Bengaluru-Hosur, lat: 12.74, lon: 77.83, km: 1000}
+  - {state: Haryana, city: Gurugram-Manesar, lat: 28.36, lon: 76.94, km: 1400}
+
+buyers: 18
+departments: [Production, Aftermarket, Maintenance, Quality, Logistics, Admin]
+
+procurement_policy:
+  three_quote_threshold_inr: 500000          # POs above need 3 quotes
+  approval_limit_inr: 1000000                # single-approver limit (split-PO test)
+  split_window_days: 7
+  split_floor_share: 0.6                     # split test only considers POs at >= 60% of the approval limit
+  single_source_threshold_inr: 2500000
+  auto_approve_limit_inr: 500000             # auto-replenishment POs up to the 3-quote threshold release without a buyer
+  off_contract_tolerance: 0.02               # price above contract tolerated
+  scorecard_weights: {quality: 0.30, delivery: 0.25, cost: 0.25, service: 0.10, esg: 0.10}
+  grade_bands: {A: 85, B: 70, C: 55}         # D below C
+  risk_block_probability: 0.30               # supplier blocked from auto-POs above this 60-180 day failure probability
+  risk_watch_probability: 0.12
+  carbon_price_inr_per_t: 2500
+  wacc: 0.12
+  quality_failure_cost_multiple: 6.0         # cost of one nonconforming unit = 6x unit price (containment, rework, line stop)
+  eudr_cert_alert_days: [90, 60, 30]
+  hredd_freedom_house_threshold: 40
+  leakage_rates:                             # value lost per violating PO (share of PO value), used to price policy leakage
+    missing_quotes: 0.04                     # competitive tension forgone
+    split_po: 0.025                          # volume discount forgone
+    non_preferred: 0.03                      # premium vs preferred supplier
+  late_payment_interest: {msme: 0.195, other: 0.12}   # MSME: 3x RBI bank rate (MSMED Act); others: contractual
+  eudr_hold_cost_share: 0.15                 # expected cost of shipment holds / requalification on non-compliant chains
+  disruption_cost_share: 0.35                # cost of a supplier failure as share of annual spend (expedite, line stop, requalification)
+  default_kg_per_kinr: 0.9                   # kg per INR 1,000 of spend for categories without SKUs
+  compliance_severity: {off_contract: 1.0, missing_quotes: 0.8, split_po: 1.0, non_preferred: 0.4, late_payment: 0.5, single_source: 0.6}
+
+planning:
+  holdout_weeks: 12
+  validation_weeks: 12
+  override_flag_threshold: 0.20
+  consensus_rule: balanced                   # conservative | balanced | aggressive
+  otif_targets: {world_class: 0.95, acceptable: 0.90}
+
+process:
+  steps: 12
+  machines: 6
+  shifts: [A, B, C]
+  subgroup_size: 5
+  capability_window_days: 90
+  cpk_target: 1.33
+  rpn_threshold: 100
+  labour_inr_per_hour: 420
+  units_per_day: 1200
+  wip_unit_value_inr: 2100
+  carrying_rate: 0.24
+  rework_min_per_defect: 18
+  nva_split: {Transport: 0.35, Motion: 0.30, Extra processing: 0.35}
+  defect_types: [Porosity, Dimensional, Surface finish, Assembly torque, Leak test, Contamination, Missing part, Labelling]
+
+inventory:
+  service_levels: {A: 0.99, B: 0.95, C: 0.90}
+  abc_cutoffs: [0.70, 0.90]
+  xyz_cutoffs: [0.5, 1.0]
+  holding_rate: 0.24                         # annual carrying cost as share of unit cost
+  ordering_cost_inr: 1800
+  baseline_cover_weeks: 4                    # current practice: flat 4 weeks of cover for every SKU
+  eo_forward_days: 90
+  liquidation_discounts: [0.30, 0.50, 0.70]
+  replenishment_days: 90
+  escalate_lead_time_days: 21
+  dio_target_days: 45
+  forward_cover_weeks: {A: 1.0, B: 0.75, C: 0.0}   # presentation stock at MFC / hub
+  score_anchors: {fill: [0.90, 0.995], dio: [90, 20], excess: [0.30, 0.02]}   # health-score anchors (poor, target)
+  tco_switch_margin: 0.10                    # replenishment moves to a contracted backup only if TCO is >10% lower
+  baseline_order_weeks: 4                    # current practice orders a month of demand at a time
+  stockout_margin_weeks: 4                   # stockout-risk alerts look this far ahead
+  echelon:                                   # multi-echelon LP: share of network safety stock placeable at each tier
+    tiers: [DC, Regional hub, MFC]
+    holding_mult: [1.0, 1.15, 1.35]          # holding cost rises downstream (rent, shrink)
+    response_hours: [30, 10, 2]              # time to serve the customer from stock at this tier
+    capacity_share: [0.75, 0.40, 0.20]
+    max_response_hours: 12                   # demand-weighted response time limit
+
+logistics:
+  road_factor: 1.35
+  speed_kmph: 22
+  service_min_per_stop: 8
+  day_start_min: 480                         # 08:00
+  day_end_min: 1200                          # 20:00
+  traffic: [{from: 480, to: 660, mult: 1.8}, {from: 660, to: 1020, mult: 1.1}, {from: 1020, to: 1200, mult: 2.2}]
+  fleet:
+    - {type: VAN_2T, count: 10, capacity_kg: 2000, cost_km: 18.0, fixed_day: 2600, max_hours: 10}
+    - {type: TEMPO_1T, count: 10, capacity_kg: 1000, cost_km: 13.0, fixed_day: 1700, max_hours: 10}
+    - {type: TWO_WHEELER, count: 5, capacity_kg: 40, cost_km: 3.5, fixed_day: 650, max_hours: 9}
+  demand_multipliers: [0.5, 0.75, 1.0, 1.5, 2.0, 3.0]
+  delivery_points: 500
+  representative_day: "2025-12-15"
+  mfc_candidates:
+    - {name: Goregaon, lat: 19.165, lon: 72.849}
+    - {name: Malad, lat: 19.187, lon: 72.848}
+    - {name: Kurla, lat: 19.072, lon: 72.879}
+    - {name: Vashi, lat: 19.077, lon: 72.998}
+    - {name: Kalyan, lat: 19.243, lon: 73.130}
+    - {name: Dadar, lat: 19.018, lon: 72.844}
+    - {name: Powai, lat: 19.117, lon: 72.906}
+    - {name: Thane West, lat: 19.197, lon: 72.963}
+    - {name: Borivali, lat: 19.231, lon: 72.857}
+    - {name: Chembur, lat: 19.062, lon: 72.900}
+    - {name: Belapur, lat: 19.023, lon: 73.039}
+    - {name: Mulund, lat: 19.172, lon: 72.956}
+    - {name: Lower Parel, lat: 18.995, lon: 72.830}
+    - {name: Vikhroli, lat: 19.111, lon: 72.928}
+    - {name: Mira Road, lat: 19.281, lon: 72.871}
+  mfc_capex_inr: 32000000
+  mfc_fixed_opex_inr_year: 7800000
+  sla_minutes: 120
+  npv_years: 5
+  volume_growth: 0.08                        # annual parcel growth used in the NPV
+  inbound_cost_per_tkm: 4.2                  # INR per tonne-km road freight (FTL/LTL blend)
+  sea_cost_per_kg: 9.5
+  carbon_kg_per_tkm: 0.062
+  score_anchors: {cost_saving: [0.0, 0.50], on_time: [0.90, 0.995], utilisation: [0.35, 0.85], dc_p95: [240, 60]}
+  dc_dwell_mean_days: 0.6                    # DC receiving + put-away
+  dc_dwell_sd_days: 0.3
+
+sourcing:
+  hhi_threshold: 0.25
+  tail_share: 0.20                           # bottom 20% of spend = tail
+  tail_consolidation_rate: 0.06
+  renegotiation_capture: 0.60                # share of the price-to-benchmark gap realistically captured at renewal
+  maverick_capture: 0.70
+  award_max_shift: 0.20                      # award LP: share can move at most +-20 pts
+  award_concentration_cap: 0.60
+  savings_target: 0.12
+
+health_weights: {sourcing: 0.15, planning: 0.20, process: 0.15, procurement: 0.15, inventory: 0.20, logistics: 0.15}
+
+scenario:
+  demand_surge_pct: {min: -30, max: 60, default: 0}
+  service_level_pct: {min: 85, max: 99.5, default: null}
+  freight_shock_pct: {min: 0, max: 50, default: 0}
+  disruption_capacity_loss_pct: {min: 0, max: 100, default: 0}
+  disruption_lead_time_days: {min: 0, max: 30, default: 0}
+  reroute_capacity_loss_pct: 50              # above this, the engine reroutes to the backup supplier

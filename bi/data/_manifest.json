@@ -1,0 +1,1687 @@
+{
+  "tables": {
+    "dim_date": {
+      "file": "dim_date.csv",
+      "rows": 1096,
+      "columns": [
+        {
+          "name": "date",
+          "type": "date"
+        },
+        {
+          "name": "year",
+          "type": "integer"
+        },
+        {
+          "name": "quarter",
+          "type": "integer"
+        },
+        {
+          "name": "year_quarter",
+          "type": "string"
+        },
+        {
+          "name": "month",
+          "type": "integer"
+        },
+        {
+          "name": "month_start",
+          "type": "date"
+        },
+        {
+          "name": "week_start",
+          "type": "date"
+        },
+        {
+          "name": "week_of_year",
+          "type": "integer"
+        },
+        {
+          "name": "fiscal_year",
+          "type": "string"
+        },
+        {
+          "name": "festival",
+          "type": "string"
+        },
+        {
+          "name": "is_history",
+          "type": "integer"
+        }
+      ],
+      "primary_key": [
+        "date"
+      ],
+      "foreign_keys": [],
+      "description": "Daily calendar 2024-2026 with ISO week, fiscal year (Apr-Mar) and festival weeks."
+    },
+    "dim_sku": {
+      "file": "dim_sku.csv",
+      "rows": 500,
+      "columns": [
+        {
+          "name": "sku_id",
+          "type": "string"
+        },
+        {
+          "name": "sku_name",
+          "type": "string"
+        },
+        {
+          "name": "family",
+          "type": "string"
+        },
+        {
+          "name": "category_id",
+          "type": "string"
+        },
+        {
+          "name": "unit_cost",
+          "type": "real"
+        },
+        {
+          "name": "unit_price",
+          "type": "real"
+        },
+        {
+          "name": "weight_kg",
+          "type": "real"
+        },
+        {
+          "name": "case_pack",
+          "type": "integer"
+        },
+        {
+          "name": "moq",
+          "type": "integer"
+        },
+        {
+          "name": "primary_supplier_id",
+          "type": "string"
+        },
+        {
+          "name": "backup_supplier_id",
+          "type": "string"
+        },
+        {
+          "name": "variability",
+          "type": "string"
+        },
+        {
+          "name": "abc",
+          "type": "string"
+        },
+        {
+          "name": "xyz",
+          "type": "string"
+        },
+        {
+          "name": "segment",
+          "type": "string"
+        },
+        {
+          "name": "fsn",
+          "type": "string"
+        },
+        {
+          "name": "routed_supplier_id",
+          "type": "string"
+        }
+      ],
+      "primary_key": [
+        "sku_id"
+      ],
+      "foreign_keys": [],
+      "description": "500 aftermarket SKUs with ABC-XYZ-FSN segments and supplier routing."
+    },
+    "dim_supplier": {
+      "file": "dim_supplier.csv",
+      "rows": 116,
+      "columns": [
+        {
+          "name": "supplier_id",
+          "type": "string"
+        },
+        {
+          "name": "supplier_name",
+          "type": "string"
+        },
+        {
+          "name": "category_id",
+          "type": "string"
+        },
+        {
+          "name": "country",
+          "type": "string"
+        },
+        {
+          "name": "state",
+          "type": "string"
+        },
+        {
+          "name": "city",
+          "type": "string"
+        },
+        {
+          "name": "lat",
+          "type": "real"
+        },
+        {
+          "name": "lon",
+          "type": "real"
+        },
+        {
+          "name": "msme",
+          "type": "integer"
+        },
+        {
+          "name": "preferred",
+          "type": "integer"
+        },
+        {
+          "name": "payment_terms_days",
+          "type": "integer"
+        },
+        {
+          "name": "iatf16949",
+          "type": "integer"
+        },
+        {
+          "name": "grade",
+          "type": "string"
+        },
+        {
+          "name": "risk_band",
+          "type": "string"
+        },
+        {
+          "name": "blocked",
+          "type": "integer"
+        }
+      ],
+      "primary_key": [
+        "supplier_id"
+      ],
+      "foreign_keys": [],
+      "description": "116 suppliers with latest grade and risk band."
+    },
+    "dim_category": {
+      "file": "dim_category.csv",
+      "rows": 16,
+      "columns": [
+        {
+          "name": "category_id",
+          "type": "string"
+        },
+        {
+          "name": "category",
+          "type": "string"
+        },
+        {
+          "name": "type",
+          "type": "string"
+        },
+        {
+          "name": "eudr",
+          "type": "string"
+        },
+        {
+          "name": "crit",
+          "type": "integer"
+        },
+        {
+          "name": "subst",
+          "type": "integer"
+        },
+        {
+          "name": "vol",
+          "type": "real"
+        },
+        {
+          "name": "quadrant",
+          "type": "string"
+        },
+        {
+          "name": "strategy",
+          "type": "string"
+        }
+      ],
+      "primary_key": [
+        "category_id"
+      ],
+      "foreign_keys": [],
+      "description": "16 procurement categories with Kraljic quadrant and strategy."
+    },
+    "dim_location": {
+      "file": "dim_location.csv",
+      "rows": 19,
+      "columns": [
+        {
+          "name": "location_id",
+          "type": "string"
+        },
+        {
+          "name": "location_name",
+          "type": "string"
+        },
+        {
+          "name": "location_type",
+          "type": "string"
+        },
+        {
+          "name": "lat",
+          "type": "real"
+        },
+        {
+          "name": "lon",
+          "type": "real"
+        },
+        {
+          "name": "existing",
+          "type": "integer"
+        }
+      ],
+      "primary_key": [
+        "location_id"
+      ],
+      "foreign_keys": [],
+      "description": "Plant, DC, MFC, hub and the 15 candidate MFC sites."
+    },
+    "dim_module": {
+      "file": "dim_module.csv",
+      "rows": 7,
+      "columns": [
+        {
+          "name": "module_id",
+          "type": "string"
+        },
+        {
+          "name": "module_label",
+          "type": "string"
+        },
+        {
+          "name": "output_no",
+          "type": "integer"
+        },
+        {
+          "name": "color_hex",
+          "type": "string"
+        }
+      ],
+      "primary_key": [
+        "module_id"
+      ],
+      "foreign_keys": [],
+      "description": "The six portfolio outputs plus the Command Center."
+    },
+    "fact_demand": {
+      "file": "fact_demand.csv",
+      "rows": 58000,
+      "columns": [
+        {
+          "name": "sku_id",
+          "type": "string"
+        },
+        {
+          "name": "week_start",
+          "type": "date"
+        },
+        {
+          "name": "week_idx",
+          "type": "integer"
+        },
+        {
+          "name": "sales",
+          "type": "real"
+        },
+        {
+          "name": "stockout_flag",
+          "type": "integer"
+        },
+        {
+          "name": "promo_flag",
+          "type": "integer"
+        },
+        {
+          "name": "is_forecast",
+          "type": "integer"
+        },
+        {
+          "name": "forecast",
+          "type": "real"
+        },
+        {
+          "name": "lo80",
+          "type": "real"
+        },
+        {
+          "name": "hi80",
+          "type": "real"
+        },
+        {
+          "name": "lo95",
+          "type": "real"
+        },
+        {
+          "name": "hi95",
+          "type": "real"
+        },
+        {
+          "name": "consensus",
+          "type": "real"
+        },
+        {
+          "name": "bt_actual",
+          "type": "real"
+        },
+        {
+          "name": "bt_censored",
+          "type": "integer"
+        },
+        {
+          "name": "bt_planner",
+          "type": "real"
+        },
+        {
+          "name": "bt_ensemble",
+          "type": "real"
+        },
+        {
+          "name": "bt_flag",
+          "type": "integer"
+        }
+      ],
+      "primary_key": [
+        "sku_id",
+        "week_start"
+      ],
+      "foreign_keys": [
+        {
+          "column": "sku_id",
+          "table": "dim_sku",
+          "ref": "sku_id"
+        },
+        {
+          "column": "week_start",
+          "table": "dim_date",
+          "ref": "date"
+        }
+      ],
+      "description": "Weekly sales (104 wks), 12-week ensemble forecast with 80/95% intervals, consensus plan, and the 12-week backtest (actual, planner baseline, ensemble)."
+    },
+    "fact_customer_order": {
+      "file": "fact_customer_order.csv",
+      "rows": 6200,
+      "columns": [
+        {
+          "name": "order_id",
+          "type": "string"
+        },
+        {
+          "name": "order_date",
+          "type": "date"
+        },
+        {
+          "name": "channel",
+          "type": "string"
+        },
+        {
+          "name": "sku_id",
+          "type": "string"
+        },
+        {
+          "name": "point_id",
+          "type": "string"
+        },
+        {
+          "name": "depot_id",
+          "type": "string"
+        },
+        {
+          "name": "promised_days",
+          "type": "integer"
+        },
+        {
+          "name": "on_time",
+          "type": "integer"
+        },
+        {
+          "name": "in_full",
+          "type": "integer"
+        },
+        {
+          "name": "otif_flag",
+          "type": "integer"
+        }
+      ],
+      "primary_key": [
+        "order_id"
+      ],
+      "foreign_keys": [
+        {
+          "column": "sku_id",
+          "table": "dim_sku",
+          "ref": "sku_id"
+        },
+        {
+          "column": "order_date",
+          "table": "dim_date",
+          "ref": "date"
+        },
+        {
+          "column": "depot_id",
+          "table": "dim_location",
+          "ref": "location_id"
+        }
+      ],
+      "description": "Customer orders 2025 with on-time / in-full flags (OTIF)."
+    },
+    "fact_purchase_order": {
+      "file": "fact_purchase_order.csv",
+      "rows": 6514,
+      "columns": [
+        {
+          "name": "po_id",
+          "type": "string"
+        },
+        {
+          "name": "po_date",
+          "type": "date"
+        },
+        {
+          "name": "supplier_id",
+          "type": "string"
+        },
+        {
+          "name": "category_id",
+          "type": "string"
+        },
+        {
+          "name": "buyer_id",
+          "type": "string"
+        },
+        {
+          "name": "department",
+          "type": "string"
+        },
+        {
+          "name": "quantity",
+          "type": "integer"
+        },
+        {
+          "name": "unit_price",
+          "type": "real"
+        },
+        {
+          "name": "contract_price",
+          "type": "real"
+        },
+        {
+          "name": "po_value",
+          "type": "real"
+        },
+        {
+          "name": "quotes",
+          "type": "integer"
+        },
+        {
+          "name": "on_contract",
+          "type": "integer"
+        },
+        {
+          "name": "preferred_supplier",
+          "type": "integer"
+        },
+        {
+          "name": "payment_terms_days",
+          "type": "integer"
+        },
+        {
+          "name": "missing_quotes_flag",
+          "type": "integer"
+        },
+        {
+          "name": "off_contract_flag",
+          "type": "integer"
+        },
+        {
+          "name": "non_preferred_flag",
+          "type": "integer"
+        },
+        {
+          "name": "split_po_flag",
+          "type": "integer"
+        },
+        {
+          "name": "single_source_flag",
+          "type": "integer"
+        },
+        {
+          "name": "late_payment_flag",
+          "type": "integer"
+        },
+        {
+          "name": "days_late",
+          "type": "real"
+        },
+        {
+          "name": "leak_off_contract",
+          "type": "real"
+        },
+        {
+          "name": "leak_missing_quotes",
+          "type": "real"
+        },
+        {
+          "name": "leak_split_po",
+          "type": "real"
+        },
+        {
+          "name": "leak_non_preferred",
+          "type": "real"
+        },
+        {
+          "name": "leak_late_payment",
+          "type": "real"
+        },
+        {
+          "name": "leakage_inr",
+          "type": "real"
+        },
+        {
+          "name": "severity",
+          "type": "real"
+        },
+        {
+          "name": "any_violation_flag",
+          "type": "integer"
+        },
+        {
+          "name": "on_time",
+          "type": "integer"
+        },
+        {
+          "name": "in_full",
+          "type": "integer"
+        },
+        {
+          "name": "otif",
+          "type": "integer"
+        },
+        {
+          "name": "lead_days",
+          "type": "real"
+        }
+      ],
+      "primary_key": [
+        "po_id"
+      ],
+      "foreign_keys": [
+        {
+          "column": "supplier_id",
+          "table": "dim_supplier",
+          "ref": "supplier_id"
+        },
+        {
+          "column": "category_id",
+          "table": "dim_category",
+          "ref": "category_id"
+        },
+        {
+          "column": "po_date",
+          "table": "dim_date",
+          "ref": "date"
+        }
+      ],
+      "description": "12-month PO lines with the six policy-rule flags, priced leakage and receipt OTIF."
+    },
+    "fact_supplier_scorecard": {
+      "file": "fact_supplier_scorecard.csv",
+      "rows": 856,
+      "columns": [
+        {
+          "name": "supplier_id",
+          "type": "string"
+        },
+        {
+          "name": "quarter",
+          "type": "string"
+        },
+        {
+          "name": "otif",
+          "type": "real"
+        },
+        {
+          "name": "in_full",
+          "type": "real"
+        },
+        {
+          "name": "rel_price",
+          "type": "real"
+        },
+        {
+          "name": "spend",
+          "type": "real"
+        },
+        {
+          "name": "cpk_q",
+          "type": "real"
+        },
+        {
+          "name": "quality",
+          "type": "real"
+        },
+        {
+          "name": "delivery",
+          "type": "real"
+        },
+        {
+          "name": "cost",
+          "type": "real"
+        },
+        {
+          "name": "service",
+          "type": "real"
+        },
+        {
+          "name": "esg",
+          "type": "real"
+        },
+        {
+          "name": "score",
+          "type": "real"
+        },
+        {
+          "name": "grade",
+          "type": "string"
+        },
+        {
+          "name": "trend",
+          "type": "string"
+        }
+      ],
+      "primary_key": [
+        "supplier_id",
+        "quarter"
+      ],
+      "foreign_keys": [
+        {
+          "column": "supplier_id",
+          "table": "dim_supplier",
+          "ref": "supplier_id"
+        }
+      ],
+      "description": "Quarterly scorecards (Quality 30, Delivery 25, Cost 25, Service 10, ESG 10)."
+    },
+    "fact_supplier_risk": {
+      "file": "fact_supplier_risk.csv",
+      "rows": 116,
+      "columns": [
+        {
+          "name": "supplier_id",
+          "type": "string"
+        },
+        {
+          "name": "supplier_name",
+          "type": "string"
+        },
+        {
+          "name": "p_fail",
+          "type": "real"
+        },
+        {
+          "name": "band",
+          "type": "string"
+        },
+        {
+          "name": "blocked",
+          "type": "integer"
+        },
+        {
+          "name": "action",
+          "type": "string"
+        },
+        {
+          "name": "top_drivers",
+          "type": "string"
+        },
+        {
+          "name": "otd_3m",
+          "type": "real"
+        },
+        {
+          "name": "fin_health",
+          "type": "real"
+        },
+        {
+          "name": "fin_trend",
+          "type": "real"
+        },
+        {
+          "name": "cpk_3m",
+          "type": "real"
+        },
+        {
+          "name": "cap_util",
+          "type": "real"
+        },
+        {
+          "name": "grade",
+          "type": "string"
+        }
+      ],
+      "primary_key": [
+        "supplier_id"
+      ],
+      "foreign_keys": [
+        {
+          "column": "supplier_id",
+          "table": "dim_supplier",
+          "ref": "supplier_id"
+        }
+      ],
+      "description": "60-180 day failure probability (XGBoost), band, block flag and top SHAP drivers."
+    },
+    "fact_supplier_tco": {
+      "file": "fact_supplier_tco.csv",
+      "rows": 116,
+      "columns": [
+        {
+          "name": "supplier_id",
+          "type": "string"
+        },
+        {
+          "name": "category_id",
+          "type": "string"
+        },
+        {
+          "name": "price",
+          "type": "real"
+        },
+        {
+          "name": "freight_duty",
+          "type": "real"
+        },
+        {
+          "name": "quality",
+          "type": "real"
+        },
+        {
+          "name": "carrying",
+          "type": "real"
+        },
+        {
+          "name": "working_capital",
+          "type": "real"
+        },
+        {
+          "name": "risk",
+          "type": "real"
+        },
+        {
+          "name": "carbon",
+          "type": "real"
+        },
+        {
+          "name": "tco",
+          "type": "real"
+        },
+        {
+          "name": "tco_uplift",
+          "type": "real"
+        },
+        {
+          "name": "annual_spend_inr",
+          "type": "real"
+        },
+        {
+          "name": "price_rank",
+          "type": "integer"
+        },
+        {
+          "name": "tco_rank",
+          "type": "integer"
+        },
+        {
+          "name": "cheapest_price_not_tco",
+          "type": "integer"
+        },
+        {
+          "name": "risk_band",
+          "type": "string"
+        }
+      ],
+      "primary_key": [
+        "supplier_id"
+      ],
+      "foreign_keys": [
+        {
+          "column": "supplier_id",
+          "table": "dim_supplier",
+          "ref": "supplier_id"
+        },
+        {
+          "column": "category_id",
+          "table": "dim_category",
+          "ref": "category_id"
+        }
+      ],
+      "description": "Seven-component TCO per INR of benchmark price with 12-month spend."
+    },
+    "fact_inventory_policy": {
+      "file": "fact_inventory_policy.csv",
+      "rows": 500,
+      "columns": [
+        {
+          "name": "sku_id",
+          "type": "string"
+        },
+        {
+          "name": "category_id",
+          "type": "string"
+        },
+        {
+          "name": "family",
+          "type": "string"
+        },
+        {
+          "name": "abc",
+          "type": "string"
+        },
+        {
+          "name": "xyz",
+          "type": "string"
+        },
+        {
+          "name": "supplier_id",
+          "type": "string"
+        },
+        {
+          "name": "rerouted",
+          "type": "integer"
+        },
+        {
+          "name": "mu_weekly",
+          "type": "real"
+        },
+        {
+          "name": "sigma_weekly",
+          "type": "real"
+        },
+        {
+          "name": "lt_weeks",
+          "type": "real"
+        },
+        {
+          "name": "lt_sd_weeks",
+          "type": "real"
+        },
+        {
+          "name": "z",
+          "type": "real"
+        },
+        {
+          "name": "ss_units",
+          "type": "real"
+        },
+        {
+          "name": "rop_units",
+          "type": "real"
+        },
+        {
+          "name": "order_qty",
+          "type": "real"
+        },
+        {
+          "name": "fill_rate_opt",
+          "type": "real"
+        },
+        {
+          "name": "fill_rate_base",
+          "type": "real"
+        },
+        {
+          "name": "ss_value",
+          "type": "real"
+        },
+        {
+          "name": "ss_base_value",
+          "type": "real"
+        },
+        {
+          "name": "avg_inv_opt_value",
+          "type": "real"
+        },
+        {
+          "name": "avg_inv_base_value",
+          "type": "real"
+        },
+        {
+          "name": "on_hand_value",
+          "type": "real"
+        },
+        {
+          "name": "excess_value",
+          "type": "real"
+        },
+        {
+          "name": "revenue_week",
+          "type": "real"
+        },
+        {
+          "name": "cogs_week",
+          "type": "real"
+        },
+        {
+          "name": "unit_cost",
+          "type": "real"
+        },
+        {
+          "name": "unit_price",
+          "type": "real"
+        }
+      ],
+      "primary_key": [
+        "sku_id"
+      ],
+      "foreign_keys": [
+        {
+          "column": "sku_id",
+          "table": "dim_sku",
+          "ref": "sku_id"
+        },
+        {
+          "column": "category_id",
+          "table": "dim_category",
+          "ref": "category_id"
+        },
+        {
+          "column": "supplier_id",
+          "table": "dim_supplier",
+          "ref": "supplier_id"
+        }
+      ],
+      "description": "Per-SKU policy: demand, lead time, SS, ROP, order qty, fill rates, inventory values, excess."
+    },
+    "fact_process_capability": {
+      "file": "fact_process_capability.csv",
+      "rows": 12,
+      "columns": [
+        {
+          "name": "step",
+          "type": "integer"
+        },
+        {
+          "name": "step_name",
+          "type": "string"
+        },
+        {
+          "name": "machine",
+          "type": "string"
+        },
+        {
+          "name": "characteristic",
+          "type": "string"
+        },
+        {
+          "name": "lsl",
+          "type": "real"
+        },
+        {
+          "name": "usl",
+          "type": "real"
+        },
+        {
+          "name": "mean",
+          "type": "real"
+        },
+        {
+          "name": "cp",
+          "type": "real"
+        },
+        {
+          "name": "cpk",
+          "type": "real"
+        },
+        {
+          "name": "pp",
+          "type": "real"
+        },
+        {
+          "name": "ppk",
+          "type": "real"
+        },
+        {
+          "name": "yield",
+          "type": "real"
+        },
+        {
+          "name": "dpmo",
+          "type": "real"
+        },
+        {
+          "name": "sigma_level",
+          "type": "real"
+        },
+        {
+          "name": "produced",
+          "type": "integer"
+        },
+        {
+          "name": "defects",
+          "type": "integer"
+        },
+        {
+          "name": "cpk_after",
+          "type": "real"
+        },
+        {
+          "name": "cpk_prior",
+          "type": "real"
+        },
+        {
+          "name": "location_id",
+          "type": "string"
+        }
+      ],
+      "primary_key": [
+        "step"
+      ],
+      "foreign_keys": [
+        {
+          "column": "location_id",
+          "table": "dim_location",
+          "ref": "location_id"
+        }
+      ],
+      "description": "Cp/Cpk/Pp/Ppk, yield, DPMO and projected Cpk for the 12 sub-assembly steps (last 90 days)."
+    },
+    "fact_spc": {
+      "file": "fact_spc.csv",
+      "rows": 2160,
+      "columns": [
+        {
+          "name": "step",
+          "type": "integer"
+        },
+        {
+          "name": "date",
+          "type": "date"
+        },
+        {
+          "name": "shift",
+          "type": "string"
+        },
+        {
+          "name": "seq",
+          "type": "integer"
+        },
+        {
+          "name": "xbar",
+          "type": "real"
+        },
+        {
+          "name": "range",
+          "type": "real"
+        },
+        {
+          "name": "center",
+          "type": "real"
+        },
+        {
+          "name": "ucl",
+          "type": "real"
+        },
+        {
+          "name": "lcl",
+          "type": "real"
+        },
+        {
+          "name": "violation",
+          "type": "string"
+        },
+        {
+          "name": "violation_flag",
+          "type": "integer"
+        }
+      ],
+      "primary_key": [
+        "step",
+        "date",
+        "shift"
+      ],
+      "foreign_keys": [
+        {
+          "column": "date",
+          "table": "dim_date",
+          "ref": "date"
+        }
+      ],
+      "description": "Monitored X-bar subgroups (60 days) with control limits and Western Electric rule hits."
+    },
+    "fact_defect_pareto": {
+      "file": "fact_defect_pareto.csv",
+      "rows": 8,
+      "columns": [
+        {
+          "name": "defect_type",
+          "type": "string"
+        },
+        {
+          "name": "count",
+          "type": "integer"
+        },
+        {
+          "name": "unit_cost",
+          "type": "integer"
+        },
+        {
+          "name": "cost_inr",
+          "type": "integer"
+        },
+        {
+          "name": "cum_share",
+          "type": "real"
+        },
+        {
+          "name": "vital_few",
+          "type": "integer"
+        }
+      ],
+      "primary_key": [
+        "defect_type"
+      ],
+      "foreign_keys": [],
+      "description": "Cost-weighted defect Pareto, 12 months."
+    },
+    "fact_routes": {
+      "file": "fact_routes.csv",
+      "rows": 23,
+      "columns": [
+        {
+          "name": "plan",
+          "type": "string"
+        },
+        {
+          "name": "depot_id",
+          "type": "string"
+        },
+        {
+          "name": "vehicle_id",
+          "type": "string"
+        },
+        {
+          "name": "vehicle_type",
+          "type": "string"
+        },
+        {
+          "name": "stops",
+          "type": "integer"
+        },
+        {
+          "name": "km",
+          "type": "real"
+        },
+        {
+          "name": "load_kg",
+          "type": "real"
+        },
+        {
+          "name": "capacity_kg",
+          "type": "integer"
+        },
+        {
+          "name": "utilisation",
+          "type": "real"
+        },
+        {
+          "name": "duration_h",
+          "type": "real"
+        },
+        {
+          "name": "late_stops",
+          "type": "integer"
+        },
+        {
+          "name": "cost_inr",
+          "type": "real"
+        }
+      ],
+      "primary_key": [
+        "plan",
+        "vehicle_id"
+      ],
+      "foreign_keys": [
+        {
+          "column": "depot_id",
+          "table": "dim_location",
+          "ref": "location_id"
+        }
+      ],
+      "description": "Route summaries for the representative day: OR-Tools CVRPTW vs beat-planning baseline."
+    },
+    "fact_logistics_plan": {
+      "file": "fact_logistics_plan.csv",
+      "rows": 2,
+      "columns": [
+        {
+          "name": "plan",
+          "type": "string"
+        },
+        {
+          "name": "orders",
+          "type": "integer"
+        },
+        {
+          "name": "delivered",
+          "type": "integer"
+        },
+        {
+          "name": "outsourced",
+          "type": "integer"
+        },
+        {
+          "name": "vehicles",
+          "type": "integer"
+        },
+        {
+          "name": "km",
+          "type": "real"
+        },
+        {
+          "name": "fleet_cost",
+          "type": "real"
+        },
+        {
+          "name": "total_cost",
+          "type": "real"
+        },
+        {
+          "name": "cost_per_delivery",
+          "type": "real"
+        },
+        {
+          "name": "on_time",
+          "type": "real"
+        },
+        {
+          "name": "on_time_all",
+          "type": "real"
+        },
+        {
+          "name": "kg",
+          "type": "real"
+        },
+        {
+          "name": "utilisation",
+          "type": "real"
+        }
+      ],
+      "primary_key": [
+        "plan"
+      ],
+      "foreign_keys": [],
+      "description": "Plan-level last-mile totals (orders, vehicles, km, cost, on-time)."
+    },
+    "fact_kraljic": {
+      "file": "fact_kraljic.csv",
+      "rows": 16,
+      "columns": [
+        {
+          "name": "category_id",
+          "type": "string"
+        },
+        {
+          "name": "category",
+          "type": "string"
+        },
+        {
+          "name": "supply_risk_static",
+          "type": "real"
+        },
+        {
+          "name": "supply_risk",
+          "type": "real"
+        },
+        {
+          "name": "profit_impact",
+          "type": "real"
+        },
+        {
+          "name": "quadrant_static",
+          "type": "string"
+        },
+        {
+          "name": "quadrant",
+          "type": "string"
+        },
+        {
+          "name": "moved_by_risk_feed",
+          "type": "integer"
+        },
+        {
+          "name": "hhi",
+          "type": "real"
+        },
+        {
+          "name": "annual_spend",
+          "type": "real"
+        },
+        {
+          "name": "p_fail_w",
+          "type": "real"
+        }
+      ],
+      "primary_key": [
+        "category_id"
+      ],
+      "foreign_keys": [
+        {
+          "column": "category_id",
+          "table": "dim_category",
+          "ref": "category_id"
+        }
+      ],
+      "description": "Kraljic axes per category (static desk score vs live supplier-risk feed)."
+    },
+    "fact_savings_levers": {
+      "file": "fact_savings_levers.csv",
+      "rows": 4,
+      "columns": [
+        {
+          "name": "lever_id",
+          "type": "string"
+        },
+        {
+          "name": "lever",
+          "type": "string"
+        },
+        {
+          "name": "saving_inr",
+          "type": "real"
+        },
+        {
+          "name": "share_of_spend",
+          "type": "real"
+        }
+      ],
+      "primary_key": [
+        "lever_id"
+      ],
+      "foreign_keys": [],
+      "description": "Four independently priced addressable-savings levers."
+    },
+    "fact_kpi": {
+      "file": "fact_kpi.csv",
+      "rows": 107,
+      "columns": [
+        {
+          "name": "kpi_id",
+          "type": "string"
+        },
+        {
+          "name": "module_id",
+          "type": "string"
+        },
+        {
+          "name": "label",
+          "type": "string"
+        },
+        {
+          "name": "value",
+          "type": "real"
+        },
+        {
+          "name": "unit",
+          "type": "string"
+        },
+        {
+          "name": "fmt",
+          "type": "string"
+        },
+        {
+          "name": "higher_is_better",
+          "type": "integer"
+        },
+        {
+          "name": "target",
+          "type": "real"
+        },
+        {
+          "name": "prior",
+          "type": "real"
+        },
+        {
+          "name": "prior_label",
+          "type": "string"
+        },
+        {
+          "name": "delta",
+          "type": "real"
+        },
+        {
+          "name": "status",
+          "type": "string"
+        },
+        {
+          "name": "headline",
+          "type": "integer"
+        },
+        {
+          "name": "description",
+          "type": "string"
+        }
+      ],
+      "primary_key": [
+        "kpi_id"
+      ],
+      "foreign_keys": [
+        {
+          "column": "module_id",
+          "table": "dim_module",
+          "ref": "module_id"
+        }
+      ],
+      "description": "The full KPI registry (single source of truth) with targets, priors and RAG status."
+    },
+    "fact_health": {
+      "file": "fact_health.csv",
+      "rows": 6,
+      "columns": [
+        {
+          "name": "module_id",
+          "type": "string"
+        },
+        {
+          "name": "module_label",
+          "type": "string"
+        },
+        {
+          "name": "weight",
+          "type": "real"
+        },
+        {
+          "name": "score_today",
+          "type": "real"
+        },
+        {
+          "name": "score_plan",
+          "type": "real"
+        }
+      ],
+      "primary_key": [
+        "module_id"
+      ],
+      "foreign_keys": [
+        {
+          "column": "module_id",
+          "table": "dim_module",
+          "ref": "module_id"
+        }
+      ],
+      "description": "Domain health scores today vs plan executed, with Health Score weights."
+    },
+    "fact_alerts": {
+      "file": "fact_alerts.csv",
+      "rows": 8,
+      "columns": [
+        {
+          "name": "rank",
+          "type": "integer"
+        },
+        {
+          "name": "module_id",
+          "type": "string"
+        },
+        {
+          "name": "type",
+          "type": "string"
+        },
+        {
+          "name": "severity",
+          "type": "string"
+        },
+        {
+          "name": "title",
+          "type": "string"
+        },
+        {
+          "name": "detail",
+          "type": "string"
+        },
+        {
+          "name": "impact_inr",
+          "type": "real"
+        },
+        {
+          "name": "impact_basis",
+          "type": "string"
+        },
+        {
+          "name": "action",
+          "type": "string"
+        },
+        {
+          "name": "owner",
+          "type": "string"
+        },
+        {
+          "name": "top5",
+          "type": "integer"
+        }
+      ],
+      "primary_key": [
+        "rank"
+      ],
+      "foreign_keys": [
+        {
+          "column": "module_id",
+          "table": "dim_module",
+          "ref": "module_id"
+        }
+      ],
+      "description": "Business-impact alerts (expected annual INR) with the War Room top 5 flagged."
+    },
+    "fact_flows": {
+      "file": "fact_flows.csv",
+      "rows": 10,
+      "columns": [
+        {
+          "name": "flow_id",
+          "type": "string"
+        },
+        {
+          "name": "source_module",
+          "type": "string"
+        },
+        {
+          "name": "target_module",
+          "type": "string"
+        },
+        {
+          "name": "interface",
+          "type": "string"
+        },
+        {
+          "name": "value_inr",
+          "type": "real"
+        },
+        {
+          "name": "detail",
+          "type": "string"
+        }
+      ],
+      "primary_key": [
+        "flow_id"
+      ],
+      "foreign_keys": [
+        {
+          "column": "source_module",
+          "table": "dim_module",
+          "ref": "module_id"
+        },
+        {
+          "column": "target_module",
+          "table": "dim_module",
+          "ref": "module_id"
+        }
+      ],
+      "description": "Cross-module interfaces with the INR value each carries (Sankey source)."
+    },
+    "fact_scenarios": {
+      "file": "fact_scenarios.csv",
+      "rows": 7,
+      "columns": [
+        {
+          "name": "scenario_id",
+          "type": "string"
+        },
+        {
+          "name": "scenario",
+          "type": "string"
+        },
+        {
+          "name": "health",
+          "type": "real"
+        },
+        {
+          "name": "fill_rate",
+          "type": "real"
+        },
+        {
+          "name": "fill_rate_replan",
+          "type": "real"
+        },
+        {
+          "name": "dio",
+          "type": "real"
+        },
+        {
+          "name": "wc_to_protect_inr",
+          "type": "real"
+        },
+        {
+          "name": "stockout_skus",
+          "type": "integer"
+        },
+        {
+          "name": "vehicles",
+          "type": "real"
+        },
+        {
+          "name": "cost_per_delivery",
+          "type": "real"
+        },
+        {
+          "name": "procurement_cost_delta_inr",
+          "type": "real"
+        }
+      ],
+      "primary_key": [
+        "scenario_id"
+      ],
+      "foreign_keys": [],
+      "description": "What-if presets from the scenario engine."
+    }
+  }
+}

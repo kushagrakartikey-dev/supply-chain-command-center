@@ -1,0 +1,151 @@
+/// 500 aftermarket SKUs with ABC-XYZ-FSN segments and supplier routing.
+table dim_sku
+	lineageTag: b834eebd-92a4-8cb5-c3ab-0e0799e566d0
+
+	column sku_id
+		dataType: string
+		lineageTag: 28643594-1f55-a1bb-9289-1b5d731871d7
+		summarizeBy: none
+		sourceColumn: sku_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column sku_name
+		dataType: string
+		lineageTag: eb7ce25d-5ed6-07dd-3dba-ccbf7f5c9dce
+		summarizeBy: none
+		sourceColumn: sku_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column family
+		dataType: string
+		lineageTag: 8d1a6991-717e-d616-293b-42f82e74a3d8
+		summarizeBy: none
+		sourceColumn: family
+
+		annotation SummarizationSetBy = Automatic
+
+	column category_id
+		dataType: string
+		lineageTag: deceaa05-d156-6963-b92d-3e58b2d205ed
+		summarizeBy: none
+		sourceColumn: category_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column unit_cost
+		dataType: double
+		lineageTag: b7e0f3dd-1199-69f2-cab6-9bc7a3ed4460
+		summarizeBy: sum
+		sourceColumn: unit_cost
+
+		annotation SummarizationSetBy = Automatic
+
+	column unit_price
+		dataType: double
+		lineageTag: 3ecebc9d-c77a-abcb-b49a-3ae844bc35fd
+		summarizeBy: sum
+		sourceColumn: unit_price
+
+		annotation SummarizationSetBy = Automatic
+
+	column weight_kg
+		dataType: double
+		lineageTag: fa9675aa-2181-3b7b-21c8-2e789b6b6003
+		summarizeBy: sum
+		sourceColumn: weight_kg
+
+		annotation SummarizationSetBy = Automatic
+
+	column case_pack
+		dataType: int64
+		lineageTag: 353dd408-de1d-72dd-520c-15a78b4affa8
+		summarizeBy: none
+		sourceColumn: case_pack
+
+		annotation SummarizationSetBy = Automatic
+
+	column moq
+		dataType: int64
+		lineageTag: 45a83ea3-e58f-3f24-1c56-e6d7445c1b45
+		summarizeBy: none
+		sourceColumn: moq
+
+		annotation SummarizationSetBy = Automatic
+
+	column primary_supplier_id
+		dataType: string
+		lineageTag: 4b5bfb87-e48f-b99c-3c68-3e206992179e
+		summarizeBy: none
+		sourceColumn: primary_supplier_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column backup_supplier_id
+		dataType: string
+		lineageTag: fe244a56-30c2-fb86-238d-ce93b25970c8
+		summarizeBy: none
+		sourceColumn: backup_supplier_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column variability
+		dataType: string
+		lineageTag: 25d43c4f-bd80-5116-ee70-26b95dd21b35
+		summarizeBy: none
+		sourceColumn: variability
+
+		annotation SummarizationSetBy = Automatic
+
+	column abc
+		dataType: string
+		lineageTag: 59aca416-a7f8-4a60-8afd-a410c451d605
+		summarizeBy: none
+		sourceColumn: abc
+
+		annotation SummarizationSetBy = Automatic
+
+	column xyz
+		dataType: string
+		lineageTag: d2343d5e-ddf9-dd07-043e-4e5cbfc29873
+		summarizeBy: none
+		sourceColumn: xyz
+
+		annotation SummarizationSetBy = Automatic
+
+	column segment
+		dataType: string
+		lineageTag: f7046f00-ecc3-1b9d-691a-42388a19986b
+		summarizeBy: none
+		sourceColumn: segment
+
+		annotation SummarizationSetBy = Automatic
+
+	column fsn
+		dataType: string
+		lineageTag: 1414b13b-9c12-6169-a7d7-b1fb8bebd8e3
+		summarizeBy: none
+		sourceColumn: fsn
+
+		annotation SummarizationSetBy = Automatic
+
+	column routed_supplier_id
+		dataType: string
+		lineageTag: 8a1be39f-7217-7c4f-98d9-b419e61cec1b
+		summarizeBy: none
+		sourceColumn: routed_supplier_id
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_sku = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(Text.TrimEnd(DataFolder, {"\", "/"}) & "\dim_sku.csv"), [Delimiter = ",", Columns = 17, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"sku_id", type text}, {"sku_name", type text}, {"family", type text}, {"category_id", type text}, {"unit_cost", type number}, {"unit_price", type number}, {"weight_kg", type number}, {"case_pack", Int64.Type}, {"moq", Int64.Type}, {"primary_supplier_id", type text}, {"backup_supplier_id", type text}, {"variability", type text}, {"abc", type text}, {"xyz", type text}, {"segment", type text}, {"fsn", type text}, {"routed_supplier_id", type text}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

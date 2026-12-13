@@ -1,0 +1,482 @@
+/// DAX measure library for the Supply Chain Command Center (see measures.dax for the DAX Studio script).
+table _Measures
+	lineageTag: 43e80361-0b33-bc23-49b7-371c9d344708
+
+	/// Weighted cross-module Health Score (0-100) once the recommended plan is executed.
+	measure 'Health Score (Plan)' =
+			VAR _w = SUM ( fact_health[weight] )
+			RETURN
+			    DIVIDE ( SUMX ( fact_health, fact_health[score_plan] * fact_health[weight] ), _w )
+		formatString: 0.0
+		displayFolder: Command Center
+		lineageTag: 8b545435-00c2-5f60-f547-18be9fe22ddd
+
+	/// Same weights applied to today's as-is / current-practice domain scores.
+	measure 'Health Score (Today)' =
+			VAR _w = SUM ( fact_health[weight] )
+			RETURN
+			    DIVIDE ( SUMX ( fact_health, fact_health[score_today] * fact_health[weight] ), _w )
+		formatString: 0.0
+		displayFolder: Command Center
+		lineageTag: ef429daa-60e1-77ee-57a6-a7a4d0b1b031
+
+	/// Headline Health Score shown on the War Room gauge (plan executed).
+	measure 'Cross-Module Health Score' =
+			[Health Score (Plan)]
+		formatString: 0.0
+		displayFolder: Command Center
+		lineageTag: fe8c915a-4fcf-e254-79f4-7b9d651e0858
+
+	/// Points gained if the plan is executed.
+	measure 'Health Uplift' =
+			[Health Score (Plan)] - [Health Score (Today)]
+		formatString: +0.0;-0.0;0.0
+		displayFolder: Command Center
+		lineageTag: cad22b4c-cd55-d7a0-4726-b1813e09d7b0
+
+	/// Healthy >= 75, Watch >= 55, otherwise At risk.
+	measure 'Health Band' =
+			VAR _s = [Health Score (Plan)]
+			RETURN
+			    SWITCH ( TRUE (), _s >= 75, "Healthy", _s >= 55, "Watch", "At risk" )
+		displayFolder: Command Center
+		lineageTag: faf43c14-30ef-d254-fa33-28f1407f7f6e
+
+	/// RAG hex colour for the Health Score (conditional formatting).
+	measure 'Health Color' =
+			VAR _s = [Health Score (Plan)]
+			RETURN
+			    SWITCH ( TRUE (), _s >= 75, "#3C8D5A", _s >= 55, "#E3A21A", "#C2413B" )
+		displayFolder: Command Center
+		lineageTag: aab98289-5b76-c3c0-158a-a5c9d913fb85
+
+	/// Domain score in the current module context (plan executed).
+	measure 'Domain Score (Plan)' =
+			AVERAGE ( fact_health[score_plan] )
+		formatString: 0.0
+		displayFolder: Command Center
+		lineageTag: 7eb964bd-6354-1cfb-275a-013fa5958159
+
+	/// Domain score in the current module context (today).
+	measure 'Domain Score (Today)' =
+			AVERAGE ( fact_health[score_today] )
+		formatString: 0.0
+		displayFolder: Command Center
+		lineageTag: 24a013c0-c55e-fea0-200a-39b75f12507f
+
+	/// Registry value of the KPI in context (single source of truth).
+	measure 'KPI Value' =
+			SUM ( fact_kpi[value] )
+		formatString: 0.000
+		displayFolder: Command Center
+		lineageTag: 924cbb4c-1e92-6517-3d4f-207c1d65595e
+
+	/// Registry target of the KPI in context.
+	measure 'KPI Target' =
+			SUM ( fact_kpi[target] )
+		formatString: 0.000
+		displayFolder: Command Center
+		lineageTag: a0a2faa6-2384-4451-7af4-6bf6ced4d069
+
+	/// Prior-period or baseline value of the KPI in context.
+	measure 'KPI Prior' =
+			SUM ( fact_kpi[prior] )
+		formatString: 0.000
+		displayFolder: Command Center
+		lineageTag: a7bef728-4c0d-3f1d-fb20-d40037d0d867
+
+	/// Value minus prior.
+	measure 'KPI Delta' =
+			[KPI Value] - [KPI Prior]
+		formatString: +0.000;-0.000;0.000
+		displayFolder: Command Center
+		lineageTag: 2d1a6d59-9150-bb80-0a4c-8dafe1f71c5b
+
+	/// RAG status of the KPI in context.
+	measure 'KPI Status' =
+			SELECTEDVALUE ( fact_kpi[status], "mixed" )
+		displayFolder: Command Center
+		lineageTag: 0d89c421-3aa4-59d7-2369-7df71cb3f5f2
+
+	/// Hex colour for the KPI status (conditional formatting).
+	measure 'KPI Status Color' =
+			SWITCH ( [KPI Status], "green", "#3C8D5A", "amber", "#E3A21A", "red", "#C2413B", "#6B7A90" )
+		displayFolder: Command Center
+		lineageTag: 6033e6f3-187b-ac75-9fb8-bb915f13332f
+
+	/// Expected annual INR impact of the War Room top-5 alerts.
+	measure 'Top-5 Alert Impact (INR Cr)' =
+			DIVIDE ( CALCULATE ( SUM ( fact_alerts[impact_inr] ), fact_alerts[top5] = 1 ), 10000000 )
+		formatString: 0.00
+		displayFolder: Command Center
+		lineageTag: 93593417-9b18-da1b-7887-8981f7057046
+
+	/// INR value carried across module interfaces (Sankey).
+	measure 'Cross-Module Flow Value (INR Cr)' =
+			DIVIDE ( SUM ( fact_flows[value_inr] ), 10000000 )
+		formatString: 0.00
+		displayFolder: Command Center
+		lineageTag: de3c546d-4a02-ea91-d64d-84fa1abbf565
+
+	/// 12-month addressable spend from PO lines.
+	measure 'Annual Spend (INR)' =
+			SUM ( fact_purchase_order[po_value] )
+		formatString: #,0
+		displayFolder: Sourcing
+		lineageTag: 95786687-c798-5c50-bb68-82ed64b8e4fc
+
+	/// Sum of the four independently priced savings levers.
+	measure 'Addressable Savings (INR)' =
+			SUM ( fact_savings_levers[saving_inr] )
+		formatString: #,0
+		displayFolder: Sourcing
+		lineageTag: ab0bb1df-b297-1d08-9020-227d9210e79c
+
+	/// Addressable savings in crore.
+	measure 'Addressable Savings (INR Cr)' =
+			DIVIDE ( [Addressable Savings (INR)], 10000000 )
+		formatString: 0.00
+		displayFolder: Sourcing
+		lineageTag: ca77c76e-90e0-d232-4700-2ce78291a8d2
+
+	/// Addressable savings as a share of 12-month spend.
+	measure 'Addressable Savings %' =
+			DIVIDE ( [Addressable Savings (INR)], CALCULATE ( [Annual Spend (INR)], REMOVEFILTERS () ) )
+		formatString: 0.0%
+		displayFolder: Sourcing
+		lineageTag: 90047b48-7096-98b4-2655-0d5d2d69e78d
+
+	/// Weekly sales units (history).
+	measure 'Sales Units' =
+			SUM ( fact_demand[sales] )
+		formatString: #,0
+		displayFolder: Planning
+		lineageTag: 875527f2-303a-da72-78f9-5a0ed43231b1
+
+	/// Ensemble forecast units (12-week horizon).
+	measure 'Forecast Units' =
+			SUM ( fact_demand[forecast] )
+		formatString: #,0
+		displayFolder: Planning
+		lineageTag: e26c57d4-618d-84f3-1026-207117bf7e78
+
+	/// Consensus plan units (after overrides and capacity caps).
+	measure 'Consensus Units' =
+			SUM ( fact_demand[consensus] )
+		formatString: #,0
+		displayFolder: Planning
+		lineageTag: eab6b385-4c14-87ad-54d1-0eabfc0c4d2c
+
+	/// Backtest WMAPE of the ensemble at SKU-week level; censored weeks excluded.
+	measure 'Forecast WMAPE (SKU-week)' =
+			VAR _bt = FILTER ( fact_demand, fact_demand[bt_flag] = 1 && fact_demand[bt_censored] = 0 )
+			RETURN
+			    DIVIDE ( SUMX ( _bt, ABS ( fact_demand[bt_actual] - fact_demand[bt_ensemble] ) ), SUMX ( _bt, fact_demand[bt_actual] ) )
+		formatString: 0.0%
+		displayFolder: Planning
+		lineageTag: aa470200-b238-77ab-a979-6d73221d81dc
+
+	/// Same window for the 8-week moving-average planner baseline.
+	measure 'Planner WMAPE (SKU-week)' =
+			VAR _bt = FILTER ( fact_demand, fact_demand[bt_flag] = 1 && fact_demand[bt_censored] = 0 )
+			RETURN
+			    DIVIDE ( SUMX ( _bt, ABS ( fact_demand[bt_actual] - fact_demand[bt_planner] ) ), SUMX ( _bt, fact_demand[bt_actual] ) )
+		formatString: 0.0%
+		displayFolder: Planning
+		lineageTag: cf4f67b1-71e7-0981-29c2-f264c1f519ff
+
+	/// Ensemble WMAPE at the S&OP decision level (family x month).
+	measure 'Forecast WMAPE (Family-month)' =
+			VAR _t =
+			    ADDCOLUMNS (
+			        SUMMARIZE (
+			            FILTER ( fact_demand, fact_demand[bt_flag] = 1 && fact_demand[bt_censored] = 0 ),
+			            dim_sku[family],
+			            dim_date[month_start]
+			        ),
+			        "@a", CALCULATE ( SUM ( fact_demand[bt_actual] ), fact_demand[bt_flag] = 1, fact_demand[bt_censored] = 0 ),
+			        "@f", CALCULATE ( SUM ( fact_demand[bt_ensemble] ), fact_demand[bt_flag] = 1, fact_demand[bt_censored] = 0 )
+			    )
+			RETURN
+			    DIVIDE ( SUMX ( _t, ABS ( [@a] - [@f] ) ), SUMX ( _t, [@a] ) )
+		formatString: 0.0%
+		displayFolder: Planning
+		lineageTag: 293b125a-cfa2-bd4a-30c7-9aba2565e1a8
+
+	/// Planner baseline at family x month.
+	measure 'Planner WMAPE (Family-month)' =
+			VAR _t =
+			    ADDCOLUMNS (
+			        SUMMARIZE (
+			            FILTER ( fact_demand, fact_demand[bt_flag] = 1 && fact_demand[bt_censored] = 0 ),
+			            dim_sku[family],
+			            dim_date[month_start]
+			        ),
+			        "@a", CALCULATE ( SUM ( fact_demand[bt_actual] ), fact_demand[bt_flag] = 1, fact_demand[bt_censored] = 0 ),
+			        "@f", CALCULATE ( SUM ( fact_demand[bt_planner] ), fact_demand[bt_flag] = 1, fact_demand[bt_censored] = 0 )
+			    )
+			RETURN
+			    DIVIDE ( SUMX ( _t, ABS ( [@a] - [@f] ) ), SUMX ( _t, [@a] ) )
+		formatString: 0.0%
+		displayFolder: Planning
+		lineageTag: 3a15d39d-5aec-3f28-f8a9-ed42d2a44996
+
+	/// Headline forecast error (WMAPE, family-month) as reported in the War Room.
+	measure 'Forecast MAPE' =
+			[Forecast WMAPE (Family-month)]
+		formatString: 0.0%
+		displayFolder: Planning
+		lineageTag: f12e2d50-a039-59dc-c1bc-68b68f775e7c
+
+	/// Signed backtest bias: (forecast - actual) / actual.
+	measure 'Forecast Bias' =
+			VAR _bt = FILTER ( fact_demand, fact_demand[bt_flag] = 1 && fact_demand[bt_censored] = 0 )
+			RETURN
+			    DIVIDE ( SUMX ( _bt, fact_demand[bt_ensemble] - fact_demand[bt_actual] ), SUMX ( _bt, fact_demand[bt_actual] ) )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Planning
+		lineageTag: 46010669-1564-d1f5-52ce-ae1036d5caeb
+
+	/// Customer orders delivered on time and in full.
+	measure 'OTIF %' =
+			AVERAGE ( fact_customer_order[otif_flag] )
+		formatString: 0.0%
+		displayFolder: Planning
+		lineageTag: d46459c0-b257-23a1-1f75-dbbb57688199
+
+	/// Mean within-subgroup Cpk across the 12 steps (last 90 days).
+	measure 'Avg Cpk' =
+			AVERAGE ( fact_process_capability[cpk] )
+		formatString: 0.00
+		displayFolder: Process
+		lineageTag: b9f500b2-052d-cd4c-fddf-81d61bd258b5
+
+	/// Mean Cpk after centring and removing the identified assignable causes (projection).
+	measure 'Projected Cpk' =
+			AVERAGE ( fact_process_capability[cpk_after] )
+		formatString: 0.00
+		displayFolder: Process
+		lineageTag: 856150ce-6f28-b6c0-6f92-b5ddc716cb84
+
+	/// Distance to the six-sigma-capable threshold.
+	measure 'Cpk Gap to 1.33' =
+			1.33 - [Avg Cpk]
+		formatString: 0.00
+		displayFolder: Process
+		lineageTag: 36dadf72-aaa5-cdbf-61f9-df7a6c68af1e
+
+	/// Count of steps with Cpk below 1.33.
+	measure 'Steps Below 1.33' =
+			COUNTROWS ( FILTER ( fact_process_capability, fact_process_capability[cpk] < 1.33 ) ) + 0
+		formatString: 0
+		displayFolder: Process
+		lineageTag: 42192829-f373-a788-4a11-a8dea1c4e1c4
+
+	/// Product of step yields.
+	measure 'Rolled Throughput Yield' =
+			PRODUCTX ( fact_process_capability, fact_process_capability[yield] )
+		formatString: 0.0%
+		displayFolder: Process
+		lineageTag: 33aae467-4de5-b16d-4034-c6a52f833768
+
+	/// Monitored subgroups with at least one Western Electric rule hit.
+	measure 'SPC Violations' =
+			SUM ( fact_spc[violation_flag] )
+		formatString: 0
+		displayFolder: Process
+		lineageTag: c2a2e805-fa74-52c5-0b71-50b3c2fe0f9d
+
+	/// Value- and severity-weighted share of 12-month spend without a policy breach (0-100).
+	measure 'Policy Compliance Score' =
+			100 * ( 1 - DIVIDE ( SUMX ( fact_purchase_order, fact_purchase_order[po_value] * fact_purchase_order[severity] ),
+			    SUM ( fact_purchase_order[po_value] ) ) )
+		formatString: 0.0
+		displayFolder: Procurement
+		lineageTag: b8e44d65-fccf-534f-ac14-2ec37677ad96
+
+	/// Priced leakage: off-contract premium, quotes, splits, non-preferred, late-payment interest.
+	measure 'Policy Leakage (INR)' =
+			SUM ( fact_purchase_order[leakage_inr] )
+		formatString: #,0
+		displayFolder: Procurement
+		lineageTag: 3967e926-453d-d55f-6ada-6a03ab0004a7
+
+	/// Policy leakage in crore.
+	measure 'Policy Leakage (INR Cr)' =
+			DIVIDE ( [Policy Leakage (INR)], 10000000 )
+		formatString: 0.00
+		displayFolder: Procurement
+		lineageTag: ec9d054b-e915-078b-5424-f9c39e410554
+
+	/// Share of spend bought off contract or above contract price.
+	measure 'Off-contract Share' =
+			DIVIDE ( CALCULATE ( SUM ( fact_purchase_order[po_value] ), fact_purchase_order[off_contract_flag] = 1 ),
+			    SUM ( fact_purchase_order[po_value] ) )
+		formatString: 0.0%
+		displayFolder: Procurement
+		lineageTag: 1bee3019-cc8e-c1d2-3edd-dfdf92f83135
+
+	/// Spend-weighted total cost of ownership above purchase price.
+	measure 'TCO Uplift %' =
+			DIVIDE ( SUMX ( fact_supplier_tco, fact_supplier_tco[tco] * fact_supplier_tco[annual_spend_inr] ),
+			    SUMX ( fact_supplier_tco, fact_supplier_tco[price] * fact_supplier_tco[annual_spend_inr] ) ) - 1
+		formatString: 0.0%
+		displayFolder: Procurement
+		lineageTag: 878b1df5-2aee-0b49-0178-03ff030ce882
+
+	/// Suppliers in the High failure-risk band.
+	measure 'High-Risk Supplier Count' =
+			CALCULATE ( COUNTROWS ( fact_supplier_risk ), fact_supplier_risk[band] = "High" ) + 0
+		formatString: 0
+		displayFolder: Procurement
+		lineageTag: 8e8119ef-3b92-914e-a086-4b1284934780
+
+	/// Share of 12-month spend with High-risk suppliers.
+	measure 'High-Risk Spend %' =
+			DIVIDE ( CALCULATE ( SUM ( fact_supplier_tco[annual_spend_inr] ), fact_supplier_tco[risk_band] = "High" ),
+			    SUM ( fact_supplier_tco[annual_spend_inr] ) )
+		formatString: 0.0%
+		displayFolder: Procurement
+		lineageTag: 34597418-6ba8-3c70-5569-5b767843e975
+
+	/// Mean 60-180 day failure probability.
+	measure 'Avg Failure Probability' =
+			AVERAGE ( fact_supplier_risk[p_fail] )
+		formatString: 0.0%
+		displayFolder: Procurement
+		lineageTag: cdd348fd-ad00-95a1-fc53-40de9c0d8185
+
+	/// Revenue-weighted expected fill rate under the optimized (s, Q) policy.
+	measure 'Fill Rate' =
+			DIVIDE ( SUMX ( fact_inventory_policy, fact_inventory_policy[fill_rate_opt] * fact_inventory_policy[revenue_week] ),
+			    SUM ( fact_inventory_policy[revenue_week] ) )
+		formatString: 0.0%
+		displayFolder: Inventory
+		lineageTag: 72432946-517c-6122-7760-2e2887118822
+
+	/// Same weighting under today's monthly 8-week-cover practice.
+	measure 'Fill Rate (Current Practice)' =
+			DIVIDE ( SUMX ( fact_inventory_policy, fact_inventory_policy[fill_rate_base] * fact_inventory_policy[revenue_week] ),
+			    SUM ( fact_inventory_policy[revenue_week] ) )
+		formatString: 0.0%
+		displayFolder: Inventory
+		lineageTag: 517c7613-f36a-fe46-64a2-cfb402dc5a6a
+
+	/// Days inventory outstanding on today's stock.
+	measure 'DIO (Current)' =
+			DIVIDE ( SUM ( fact_inventory_policy[on_hand_value] ), DIVIDE ( SUM ( fact_inventory_policy[cogs_week] ), 7 ) )
+		formatString: 0.0
+		displayFolder: Inventory
+		lineageTag: 60ac1e7a-7896-d859-e654-653fe9cb9aee
+
+	/// Days inventory outstanding under the optimized policy (SS + Q/2 + forward stock).
+	measure 'DIO (Optimized)' =
+			DIVIDE ( SUM ( fact_inventory_policy[avg_inv_opt_value] ), DIVIDE ( SUM ( fact_inventory_policy[cogs_week] ), 7 ) )
+		formatString: 0.0
+		displayFolder: Inventory
+		lineageTag: acca38ba-9e97-9529-c234-095b139940bd
+
+	/// Days of inventory released.
+	measure 'DIO Reduction (Days)' =
+			[DIO (Current)] - [DIO (Optimized)]
+		formatString: 0.0
+		displayFolder: Inventory
+		lineageTag: f1597492-88ea-a339-66f7-de6a68560f84
+
+	/// Inventory today minus optimized average inventory.
+	measure 'Working Capital Release (INR)' =
+			SUM ( fact_inventory_policy[on_hand_value] ) - SUM ( fact_inventory_policy[avg_inv_opt_value] )
+		formatString: #,0
+		displayFolder: Inventory
+		lineageTag: 389cd329-fdd5-ca1b-31a8-b5d0dea8d4f3
+
+	/// Working capital release in crore.
+	measure 'Working Capital Release (INR Cr)' =
+			DIVIDE ( [Working Capital Release (INR)], 10000000 )
+		formatString: 0.00
+		displayFolder: Inventory
+		lineageTag: fa8f0a20-4353-63b7-94b1-e3a1fe376b01
+
+	/// Excess & obsolete stock (beyond 90 days forward demand and the policy maximum).
+	measure 'E&O Value (INR)' =
+			SUM ( fact_inventory_policy[excess_value] )
+		formatString: #,0
+		displayFolder: Inventory
+		lineageTag: 00bdbe08-ae3b-886a-d777-56d25b9f3864
+
+	/// Safety stock at cost under the optimized policy.
+	measure 'Safety Stock Value (Optimized)' =
+			SUM ( fact_inventory_policy[ss_value] )
+		formatString: #,0
+		displayFolder: Inventory
+		lineageTag: 86751522-155f-91f3-6e63-e03ed9478685
+
+	/// Planner's 4-week buffer at cost.
+	measure 'Safety Stock Value (Current)' =
+			SUM ( fact_inventory_policy[ss_base_value] )
+		formatString: #,0
+		displayFolder: Inventory
+		lineageTag: 0683adeb-9da5-3e03-929f-7c14cfcd7b8e
+
+	/// OR-Tools CVRPTW plan: total cost / orders (representative day).
+	measure 'Last-Mile Cost per Delivery' =
+			DIVIDE ( CALCULATE ( SUM ( fact_logistics_plan[total_cost] ), fact_logistics_plan[plan] = "optimized" ),
+			    CALCULATE ( SUM ( fact_logistics_plan[orders] ), fact_logistics_plan[plan] = "optimized" ) )
+		formatString: #,0.00
+		displayFolder: Logistics
+		lineageTag: 9e75959e-b193-bac3-5869-8c300b9b19a2
+
+	/// Beat-planning baseline: total cost / orders.
+	measure 'Last-Mile Cost per Delivery (Baseline)' =
+			DIVIDE ( CALCULATE ( SUM ( fact_logistics_plan[total_cost] ), fact_logistics_plan[plan] = "baseline" ),
+			    CALCULATE ( SUM ( fact_logistics_plan[orders] ), fact_logistics_plan[plan] = "baseline" ) )
+		formatString: #,0.00
+		displayFolder: Logistics
+		lineageTag: 46644b86-ec0a-816d-d0fb-59a0adbbc2f6
+
+	/// Cost reduction of the optimized plan versus baseline.
+	measure 'Last-Mile Saving %' =
+			1 - DIVIDE ( [Last-Mile Cost per Delivery], [Last-Mile Cost per Delivery (Baseline)] )
+		formatString: 0.0%
+		displayFolder: Logistics
+		lineageTag: 04f4a00f-6dd6-5222-e82c-7ab990654aba
+
+	/// Vehicles dispatched in the optimized plan.
+	measure 'Vehicles Used' =
+			CALCULATE ( COUNTROWS ( fact_routes ), fact_routes[plan] = "optimized" ) + 0
+		formatString: 0
+		displayFolder: Logistics
+		lineageTag: 6cdf140b-b847-475b-c813-40889b4f57a3
+
+	/// Vehicles dispatched by beat planning.
+	measure 'Vehicles Used (Baseline)' =
+			CALCULATE ( COUNTROWS ( fact_routes ), fact_routes[plan] = "baseline" ) + 0
+		formatString: 0
+		displayFolder: Logistics
+		lineageTag: f0f9cad5-958a-85bb-4def-8a8622a53b29
+
+	/// Deliveries inside their time window (optimized plan, time-dependent traffic).
+	measure 'On-time Delivery %' =
+			CALCULATE ( AVERAGE ( fact_logistics_plan[on_time_all] ), fact_logistics_plan[plan] = "optimized" )
+		formatString: 0.0%
+		displayFolder: Logistics
+		lineageTag: a97988a5-a31c-e3a7-3945-32dabcaef2d2
+
+	column Measures
+		dataType: string
+		isHidden
+		lineageTag: 1a7e226c-74e6-a043-8343-48b8d483712c
+		summarizeBy: none
+		sourceColumn: Measures
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Measures = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [Measures = text], {})
+				in
+				    Source
+
+	annotation PBI_ResultType = Table

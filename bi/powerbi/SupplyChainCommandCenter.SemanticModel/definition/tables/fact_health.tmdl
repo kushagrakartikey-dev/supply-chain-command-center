@@ -1,0 +1,56 @@
+/// Domain health scores today vs plan executed, with Health Score weights.
+table fact_health
+	lineageTag: 97971eed-0940-2c7f-8931-aa13430cb6fb
+
+	column module_id
+		dataType: string
+		isHidden
+		lineageTag: 574e5425-bd38-2562-49e5-54b6eb13b070
+		summarizeBy: none
+		sourceColumn: module_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column module_label
+		dataType: string
+		lineageTag: 49b2cc4e-02f4-835c-f134-8daf0b4902e5
+		summarizeBy: none
+		sourceColumn: module_label
+
+		annotation SummarizationSetBy = Automatic
+
+	column weight
+		dataType: double
+		lineageTag: 1c78a412-ffb6-416d-da16-19f1917e2460
+		summarizeBy: sum
+		sourceColumn: weight
+
+		annotation SummarizationSetBy = Automatic
+
+	column score_today
+		dataType: double
+		lineageTag: 68ea086a-5888-c140-dfda-6296df27e473
+		summarizeBy: sum
+		sourceColumn: score_today
+
+		annotation SummarizationSetBy = Automatic
+
+	column score_plan
+		dataType: double
+		lineageTag: 9cb80131-1977-d6df-99e5-f27bc0e3c39d
+		summarizeBy: sum
+		sourceColumn: score_plan
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_health = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(Text.TrimEnd(DataFolder, {"\", "/"}) & "\fact_health.csv"), [Delimiter = ",", Columns = 5, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"module_id", type text}, {"module_label", type text}, {"weight", type number}, {"score_today", type number}, {"score_plan", type number}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

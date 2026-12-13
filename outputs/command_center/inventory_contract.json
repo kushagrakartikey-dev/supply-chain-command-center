@@ -1,0 +1,37 @@
+{
+  "module": "inventory",
+  "title": "Output 5 - Inventory Optimization",
+  "version": "2.0",
+  "generated_at": "2026-12-13T17:36:23+00:00",
+  "status": "ok",
+  "kpis": {
+    "inventory.fill_rate": 0.9983766752436517,
+    "inventory.mc_fill_p50": 0.9979568922753095,
+    "inventory.mc_fill_p10": 0.9974361207208214,
+    "inventory.ss_value_cr": 4.760103760523642,
+    "inventory.ss_reduction": 0.7227703141830111,
+    "inventory.ss_lt_variability_share": 0.2432412107262759,
+    "inventory.dio_current": 54.930166304521194,
+    "inventory.dio_optimized": 28.168792671635423,
+    "inventory.turns_current": 6.644800563255487,
+    "inventory.turns_optimized": 12.95760184878413,
+    "inventory.wc_release_cr": 14.957595911811143,
+    "inventory.inventory_value_cr": 30.701833254999997,
+    "inventory.eo_value_cr": 3.26597384753133,
+    "inventory.eo_skus": 64.0,
+    "inventory.sim_fill_rate": 0.9929606961213817,
+    "inventory.sim_stockout_days": 392.0,
+    "inventory.auto_pos": 987.0,
+    "inventory.auto_po_value_cr": 38.906635308000006,
+    "inventory.auto_po_escalations": 222.0,
+    "inventory.skus_rerouted": 139.0,
+    "inventory.stockout_risk_skus": 20.0
+  },
+  "interfaces": [
+    "auto_pos",
+    "sku_policy",
+    "stockout_risk",
+    "working_capital"
+  ],
+  "notes": []
+}

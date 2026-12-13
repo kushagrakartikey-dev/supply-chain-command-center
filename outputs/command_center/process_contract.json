@@ -1,0 +1,29 @@
+{
+  "module": "process",
+  "title": "Output 3 - Lean Six Sigma",
+  "version": "2.0",
+  "generated_at": "2026-12-13T17:34:49+00:00",
+  "status": "ok",
+  "kpis": {
+    "process.avg_cpk": 0.9120715967712417,
+    "process.steps_below_target": 12.0,
+    "process.cpk_projected": 1.3793527707335203,
+    "process.rty": 0.8768609289517512,
+    "process.sigma_level": 3.795787026188791,
+    "process.dpmo": 10844.030798809345,
+    "process.pce_current": 0.16247833622183708,
+    "process.pce_future": 0.33561551886159213,
+    "process.copq_month_lakh": 35.31796666666666,
+    "process.waste_saving_month_lakh": 26.56661,
+    "process.spc_violations_30d": 30.0,
+    "process.spc_rule1_30d": 16.0,
+    "process.rpn_flagged": 11.0,
+    "process.supplier_cpk_avg": 1.1590195458171286
+  },
+  "interfaces": [
+    "copq_month",
+    "spc_alerts",
+    "supplier_quality"
+  ],
+  "notes": []
+}

@@ -1,0 +1,135 @@
+/// 116 suppliers with latest grade and risk band.
+table dim_supplier
+	lineageTag: 35d36a1e-6250-c51d-91c2-851f8d752eb6
+
+	column supplier_id
+		dataType: string
+		lineageTag: 59aec50a-cda6-45f9-b51d-881267efbf61
+		summarizeBy: none
+		sourceColumn: supplier_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column supplier_name
+		dataType: string
+		lineageTag: b52766b0-e3f1-f724-984f-5dcc8faf3b04
+		summarizeBy: none
+		sourceColumn: supplier_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column category_id
+		dataType: string
+		lineageTag: 1bb35a29-3297-78c5-4d5d-f886a31c3a65
+		summarizeBy: none
+		sourceColumn: category_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column country
+		dataType: string
+		lineageTag: db19a604-d36f-58f2-ba6b-1072c63edbca
+		summarizeBy: none
+		sourceColumn: country
+
+		annotation SummarizationSetBy = Automatic
+
+	column state
+		dataType: string
+		lineageTag: 18298a01-1003-f551-c511-4adb3f7f8977
+		summarizeBy: none
+		sourceColumn: state
+
+		annotation SummarizationSetBy = Automatic
+
+	column city
+		dataType: string
+		lineageTag: 4b41baa2-de30-7a91-9858-c961390a9863
+		summarizeBy: none
+		sourceColumn: city
+
+		annotation SummarizationSetBy = Automatic
+
+	column lat
+		dataType: double
+		lineageTag: ab54a0bb-9e6d-6f6e-6f50-5718f49eec7f
+		summarizeBy: sum
+		sourceColumn: lat
+
+		annotation SummarizationSetBy = Automatic
+
+	column lon
+		dataType: double
+		lineageTag: 22a7bc11-85cb-b0c9-cc5d-7e5281fe6d68
+		summarizeBy: sum
+		sourceColumn: lon
+
+		annotation SummarizationSetBy = Automatic
+
+	column msme
+		dataType: int64
+		lineageTag: 868779e0-37af-78e1-5bc1-acd8be31b971
+		summarizeBy: none
+		sourceColumn: msme
+
+		annotation SummarizationSetBy = Automatic
+
+	column preferred
+		dataType: int64
+		lineageTag: 7e52e28c-6a00-ad3f-cd29-f184be2ad68a
+		summarizeBy: none
+		sourceColumn: preferred
+
+		annotation SummarizationSetBy = Automatic
+
+	column payment_terms_days
+		dataType: int64
+		lineageTag: ea937968-2236-0877-17df-9c740a043c3b
+		summarizeBy: none
+		sourceColumn: payment_terms_days
+
+		annotation SummarizationSetBy = Automatic
+
+	column iatf16949
+		dataType: int64
+		lineageTag: a69219be-5f05-6421-94e0-fa8b8ee31265
+		summarizeBy: none
+		sourceColumn: iatf16949
+
+		annotation SummarizationSetBy = Automatic
+
+	column grade
+		dataType: string
+		lineageTag: d88e6982-e977-c7bb-9223-fc16ad896492
+		summarizeBy: none
+		sourceColumn: grade
+
+		annotation SummarizationSetBy = Automatic
+
+	column risk_band
+		dataType: string
+		lineageTag: 475209e1-3144-287f-5727-6a9bad1980e4
+		summarizeBy: none
+		sourceColumn: risk_band
+
+		annotation SummarizationSetBy = Automatic
+
+	column blocked
+		dataType: int64
+		lineageTag: 1534772e-fe90-36af-13ae-eb70b99409cd
+		summarizeBy: none
+		sourceColumn: blocked
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_supplier = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(Text.TrimEnd(DataFolder, {"\", "/"}) & "\dim_supplier.csv"), [Delimiter = ",", Columns = 15, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"supplier_id", type text}, {"supplier_name", type text}, {"category_id", type text}, {"country", type text}, {"state", type text}, {"city", type text}, {"lat", type number}, {"lon", type number}, {"msme", Int64.Type}, {"preferred", Int64.Type}, {"payment_terms_days", Int64.Type}, {"iatf16949", Int64.Type}, {"grade", type text}, {"risk_band", type text}, {"blocked", Int64.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

@@ -1,0 +1,117 @@
+supplier_id,supplier_name,category_id,country,state,city,lat,lon,msme,preferred,payment_terms_days,iatf16949,grade,risk_band,blocked
+SUP-001,Sahyadri Castings Pvt Ltd,CAT-STL,IN,Gujarat,Vadodara,22.3539,73.1775,0,1,60,0,D,Medium,1
+SUP-002,Nilgiri Castings Pvt Ltd,CAT-STL,IN,Gujarat,Vadodara,22.3425,73.2172,1,1,30,0,D,High,1
+SUP-003,Deccan Castings Pvt Ltd,CAT-STL,IN,Maharashtra,Pune-Chakan,18.7167,73.9084,0,0,60,1,B,Low,0
+SUP-004,Godavari Castings Pvt Ltd,CAT-STL,IN,Karnataka,Bengaluru-Hosur,12.7245,77.8528,0,1,45,1,C,Low,0
+SUP-005,Hongtai Castings Co Ltd,CAT-STL,CN,,China,31.0487,122.0197,0,0,45,1,B,Low,0
+SUP-006,Bhima Castings Pvt Ltd,CAT-STL,IN,Maharashtra,Pune-Chakan,18.7088,73.869,1,0,45,1,A,Low,0
+SUP-007,Satpura Castings Pvt Ltd,CAT-STL,IN,Gujarat,Vadodara,22.2605,73.0734,1,0,60,1,A,Low,0
+SUP-008,Taiheng Castings Co Ltd,CAT-STL,CN,,China,30.814,121.2099,0,0,30,1,B,Low,0
+SUP-009,Mahi Diecast Pvt Ltd,CAT-ALU,IN,Karnataka,Bengaluru-Hosur,12.7397,77.8218,0,0,60,0,D,Low,1
+SUP-010,Konkan Diecast Pvt Ltd,CAT-ALU,IN,Gujarat,Vadodara,22.3769,73.1723,0,1,60,1,B,Low,0
+SUP-011,Jialian Diecast Co Ltd,CAT-ALU,CN,,China,30.775,121.2882,0,0,30,1,B,Low,0
+SUP-012,Vidarbha Diecast Pvt Ltd,CAT-ALU,IN,Tamil Nadu,Chennai-Oragadam,12.8112,79.9433,0,1,60,0,B,Low,0
+SUP-013,Narmada Diecast Pvt Ltd,CAT-ALU,IN,Maharashtra,Nashik,19.9344,73.8496,0,1,30,1,C,Low,0
+SUP-014,Ruixin Diecast Co Ltd,CAT-ALU,CN,,China,31.0512,120.7973,0,0,90,1,B,Low,0
+SUP-015,Jialian Diecast Precision Co Ltd,CAT-ALU,CN,,China,31.5958,121.0287,0,0,60,0,B,Low,0
+SUP-016,Satpura Diecast Pvt Ltd,CAT-ALU,IN,Gujarat,Vadodara,22.2774,73.2378,1,0,30,0,C,Low,0
+SUP-017,Chaopraya Diecast Co Ltd,CAT-ALU,TH,,Thailand,13.8081,100.1547,0,0,60,1,C,Low,0
+SUP-018,Varuna Forge Pvt Ltd,CAT-FRG,IN,Karnataka,Bengaluru-Hosur,12.6245,77.8327,0,0,30,0,D,Low,0
+SUP-019,Mahi Forge Pvt Ltd,CAT-FRG,IN,Karnataka,Bengaluru-Hosur,12.6233,77.7961,0,1,60,1,D,Low,1
+SUP-020,Nordring Forge GmbH,CAT-FRG,DE,,Germany,53.0838,10.1899,0,1,45,1,A,Low,0
+SUP-021,Satpura Forge Pvt Ltd,CAT-FRG,IN,Maharashtra,Nashik,19.9834,73.8074,0,0,30,1,A,Low,0
+SUP-022,Konkan Forge Pvt Ltd,CAT-FRG,IN,Gujarat,Rajkot,22.2796,70.7858,0,1,90,1,C,Low,0
+SUP-023,Tapti Forge Pvt Ltd,CAT-FRG,IN,Maharashtra,Pune-Chakan,18.8143,73.8783,1,0,60,1,B,Low,0
+SUP-024,Sahyadri Forge Pvt Ltd,CAT-FRG,IN,Haryana,Gurugram-Manesar,28.3557,76.9795,0,0,45,1,C,Low,0
+SUP-025,Satpura Bearings Pvt Ltd,CAT-BRG,IN,Gujarat,Rajkot,22.292,70.8102,0,0,60,1,C,Low,0
+SUP-026,Nilgiri Bearings Pvt Ltd,CAT-BRG,IN,Maharashtra,Nashik,19.9574,73.8174,0,0,90,0,NA,Low,0
+SUP-027,Kitaseiki Bearings KK,CAT-BRG,JP,,Japan,35.4942,140.2444,0,1,90,1,B,Low,0
+SUP-028,Rheinwerk Bearings GmbH,CAT-BRG,DE,,Germany,53.7152,9.5863,0,1,60,1,D,Low,0
+SUP-029,Rheinwerk Bearings Works GmbH,CAT-BRG,DE,,Germany,54.1444,11.0197,0,0,60,0,C,Low,0
+SUP-030,Nordring Bearings GmbH,CAT-BRG,DE,,Germany,53.3438,10.7391,0,1,90,0,B,Low,0
+SUP-031,Tapti Elastomers Pvt Ltd,CAT-RUB,IN,Gujarat,Vadodara,22.3495,73.2549,1,1,45,1,C,Low,0
+SUP-032,Narmada Elastomers Pvt Ltd,CAT-RUB,IN,Gujarat,Vadodara,22.3379,73.1689,0,0,60,1,D,Low,1
+SUP-033,Vidarbha Elastomers Pvt Ltd,CAT-RUB,IN,Maharashtra,Nashik,19.933,73.734,0,0,30,1,C,Low,0
+SUP-034,Chaopraya Elastomers Co Ltd,CAT-RUB,TH,,Thailand,13.5513,100.1427,0,0,60,1,B,Low,0
+SUP-035,Malwa Elastomers Pvt Ltd,CAT-RUB,IN,Maharashtra,Pune-Chakan,18.696,73.9441,0,0,30,1,D,Low,0
+SUP-036,Songhong Elastomers JSC,CAT-RUB,VN,,Vietnam,10.7396,106.4016,0,0,60,0,D,Low,1
+SUP-037,Lagunaire Elastomers SA,CAT-RUB,CI,,Cote d'Ivoire,5.1724,-3.9131,0,1,90,1,C,Low,0
+SUP-038,Klangvale Elastomers Sdn Bhd,CAT-RUB,MY,,Malaysia,3.1116,101.7124,0,1,30,1,C,Low,0
+SUP-039,Coromandel Fasteners Pvt Ltd,CAT-FST,IN,Karnataka,Bengaluru-Hosur,12.7053,77.8716,1,1,45,1,B,Low,0
+SUP-040,Hongtai Fasteners Co Ltd,CAT-FST,CN,,China,31.3156,121.998,0,0,45,0,C,High,1
+SUP-041,Mahi Fasteners Pvt Ltd,CAT-FST,IN,Tamil Nadu,Chennai-Oragadam,12.933,79.9387,0,1,45,1,A,Low,0
+SUP-042,Taiheng Fasteners Co Ltd,CAT-FST,CN,,China,31.1335,122.2529,0,0,45,1,C,Low,0
+SUP-043,Bhima Fasteners Pvt Ltd,CAT-FST,IN,Tamil Nadu,Chennai-Oragadam,12.8445,79.9322,1,0,60,1,A,Low,0
+SUP-044,Kaveri Fasteners Pvt Ltd,CAT-FST,IN,Tamil Nadu,Chennai-Oragadam,12.7618,79.9372,0,1,60,0,B,Low,0
+SUP-045,Chambal Fasteners Components Pvt Ltd,CAT-FST,IN,Maharashtra,Pune-Chakan,18.7766,73.8449,0,0,45,0,B,Low,0
+SUP-046,Aravali Fasteners Pvt Ltd,CAT-FST,IN,Tamil Nadu,Chennai-Oragadam,12.8678,79.9689,1,0,60,0,B,Low,0
+SUP-047,Varuna Fasteners Pvt Ltd,CAT-FST,IN,Maharashtra,Nashik,20.0423,73.8494,1,0,45,1,B,Low,0
+SUP-048,Coromandel Sensortech Pvt Ltd,CAT-SNS,IN,Tamil Nadu,Chennai-Oragadam,12.9027,79.9272,0,1,90,1,A,Low,0
+SUP-049,Kitaseiki Sensortech KK,CAT-SNS,JP,,Japan,35.2367,139.0408,0,1,30,0,B,Low,0
+SUP-050,Higashiwa Sensortech Industries KK,CAT-SNS,JP,,Japan,34.8577,139.2822,0,1,30,1,B,Low,0
+SUP-051,Aravali Sensortech Pvt Ltd,CAT-SNS,IN,Tamil Nadu,Chennai-Oragadam,12.8251,79.9378,0,0,60,1,A,Low,0
+SUP-052,Narmada Sensortech Works Pvt Ltd,CAT-SNS,IN,Maharashtra,Nashik,19.9992,73.8381,0,0,45,0,A,Low,0
+SUP-053,Bhima Sensortech Pvt Ltd,CAT-SNS,IN,Tamil Nadu,Chennai-Oragadam,12.8242,79.9001,1,0,30,1,D,Low,0
+SUP-054,Sahyadri Harness Systems Pvt Ltd,CAT-WRH,IN,Maharashtra,Pune-Chakan,18.7263,73.8244,1,1,60,1,B,Low,0
+SUP-055,Songhong Harness Systems JSC,CAT-WRH,VN,,Vietnam,11.0915,106.4693,0,0,45,1,B,Low,0
+SUP-056,Deccan Harness Systems Pvt Ltd,CAT-WRH,IN,Karnataka,Bengaluru-Hosur,12.7194,77.7396,0,1,30,1,B,Low,0
+SUP-057,Satpura Harness Systems Pvt Ltd,CAT-WRH,IN,Gujarat,Vadodara,22.3431,73.2125,0,1,30,0,B,Low,0
+SUP-058,Chambal Harness Systems Pvt Ltd,CAT-WRH,IN,Haryana,Gurugram-Manesar,28.4602,76.9812,0,0,60,1,C,Low,0
+SUP-059,Indrayani Harness Systems Pvt Ltd,CAT-WRH,IN,Maharashtra,Pune-Chakan,18.701,73.9002,0,0,45,0,D,Low,0
+SUP-060,Saurashtra Polymers Pvt Ltd,CAT-PLS,IN,Maharashtra,Nashik,20.0358,73.7845,0,0,45,1,D,Low,0
+SUP-061,Mekoviet Polymers JSC,CAT-PLS,VN,,Vietnam,11.2983,107.0838,0,0,90,0,A,Low,0
+SUP-062,Tapti Polymers Pvt Ltd,CAT-PLS,IN,Karnataka,Bengaluru-Hosur,12.7064,77.9039,1,1,30,1,C,Low,0
+SUP-063,Kalinga Polymers Pvt Ltd,CAT-PLS,IN,Maharashtra,Nashik,20.1015,73.7116,1,0,45,0,C,Low,0
+SUP-064,Varuna Polymers Pvt Ltd,CAT-PLS,IN,Haryana,Gurugram-Manesar,28.3166,76.8582,1,1,60,1,D,Low,1
+SUP-065,Chambal Polymers Pvt Ltd,CAT-PLS,IN,Karnataka,Bengaluru-Hosur,12.7202,77.9034,0,1,45,0,B,Low,0
+SUP-066,Malwa Polymers Pvt Ltd,CAT-PLS,IN,Tamil Nadu,Chennai-Oragadam,12.8205,79.9419,1,0,45,1,D,Low,0
+SUP-067,Varuna Polymers Works Pvt Ltd,CAT-PLS,IN,Maharashtra,Pune-Chakan,18.7761,73.8025,0,0,45,1,D,Low,0
+SUP-068,Godavari Polymers Pvt Ltd,CAT-PLS,IN,Karnataka,Bengaluru-Hosur,12.8056,77.8142,0,0,45,1,D,Low,1
+SUP-069,Varuna Friction Pvt Ltd,CAT-FRC,IN,Maharashtra,Pune-Chakan,18.7417,73.7912,1,0,45,0,A,Low,0
+SUP-070,Satpura Friction Pvt Ltd,CAT-FRC,IN,Karnataka,Bengaluru-Hosur,12.6673,77.7669,0,1,45,1,C,Low,0
+SUP-071,Nilgiri Friction Works Pvt Ltd,CAT-FRC,IN,Haryana,Gurugram-Manesar,28.376,76.9519,0,1,90,0,B,Low,0
+SUP-072,Jialian Friction Co Ltd,CAT-FRC,CN,,China,30.4892,121.6296,0,0,30,0,A,Low,0
+SUP-073,Saurashtra Friction Pvt Ltd,CAT-FRC,IN,Maharashtra,Pune-Chakan,18.8087,73.8604,0,0,60,0,B,Low,0
+SUP-074,Aravali Friction Precision Pvt Ltd,CAT-FRC,IN,Maharashtra,Pune-Chakan,18.7664,73.9793,0,0,90,0,D,Medium,0
+SUP-075,Bhima Friction Precision Pvt Ltd,CAT-FRC,IN,Gujarat,Vadodara,22.2587,73.1531,0,1,60,0,B,Low,0
+SUP-076,Vidarbha Filtration Pvt Ltd,CAT-FIL,IN,Maharashtra,Pune-Chakan,18.7094,73.8663,1,0,60,1,C,Low,0
+SUP-077,Konkan Filtration Pvt Ltd,CAT-FIL,IN,Gujarat,Rajkot,22.3457,70.7316,1,0,60,1,D,Low,1
+SUP-078,Saurashtra Filtration Pvt Ltd,CAT-FIL,IN,Gujarat,Rajkot,22.3855,70.9134,1,1,45,0,B,Low,0
+SUP-079,Tapti Filtration Pvt Ltd,CAT-FIL,IN,Haryana,Gurugram-Manesar,28.3705,76.8839,1,1,30,1,B,Low,0
+SUP-080,Coromandel Filtration Pvt Ltd,CAT-FIL,IN,Haryana,Gurugram-Manesar,28.3318,76.9178,0,0,90,1,C,Low,0
+SUP-081,Siamtek Filtration Co Ltd,CAT-FIL,TH,,Thailand,13.8936,100.3957,0,1,90,0,B,Low,0
+SUP-082,Satpura Filtration Industries Pvt Ltd,CAT-FIL,IN,Gujarat,Rajkot,22.255,70.7706,1,0,60,1,B,Low,0
+SUP-083,Chambal Lubes Pvt Ltd,CAT-LUB,IN,Tamil Nadu,Chennai-Oragadam,12.7703,79.8968,0,1,60,0,C,Low,0
+SUP-084,Klangvale Lubes Sdn Bhd,CAT-LUB,MY,,Malaysia,2.9934,101.4674,0,0,90,1,D,Low,1
+SUP-085,Klangvale Lubes Works Sdn Bhd,CAT-LUB,MY,,Malaysia,3.5761,100.4809,0,0,45,0,D,Low,0
+SUP-086,Klangvale Lubes Components Sdn Bhd,CAT-LUB,MY,,Malaysia,3.7417,101.6867,0,1,60,1,D,Low,0
+SUP-087,Varuna Lubes Pvt Ltd,CAT-LUB,IN,Karnataka,Bengaluru-Hosur,12.6888,77.8754,1,0,30,1,D,Low,1
+SUP-088,Semenanjung Lubes Industries Sdn Bhd,CAT-LUB,MY,,Malaysia,2.3427,101.7869,0,1,45,1,B,Low,0
+SUP-089,Semenanjung Lubes Sdn Bhd,CAT-LUB,MY,,Malaysia,3.2215,101.6634,0,0,45,0,B,Low,0
+SUP-090,Kalinga Coatings Pvt Ltd,CAT-PNT,IN,Maharashtra,Pune-Chakan,18.6299,73.8703,0,1,45,1,D,Low,0
+SUP-091,Rheinwerk Coatings GmbH,CAT-PNT,DE,,Germany,53.6992,10.0409,0,1,60,0,A,Low,0
+SUP-092,Narmada Coatings Industries Pvt Ltd,CAT-PNT,IN,Tamil Nadu,Chennai-Oragadam,12.8565,79.9402,1,0,30,1,C,Low,0
+SUP-093,Godavari Coatings Precision Pvt Ltd,CAT-PNT,IN,Gujarat,Rajkot,22.3098,70.8315,1,1,60,1,B,Low,0
+SUP-094,Kaveri Coatings Precision Pvt Ltd,CAT-PNT,IN,Gujarat,Rajkot,22.3456,70.8099,1,0,45,1,B,Low,0
+SUP-095,Nilgiri Coatings Pvt Ltd,CAT-PNT,IN,Haryana,Gurugram-Manesar,28.3762,76.9001,0,0,30,0,B,Low,0
+SUP-096,Tapti Packaging Pvt Ltd,CAT-PKG,IN,Haryana,Gurugram-Manesar,28.3292,76.8975,1,1,60,0,B,Low,0
+SUP-097,Indrayani Packaging Pvt Ltd,CAT-PKG,IN,Gujarat,Vadodara,22.2634,73.13,0,0,45,0,C,Low,0
+SUP-098,Varuna Packaging Pvt Ltd,CAT-PKG,IN,Gujarat,Vadodara,22.359,73.2446,0,0,60,0,A,Low,0
+SUP-099,Mekoviet Packaging JSC,CAT-PKG,VN,,Vietnam,10.369,106.1852,0,0,60,0,B,Low,0
+SUP-100,Satpura Packaging Pvt Ltd,CAT-PKG,IN,Haryana,Gurugram-Manesar,28.3082,76.9358,1,0,45,0,C,Low,0
+SUP-101,Sanagavert Packaging SARL,CAT-PKG,CM,,Cameroon,3.8178,9.8665,0,0,45,0,B,Low,0
+SUP-102,Ayeyar Packaging Co Ltd,CAT-PKG,MM,,Myanmar,17.711,96.5884,0,1,30,0,B,Low,0
+SUP-103,Kalinga Packaging Industries Pvt Ltd,CAT-PKG,IN,Haryana,Gurugram-Manesar,28.3607,77.0046,0,1,45,0,C,Low,0
+SUP-104,Coromandel Trims Pvt Ltd,CAT-LTH,IN,Maharashtra,Nashik,20.0425,73.8322,0,0,45,0,NA,Low,0
+SUP-105,Cerradura Trims Ltda,CAT-LTH,BR,,Brazil,-23.0163,-45.9715,0,0,90,1,A,Low,0
+SUP-106,Cerradura Trims Works Ltda,CAT-LTH,BR,,Brazil,-23.5347,-46.7095,0,1,90,1,C,Low,0
+SUP-107,Nilgiri Trims Pvt Ltd,CAT-LTH,IN,Karnataka,Bengaluru-Hosur,12.7694,77.8077,1,0,45,1,D,Low,0
+SUP-108,Tapti Trims Pvt Ltd,CAT-LTH,IN,Karnataka,Bengaluru-Hosur,12.6469,77.816,1,1,60,1,A,Low,0
+SUP-109,Indrayani Trims Pvt Ltd,CAT-LTH,IN,Haryana,Gurugram-Manesar,28.3886,76.8914,0,1,90,1,B,Low,0
+SUP-110,Indrayani Industrial Supply Pvt Ltd,CAT-MRO,IN,Haryana,Gurugram-Manesar,28.3618,76.8384,0,0,45,0,A,Low,0
+SUP-111,Chambal Industrial Supply Pvt Ltd,CAT-MRO,IN,Tamil Nadu,Chennai-Oragadam,12.7919,80.0045,0,0,60,0,D,Low,1
+SUP-112,Aravali Industrial Supply Pvt Ltd,CAT-MRO,IN,Gujarat,Vadodara,22.3502,73.1862,1,0,30,0,A,Low,0
+SUP-113,Nilgiri Industrial Supply Pvt Ltd,CAT-MRO,IN,Karnataka,Bengaluru-Hosur,12.7473,77.8213,0,0,60,0,A,Low,0
+SUP-114,Kalinga Industrial Supply Pvt Ltd,CAT-MRO,IN,Gujarat,Rajkot,22.2783,70.6957,1,1,90,0,C,Low,0
+SUP-115,Nilgiri Industrial Supply Works Pvt Ltd,CAT-MRO,IN,Tamil Nadu,Chennai-Oragadam,12.8391,79.9463,0,1,45,0,A,Low,0
+SUP-116,Coromandel Industrial Supply Pvt Ltd,CAT-MRO,IN,Maharashtra,Nashik,20.0256,73.7096,1,1,45,0,D,Low,0

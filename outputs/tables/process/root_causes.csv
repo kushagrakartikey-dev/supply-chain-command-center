@@ -1,0 +1,6 @@
+category_6m,cause,evidence,variance_explained,p_value,significant,est_monthly_impact_inr
+Machine,"Machine 5 tool wear drift (crimp, paint nozzle)",Spearman rho-squared,0.16420607577971058,2.5101751996425534e-87,True,1929561.0
+Machine,"Machine 3 / Shift C set-up instability (press-fit, seal)",ANOVA eta-squared,0.06922664316125497,8.528092641575796e-35,True,813472.0
+Method,Shift handover without standard work (all machines),ANOVA eta-squared,0.04885173917052008,1.3286813464897902e-143,True,574050.0
+Machine,"Ageing equipment (M3 12 yrs, M1 9 yrs)",Spearman rho-squared,0.013195495144426105,7.660666794138506e-40,True,155058.0
+Mother Nature,Monsoon humidity on seal compression,Spearman rho-squared,0.005076722328646311,0.018370720981397467,True,59656.0

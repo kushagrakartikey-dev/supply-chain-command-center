@@ -1,0 +1,63 @@
+/// Cost-weighted defect Pareto, 12 months.
+table fact_defect_pareto
+	lineageTag: cbf071ac-be7b-a934-03ab-048b8f2695cc
+
+	column defect_type
+		dataType: string
+		lineageTag: 07bdee8b-cf01-d080-a23d-cdbb2ae4d536
+		summarizeBy: none
+		sourceColumn: defect_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column count
+		dataType: int64
+		lineageTag: 4c452a89-66df-f948-6e7e-095b7f4819e7
+		summarizeBy: none
+		sourceColumn: count
+
+		annotation SummarizationSetBy = Automatic
+
+	column unit_cost
+		dataType: int64
+		lineageTag: 3a7cdfd9-847d-8570-2f67-e945b737706f
+		summarizeBy: none
+		sourceColumn: unit_cost
+
+		annotation SummarizationSetBy = Automatic
+
+	column cost_inr
+		dataType: int64
+		lineageTag: 669e8728-798d-e45e-5d9c-91f04658d7ec
+		summarizeBy: none
+		sourceColumn: cost_inr
+
+		annotation SummarizationSetBy = Automatic
+
+	column cum_share
+		dataType: double
+		lineageTag: 54fa3d83-81db-fa20-fed7-ea09f2f339c0
+		summarizeBy: none
+		sourceColumn: cum_share
+
+		annotation SummarizationSetBy = Automatic
+
+	column vital_few
+		dataType: int64
+		lineageTag: 5b71e5f2-3dae-cc6d-fcb2-4e4506e7b772
+		summarizeBy: none
+		sourceColumn: vital_few
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_defect_pareto = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(Text.TrimEnd(DataFolder, {"\", "/"}) & "\fact_defect_pareto.csv"), [Delimiter = ",", Columns = 6, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"defect_type", type text}, {"count", Int64.Type}, {"unit_cost", Int64.Type}, {"cost_inr", Int64.Type}, {"cum_share", type number}, {"vital_few", Int64.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

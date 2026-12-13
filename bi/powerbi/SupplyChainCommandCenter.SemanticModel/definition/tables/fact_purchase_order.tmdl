@@ -1,0 +1,283 @@
+/// 12-month PO lines with the six policy-rule flags, priced leakage and receipt OTIF.
+table fact_purchase_order
+	lineageTag: befe1cef-556c-ea0f-7128-bb3b4ca620fe
+
+	column po_id
+		dataType: string
+		lineageTag: 9a386c75-74d1-a934-483f-7cd6ba2e4c24
+		summarizeBy: none
+		sourceColumn: po_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column po_date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		isHidden
+		lineageTag: 3771ce6e-d067-ad48-125b-260aaacb65db
+		summarizeBy: none
+		sourceColumn: po_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column supplier_id
+		dataType: string
+		isHidden
+		lineageTag: 523e9ce0-cd98-750b-620b-79fec834b948
+		summarizeBy: none
+		sourceColumn: supplier_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column category_id
+		dataType: string
+		isHidden
+		lineageTag: cc40718b-13d6-2866-9495-5aeb8f34f1d3
+		summarizeBy: none
+		sourceColumn: category_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column buyer_id
+		dataType: string
+		lineageTag: 039d4786-d96b-27e2-83ca-2521f4a275fa
+		summarizeBy: none
+		sourceColumn: buyer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column department
+		dataType: string
+		lineageTag: 16d0a567-f69d-d165-32e2-3eb22a5b4d76
+		summarizeBy: none
+		sourceColumn: department
+
+		annotation SummarizationSetBy = Automatic
+
+	column quantity
+		dataType: int64
+		lineageTag: 4a640954-7c16-a05c-5d9e-802207552788
+		summarizeBy: none
+		sourceColumn: quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column unit_price
+		dataType: double
+		lineageTag: beb6bd00-50df-74ae-81a2-2355c245b7e1
+		summarizeBy: sum
+		sourceColumn: unit_price
+
+		annotation SummarizationSetBy = Automatic
+
+	column contract_price
+		dataType: double
+		lineageTag: 9a5ea344-3eef-b39f-a7bd-b7d0f9614fb0
+		summarizeBy: sum
+		sourceColumn: contract_price
+
+		annotation SummarizationSetBy = Automatic
+
+	column po_value
+		dataType: double
+		lineageTag: 18e60131-3e5d-a6de-4bb1-df64eaa92b56
+		summarizeBy: sum
+		sourceColumn: po_value
+
+		annotation SummarizationSetBy = Automatic
+
+	column quotes
+		dataType: int64
+		lineageTag: e10524b6-063b-d6a1-187f-7a4e893ce3b4
+		summarizeBy: none
+		sourceColumn: quotes
+
+		annotation SummarizationSetBy = Automatic
+
+	column on_contract
+		dataType: int64
+		lineageTag: 96f7bc8f-2ca3-d861-9cbd-7145d8ef06ec
+		summarizeBy: none
+		sourceColumn: on_contract
+
+		annotation SummarizationSetBy = Automatic
+
+	column preferred_supplier
+		dataType: int64
+		lineageTag: a713aadb-5293-5eae-5264-594b5a93b7de
+		summarizeBy: none
+		sourceColumn: preferred_supplier
+
+		annotation SummarizationSetBy = Automatic
+
+	column payment_terms_days
+		dataType: int64
+		lineageTag: 33fd777d-7a46-af8f-9512-2362c2d80420
+		summarizeBy: none
+		sourceColumn: payment_terms_days
+
+		annotation SummarizationSetBy = Automatic
+
+	column missing_quotes_flag
+		dataType: int64
+		lineageTag: e091ed88-3839-41e5-1c01-a7ec3536bcf0
+		summarizeBy: none
+		sourceColumn: missing_quotes_flag
+
+		annotation SummarizationSetBy = Automatic
+
+	column off_contract_flag
+		dataType: int64
+		lineageTag: 62f06f27-9320-5fa5-2124-5bbb4c3c23b9
+		summarizeBy: none
+		sourceColumn: off_contract_flag
+
+		annotation SummarizationSetBy = Automatic
+
+	column non_preferred_flag
+		dataType: int64
+		lineageTag: 1d1dcdc0-d3e2-9367-e898-aec7c570a565
+		summarizeBy: none
+		sourceColumn: non_preferred_flag
+
+		annotation SummarizationSetBy = Automatic
+
+	column split_po_flag
+		dataType: int64
+		lineageTag: 5c76634b-e5b9-e966-9682-f78c312562dd
+		summarizeBy: none
+		sourceColumn: split_po_flag
+
+		annotation SummarizationSetBy = Automatic
+
+	column single_source_flag
+		dataType: int64
+		lineageTag: c2e70cda-63d8-750b-c81d-a22e616743d2
+		summarizeBy: none
+		sourceColumn: single_source_flag
+
+		annotation SummarizationSetBy = Automatic
+
+	column late_payment_flag
+		dataType: int64
+		lineageTag: 20a55d47-8304-d6f4-8e65-957ff720151d
+		summarizeBy: none
+		sourceColumn: late_payment_flag
+
+		annotation SummarizationSetBy = Automatic
+
+	column days_late
+		dataType: double
+		lineageTag: 66a988d7-1783-ee0e-4b21-994f4a09113c
+		summarizeBy: sum
+		sourceColumn: days_late
+
+		annotation SummarizationSetBy = Automatic
+
+	column leak_off_contract
+		dataType: double
+		lineageTag: 29b651f2-645f-7679-20ea-17291da57a61
+		summarizeBy: sum
+		sourceColumn: leak_off_contract
+
+		annotation SummarizationSetBy = Automatic
+
+	column leak_missing_quotes
+		dataType: double
+		lineageTag: 55722976-6f5d-b3ca-b3d3-6499db8bc4d9
+		summarizeBy: sum
+		sourceColumn: leak_missing_quotes
+
+		annotation SummarizationSetBy = Automatic
+
+	column leak_split_po
+		dataType: double
+		lineageTag: 72afe640-a03c-3049-fa13-f092b60e38a9
+		summarizeBy: sum
+		sourceColumn: leak_split_po
+
+		annotation SummarizationSetBy = Automatic
+
+	column leak_non_preferred
+		dataType: double
+		lineageTag: 616ca0c0-254c-72d7-37df-6533c4168956
+		summarizeBy: sum
+		sourceColumn: leak_non_preferred
+
+		annotation SummarizationSetBy = Automatic
+
+	column leak_late_payment
+		dataType: double
+		lineageTag: 529e131d-5261-5280-4ec7-1bbe0611698c
+		summarizeBy: sum
+		sourceColumn: leak_late_payment
+
+		annotation SummarizationSetBy = Automatic
+
+	column leakage_inr
+		dataType: double
+		lineageTag: 844ba5d7-8406-93f8-8780-46f5c7470d49
+		summarizeBy: sum
+		sourceColumn: leakage_inr
+
+		annotation SummarizationSetBy = Automatic
+
+	column severity
+		dataType: double
+		lineageTag: b11ec31b-10c6-0d61-8849-c1a77ff68a10
+		summarizeBy: sum
+		sourceColumn: severity
+
+		annotation SummarizationSetBy = Automatic
+
+	column any_violation_flag
+		dataType: int64
+		lineageTag: 85709a6f-2f83-7643-6110-25e279b61af0
+		summarizeBy: none
+		sourceColumn: any_violation_flag
+
+		annotation SummarizationSetBy = Automatic
+
+	column on_time
+		dataType: int64
+		lineageTag: a07a9ac5-caf6-89d7-0fa8-21b4d2a3458c
+		summarizeBy: none
+		sourceColumn: on_time
+
+		annotation SummarizationSetBy = Automatic
+
+	column in_full
+		dataType: int64
+		lineageTag: fd8930e4-509c-6f3e-e949-a0b1b9db362b
+		summarizeBy: none
+		sourceColumn: in_full
+
+		annotation SummarizationSetBy = Automatic
+
+	column otif
+		dataType: int64
+		lineageTag: 6d4447c5-33c1-815b-2c2d-0602889dddc9
+		summarizeBy: none
+		sourceColumn: otif
+
+		annotation SummarizationSetBy = Automatic
+
+	column lead_days
+		dataType: double
+		lineageTag: 93f1a547-3b63-5957-c8c0-a57ad4bd2390
+		summarizeBy: sum
+		sourceColumn: lead_days
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_purchase_order = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(Text.TrimEnd(DataFolder, {"\", "/"}) & "\fact_purchase_order.csv"), [Delimiter = ",", Columns = 33, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"po_id", type text}, {"po_date", type date}, {"supplier_id", type text}, {"category_id", type text}, {"buyer_id", type text}, {"department", type text}, {"quantity", Int64.Type}, {"unit_price", type number}, {"contract_price", type number}, {"po_value", type number}, {"quotes", Int64.Type}, {"on_contract", Int64.Type}, {"preferred_supplier", Int64.Type}, {"payment_terms_days", Int64.Type}, {"missing_quotes_flag", Int64.Type}, {"off_contract_flag", Int64.Type}, {"non_preferred_flag", Int64.Type}, {"split_po_flag", Int64.Type}, {"single_source_flag", Int64.Type}, {"late_payment_flag", Int64.Type}, {"days_late", type number}, {"leak_off_contract", type number}, {"leak_missing_quotes", type number}, {"leak_split_po", type number}, {"leak_non_preferred", type number}, {"leak_late_payment", type number}, {"leakage_inr", type number}, {"severity", type number}, {"any_violation_flag", Int64.Type}, {"on_time", Int64.Type}, {"in_full", Int64.Type}, {"otif", Int64.Type}, {"lead_days", type number}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

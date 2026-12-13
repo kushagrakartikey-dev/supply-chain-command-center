@@ -1,0 +1,105 @@
+/// Monitored X-bar subgroups (60 days) with control limits and Western Electric rule hits.
+table fact_spc
+	lineageTag: b39699d8-ca2e-2ea8-10c6-1da43648b777
+
+	column step
+		dataType: int64
+		lineageTag: ae9442c6-03e2-5522-6192-a73dccb4607f
+		summarizeBy: none
+		sourceColumn: step
+
+		annotation SummarizationSetBy = Automatic
+
+	column date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		isHidden
+		lineageTag: 1a4d51ca-3399-8697-6f54-2d342c6cfd18
+		summarizeBy: none
+		sourceColumn: date
+
+		annotation SummarizationSetBy = Automatic
+
+	column shift
+		dataType: string
+		lineageTag: 42055eca-2635-2203-2947-1ee5a54f3728
+		summarizeBy: none
+		sourceColumn: shift
+
+		annotation SummarizationSetBy = Automatic
+
+	column seq
+		dataType: int64
+		lineageTag: 1574f260-db3f-cc7f-b2f5-31b39c42c453
+		summarizeBy: none
+		sourceColumn: seq
+
+		annotation SummarizationSetBy = Automatic
+
+	column xbar
+		dataType: double
+		lineageTag: e09c4206-1442-d7a2-70f8-24b9db2fd0f2
+		summarizeBy: sum
+		sourceColumn: xbar
+
+		annotation SummarizationSetBy = Automatic
+
+	column range
+		dataType: double
+		lineageTag: 0c7da3d9-74fa-44d8-ec45-5b7fdc93eef5
+		summarizeBy: sum
+		sourceColumn: range
+
+		annotation SummarizationSetBy = Automatic
+
+	column center
+		dataType: double
+		lineageTag: f8bfdda0-1e1f-71ee-d28f-dc8109019bf5
+		summarizeBy: sum
+		sourceColumn: center
+
+		annotation SummarizationSetBy = Automatic
+
+	column ucl
+		dataType: double
+		lineageTag: 26d887a0-a16c-01f1-01a6-88aa8c01d370
+		summarizeBy: sum
+		sourceColumn: ucl
+
+		annotation SummarizationSetBy = Automatic
+
+	column lcl
+		dataType: double
+		lineageTag: 9e51cdd8-2022-182b-5b74-751a5d9e47aa
+		summarizeBy: sum
+		sourceColumn: lcl
+
+		annotation SummarizationSetBy = Automatic
+
+	column violation
+		dataType: string
+		lineageTag: 40332bb6-0fdf-a5ec-18e8-b1a490460792
+		summarizeBy: none
+		sourceColumn: violation
+
+		annotation SummarizationSetBy = Automatic
+
+	column violation_flag
+		dataType: int64
+		lineageTag: 4ae7e432-2823-3cd1-b71d-60fc198c48c0
+		summarizeBy: none
+		sourceColumn: violation_flag
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_spc = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(Text.TrimEnd(DataFolder, {"\", "/"}) & "\fact_spc.csv"), [Delimiter = ",", Columns = 11, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"step", Int64.Type}, {"date", type date}, {"shift", type text}, {"seq", Int64.Type}, {"xbar", type number}, {"range", type number}, {"center", type number}, {"ucl", type number}, {"lcl", type number}, {"violation", type text}, {"violation_flag", Int64.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

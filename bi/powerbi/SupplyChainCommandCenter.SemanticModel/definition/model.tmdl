@@ -1,0 +1,38 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["DataFolder", "dim_date", "dim_sku", "dim_supplier", "dim_category", "dim_location", "dim_module", "fact_demand", "fact_customer_order", "fact_purchase_order", "fact_supplier_scorecard", "fact_supplier_risk", "fact_supplier_tco", "fact_inventory_policy", "fact_process_capability", "fact_spc", "fact_defect_pareto", "fact_routes", "fact_logistics_plan", "fact_kraljic", "fact_savings_levers", "fact_kpi", "fact_health", "fact_alerts", "fact_flows", "fact_scenarios", "_Measures"]
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+ref table dim_date
+ref table dim_sku
+ref table dim_supplier
+ref table dim_category
+ref table dim_location
+ref table dim_module
+ref table fact_demand
+ref table fact_customer_order
+ref table fact_purchase_order
+ref table fact_supplier_scorecard
+ref table fact_supplier_risk
+ref table fact_supplier_tco
+ref table fact_inventory_policy
+ref table fact_process_capability
+ref table fact_spc
+ref table fact_defect_pareto
+ref table fact_routes
+ref table fact_logistics_plan
+ref table fact_kraljic
+ref table fact_savings_levers
+ref table fact_kpi
+ref table fact_health
+ref table fact_alerts
+ref table fact_flows
+ref table fact_scenarios
+ref table _Measures

@@ -1,0 +1,45 @@
+name: Deploy dashboard to GitHub Pages
+
+# Publishes the static Command Center (docs/) on every push to main. The site is pre-built and committed:
+# docs/data/payload.json comes from `python run_demo.py --modules all --export-reports`, so this workflow only
+# validates and publishes it. ci.yml exercises the full pipeline.
+# One-time repo setting: Settings > Pages > Build and deployment > Source = "GitHub Actions".
+
+on:
+  push:
+    branches: [main]
+    paths: ["docs/**", ".github/workflows/deploy.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate the site to be published
+        run: |
+          test -f docs/index.html && test -f docs/vendor/plotly.min.js && test -f docs/.nojekyll
+          python3 -c "import json; p = json.load(open('docs/data/payload.json')); assert len(p['figures']) > 40; print('payload ok, generated', p['meta']['generated'])"
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

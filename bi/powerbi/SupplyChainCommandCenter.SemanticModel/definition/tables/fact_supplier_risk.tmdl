@@ -1,0 +1,120 @@
+/// 60-180 day failure probability (XGBoost), band, block flag and top SHAP drivers.
+table fact_supplier_risk
+	lineageTag: 55a0c0ba-af73-50be-e2de-5b76ff630cfd
+
+	column supplier_id
+		dataType: string
+		isHidden
+		lineageTag: 2f997bc7-7767-3e7e-fc08-d4321e788279
+		summarizeBy: none
+		sourceColumn: supplier_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column supplier_name
+		dataType: string
+		lineageTag: 2712116b-df26-5f65-e78f-74e446402dba
+		summarizeBy: none
+		sourceColumn: supplier_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column p_fail
+		dataType: double
+		lineageTag: be6ebea8-e5ce-d0c3-d01d-812eb4d5a7f4
+		summarizeBy: sum
+		sourceColumn: p_fail
+
+		annotation SummarizationSetBy = Automatic
+
+	column band
+		dataType: string
+		lineageTag: eb8b3c58-e0e4-234b-a1ec-28226a09208c
+		summarizeBy: none
+		sourceColumn: band
+
+		annotation SummarizationSetBy = Automatic
+
+	column blocked
+		dataType: int64
+		lineageTag: dbe2e05f-b495-6480-3552-c9c957b1f6b1
+		summarizeBy: none
+		sourceColumn: blocked
+
+		annotation SummarizationSetBy = Automatic
+
+	column action
+		dataType: string
+		lineageTag: 0887cd6c-7e2c-5db2-950d-9c1968684fd5
+		summarizeBy: none
+		sourceColumn: action
+
+		annotation SummarizationSetBy = Automatic
+
+	column top_drivers
+		dataType: string
+		lineageTag: 36d26815-1c78-f82f-a30f-e151bf4e8ae2
+		summarizeBy: none
+		sourceColumn: top_drivers
+
+		annotation SummarizationSetBy = Automatic
+
+	column otd_3m
+		dataType: double
+		lineageTag: fd44a817-1b5e-d3f0-c981-c4151aafe405
+		summarizeBy: sum
+		sourceColumn: otd_3m
+
+		annotation SummarizationSetBy = Automatic
+
+	column fin_health
+		dataType: double
+		lineageTag: 416dd8be-c08e-95d7-ead7-23f0e04365c2
+		summarizeBy: sum
+		sourceColumn: fin_health
+
+		annotation SummarizationSetBy = Automatic
+
+	column fin_trend
+		dataType: double
+		lineageTag: 0d602a50-33e7-99cf-6403-7ba260dfc34c
+		summarizeBy: sum
+		sourceColumn: fin_trend
+
+		annotation SummarizationSetBy = Automatic
+
+	column cpk_3m
+		dataType: double
+		lineageTag: e4d5871d-80fa-ad8d-a7bd-d185759e105a
+		summarizeBy: sum
+		sourceColumn: cpk_3m
+
+		annotation SummarizationSetBy = Automatic
+
+	column cap_util
+		dataType: double
+		lineageTag: 92de5998-27ab-b2e3-8e6d-5e3c1387d9ed
+		summarizeBy: sum
+		sourceColumn: cap_util
+
+		annotation SummarizationSetBy = Automatic
+
+	column grade
+		dataType: string
+		lineageTag: 6249d02d-1dc9-1409-e441-e6fb2f88d8be
+		summarizeBy: none
+		sourceColumn: grade
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_supplier_risk = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(Text.TrimEnd(DataFolder, {"\", "/"}) & "\fact_supplier_risk.csv"), [Delimiter = ",", Columns = 13, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"supplier_id", type text}, {"supplier_name", type text}, {"p_fail", type number}, {"band", type text}, {"blocked", Int64.Type}, {"action", type text}, {"top_drivers", type text}, {"otd_3m", type number}, {"fin_health", type number}, {"fin_trend", type number}, {"cpk_3m", type number}, {"cap_util", type number}, {"grade", type text}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
